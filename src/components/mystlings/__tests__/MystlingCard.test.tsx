@@ -15,6 +15,8 @@ describe('MystlingCard', () => {
   const mockOnEdit = vi.fn();
   const mockOnDelete = vi.fn();
   const mockOnToggleActive = vi.fn();
+  const mockOnHealthChange = vi.fn();
+  const mockOnCrystalsChange = vi.fn();
 
   const mockMystling: Mystling = {
     id: '123',
@@ -31,12 +33,16 @@ describe('MystlingCard', () => {
     onEdit: mockOnEdit,
     onDelete: mockOnDelete,
     onToggleActive: mockOnToggleActive,
+    onHealthChange: mockOnHealthChange,
+    onCrystalsChange: mockOnCrystalsChange,
   };
 
   beforeEach(() => {
     mockOnEdit.mockClear();
     mockOnDelete.mockClear();
     mockOnToggleActive.mockClear();
+    mockOnHealthChange.mockClear();
+    mockOnCrystalsChange.mockClear();
   });
 
   describe('Rendering', () => {
@@ -85,7 +91,7 @@ describe('MystlingCard', () => {
   describe('Health Bar', () => {
     it('should display health percentage', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
-      expect(screen.getByText('(75%)')).toBeInTheDocument();
+      expect(screen.getByText('75%')).toBeInTheDocument();
     });
 
     it('should show green color when health > 66%', () => {
@@ -140,13 +146,14 @@ describe('MystlingCard', () => {
   describe('Crystals Bar', () => {
     it('should display crystals percentage', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
-      expect(screen.getByText('(50%)')).toBeInTheDocument();
+      expect(screen.getByText('50%')).toBeInTheDocument();
     });
 
     it('should show blue color for crystals', () => {
       const { container } = renderWithI18n(<MystlingCard {...defaultProps} />);
-      const crystalsBar = container.querySelectorAll('.bg-blue-600')[0];
-      expect(crystalsBar).toBeInTheDocument();
+      // Crystals should always be blue regardless of percentage
+      const blueBars = container.querySelectorAll('.bg-blue-600');
+      expect(blueBars.length).toBeGreaterThan(0);
     });
 
     it('should render crystals bar', () => {
@@ -239,6 +246,42 @@ describe('MystlingCard', () => {
       expect(checkbox.checked).toBe(true);
     });
 
+    it('should have primary border when active', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} />);
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('border-primary');
+      expect(card.className).toContain('border-2');
+    });
+
+    it('should have blue background when active', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} />);
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('bg-blue-50');
+    });
+
+    it('should have gray border when not active', () => {
+      renderWithI18n(<MystlingCard {...defaultProps} />);
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('border-gray-300');
+      expect(card.className).toContain('bg-white');
+    });
+
+    it('should show active badge when mystling is active', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} />);
+      // Badge text appears in the active badge
+      const badges = screen.getAllByText(/active for scenario/i);
+      expect(badges.length).toBeGreaterThan(0);
+    });
+
+    it('should not show active badge when mystling is not active', () => {
+      const { container } = renderWithI18n(<MystlingCard {...defaultProps} />);
+      const badge = container.querySelector('.absolute.-top-2.-right-2');
+      expect(badge).not.toBeInTheDocument();
+    });
+
     it('should call onToggleActive when clicked', async () => {
       const user = userEvent.setup();
       renderWithI18n(<MystlingCard {...defaultProps} />);
@@ -313,14 +356,14 @@ describe('MystlingCard', () => {
       const zeroHealthMystling = { ...mockMystling, currentHealth: 0 };
       renderWithI18n(<MystlingCard {...defaultProps} mystling={zeroHealthMystling} />);
       expect(screen.getByText(/0 \/ 20/)).toBeInTheDocument();
-      expect(screen.getByText('(0%)')).toBeInTheDocument();
+      expect(screen.getByText('0%')).toBeInTheDocument();
     });
 
     it('should handle full health correctly', () => {
       const fullHealthMystling = { ...mockMystling, currentHealth: 20 };
       renderWithI18n(<MystlingCard {...defaultProps} mystling={fullHealthMystling} />);
       expect(screen.getByText(/20 \/ 20/)).toBeInTheDocument();
-      expect(screen.getByText('(100%)')).toBeInTheDocument();
+      expect(screen.getByText('100%')).toBeInTheDocument();
     });
 
     it('should handle 0 crystals correctly', () => {

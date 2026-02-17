@@ -104,7 +104,10 @@ describe('Toast', () => {
       const closeButton = screen.getByLabelText('Close notification');
       await user.click(closeButton);
 
-      expect(mockOnClose).toHaveBeenCalledTimes(1);
+      // Wait for exit animation to complete (300ms)
+      await waitFor(() => {
+        expect(mockOnClose).toHaveBeenCalledTimes(1);
+      }, { timeout: 500 });
     });
   });
 

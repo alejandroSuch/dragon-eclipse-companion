@@ -22,8 +22,10 @@ export default function Toast({ message, type = 'success', duration = 3000, onCl
 
   const handleClose = () => {
     setIsExiting(true);
-    // Call onClose immediately for manual close
-    onClose();
+    // Wait for animation to complete before unmounting
+    setTimeout(() => {
+      onClose();
+    }, 300);
   };
 
   const typeStyles = {

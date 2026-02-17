@@ -16,6 +16,8 @@ describe('MystlingRoster', () => {
   const mockOnEdit = vi.fn();
   const mockOnDelete = vi.fn();
   const mockOnToggleActive = vi.fn();
+  const mockOnHealthChange = vi.fn();
+  const mockOnCrystalsChange = vi.fn();
 
   const mockMystlings: Mystling[] = [
     {
@@ -53,6 +55,8 @@ describe('MystlingRoster', () => {
     onEdit: mockOnEdit,
     onDelete: mockOnDelete,
     onToggleActive: mockOnToggleActive,
+    onHealthChange: mockOnHealthChange,
+    onCrystalsChange: mockOnCrystalsChange,
   };
 
   beforeEach(() => {
@@ -60,10 +64,12 @@ describe('MystlingRoster', () => {
     mockOnEdit.mockClear();
     mockOnDelete.mockClear();
     mockOnToggleActive.mockClear();
+    mockOnHealthChange.mockClear();
+    mockOnCrystalsChange.mockClear();
   });
 
   describe('Rendering', () => {
-    it('should display title when has mystlings', () => {
+    it('should display Mystlings title', () => {
       renderWithI18n(<MystlingRoster {...defaultProps} mystlings={mockMystlings} />);
       expect(screen.getByText('Mystlings')).toBeInTheDocument();
     });
@@ -71,6 +77,34 @@ describe('MystlingRoster', () => {
     it('should display dragon emoji in empty state', () => {
       const { container } = renderWithI18n(<MystlingRoster {...defaultProps} />);
       expect(container.textContent).toContain('🐉');
+    });
+
+    it('should show active count in title when has active mystlings', () => {
+      renderWithI18n(<MystlingRoster {...defaultProps} mystlings={mockMystlings} />);
+      expect(screen.getByText(/\(1 active for scenario\)/i)).toBeInTheDocument();
+    });
+
+    it('should not show active count in header when no active mystlings', () => {
+      const inactiveMystlings = mockMystlings.map((m) => ({ ...m, isActive: false }));
+      const { container } = renderWithI18n(<MystlingRoster {...defaultProps} mystlings={inactiveMystlings} />);
+      const header = container.querySelector('.mb-6 h2');
+      expect(header?.textContent).toBe('Mystlings');
+      expect(header?.textContent).not.toContain('active');
+    });
+
+    it('should show correct count with 2 active mystlings', () => {
+      const twoActive = mockMystlings.map((m, i) => ({ ...m, isActive: i < 2 }));
+      renderWithI18n(<MystlingRoster {...defaultProps} mystlings={twoActive} />);
+      expect(screen.getByText(/\(2 active for scenario\)/i)).toBeInTheDocument();
+    });
+
+    it('should sort active mystlings first', () => {
+      const { container } = renderWithI18n(
+        <MystlingRoster {...defaultProps} mystlings={mockMystlings} />
+      );
+      const cards = container.querySelectorAll('[role="button"]');
+      // Water Spirit (id='2') is active, so it should be first
+      expect(cards[0].getAttribute('aria-label')).toContain('Water Spirit');
     });
   });
 
@@ -93,8 +127,8 @@ describe('MystlingRoster', () => {
         <MystlingRoster {...defaultProps} mystlings={mockMystlings} />
       );
 
-      expect(screen.getByText('Young Emberling')).toBeInTheDocument();
       expect(screen.getByText('Water Spirit')).toBeInTheDocument();
+      expect(screen.getByText('Young Emberling')).toBeInTheDocument();
       expect(screen.getByText('Earth Guardian')).toBeInTheDocument();
     });
 
@@ -131,8 +165,9 @@ describe('MystlingRoster', () => {
         <MystlingRoster {...defaultProps} mystlings={mockMystlings} />
       );
 
-      const editButtons = screen.getAllByLabelText(/edit/i);
-      await user.click(editButtons[0]);
+      // Click on Young Emberling card
+      const youngEmberlingCard = screen.getAllByLabelText(/edit young emberling/i)[0];
+      await user.click(youngEmberlingCard);
 
       expect(mockOnEdit).toHaveBeenCalledWith('1');
     });
@@ -143,8 +178,9 @@ describe('MystlingRoster', () => {
         <MystlingRoster {...defaultProps} mystlings={mockMystlings} />
       );
 
-      const deleteButtons = screen.getAllByLabelText(/delete/i);
-      await user.click(deleteButtons[1]);
+      // Click delete on Water Spirit
+      const waterSpiritDelete = screen.getAllByLabelText(/delete water spirit/i)[0];
+      await user.click(waterSpiritDelete);
 
       expect(mockOnDelete).toHaveBeenCalledWith('2');
     });
@@ -155,8 +191,9 @@ describe('MystlingRoster', () => {
         <MystlingRoster {...defaultProps} mystlings={mockMystlings} />
       );
 
-      const checkboxes = screen.getAllByLabelText(/toggle active/i);
-      await user.click(checkboxes[2]);
+      // Click checkbox on Earth Guardian
+      const earthGuardianCheckbox = screen.getAllByLabelText(/toggle active status for earth guardian/i)[0];
+      await user.click(earthGuardianCheckbox);
 
       expect(mockOnToggleActive).toHaveBeenCalledWith('3');
     });
@@ -174,7 +211,7 @@ describe('MystlingRoster', () => {
   });
 
   describe('Accessibility', () => {
-    it('should have accessible heading when has mystlings', () => {
+    it('should have accessible heading', () => {
       renderWithI18n(<MystlingRoster {...defaultProps} mystlings={mockMystlings} />);
       const heading = screen.getByText('Mystlings');
       expect(heading.tagName).toBe('H2');

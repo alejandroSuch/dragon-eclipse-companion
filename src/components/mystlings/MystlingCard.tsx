@@ -1,11 +1,14 @@
 import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
+import HealthCounter from './HealthCounter';
 
 interface MystlingCardProps {
   mystling: Mystling;
   onEdit: () => void;
   onDelete: () => void;
   onToggleActive: () => void;
+  onHealthChange: (health: number) => void;
+  onCrystalsChange: (crystals: number) => void;
 }
 
 const ELEMENT_ICONS: Record<MystlingElement, string> = {
@@ -22,22 +25,20 @@ export default function MystlingCard({
   onEdit,
   onDelete,
   onToggleActive,
+  onHealthChange,
+  onCrystalsChange,
 }: MystlingCardProps) {
   const { t } = useTranslation();
 
-  const healthPercent = (mystling.currentHealth / mystling.maxHealth) * 100;
-  const crystalsPercent = (mystling.elementalCrystals / 10) * 100;
-
-  // Health bar color based on percentage
-  const getHealthColor = () => {
-    if (healthPercent > 66) return 'bg-green-600';
-    if (healthPercent > 33) return 'bg-yellow-500';
-    return 'bg-red-600';
-  };
-
   return (
     <div
-      className="relative bg-white border border-gray-300 rounded-lg p-4 shadow-sm cursor-pointer transition-all hover:shadow-lg"
+      className={`
+        relative rounded-lg p-4 shadow-sm cursor-pointer transition-all hover:shadow-lg
+        ${mystling.isActive
+          ? 'border-2 border-primary bg-blue-50'
+          : 'border border-gray-300 bg-white'
+        }
+      `}
       onClick={onEdit}
       role="button"
       tabIndex={0}
@@ -49,6 +50,13 @@ export default function MystlingCard({
       }}
       aria-label={`Edit ${mystling.name}`}
     >
+      {/* Active Badge */}
+      {mystling.isActive && (
+        <div className="absolute -top-2 -right-2 bg-primary text-white text-xs px-2 py-1 rounded-full shadow-md">
+          {t('mystlings.active_for_scenario')}
+        </div>
+      )}
+
       {/* Header */}
       <div className="flex items-center gap-2 mb-3">
         <h3 className="font-bold text-lg">{mystling.name}</h3>
@@ -56,49 +64,28 @@ export default function MystlingCard({
       </div>
 
       {/* Health */}
-      <div className="mb-3">
-        <div className="flex justify-between text-sm mb-1">
-          <span className="text-gray-700">{t('mystlings.health')}:</span>
-          <span className="font-medium">
-            {mystling.currentHealth} / {mystling.maxHealth}
-          </span>
-        </div>
-        <div className="w-full bg-gray-200 rounded-full h-4">
-          <div
-            className={`${getHealthColor()} h-4 rounded-full transition-all`}
-            style={{ width: `${healthPercent}%` }}
-            role="progressbar"
-            aria-valuenow={mystling.currentHealth}
-            aria-valuemin={0}
-            aria-valuemax={mystling.maxHealth}
-          />
-        </div>
-        <div className="text-xs text-gray-500 mt-1">
-          ({Math.round(healthPercent)}%)
-        </div>
+      <div className="mb-4">
+        <HealthCounter
+          label={t('mystlings.health')}
+          current={mystling.currentHealth}
+          max={mystling.maxHealth}
+          onChange={onHealthChange}
+          showProgressBar={true}
+          largeSteps={[-5, 5]}
+        />
       </div>
 
       {/* Crystals */}
       <div className="mb-4">
-        <div className="flex justify-between text-sm mb-1">
-          <span className="text-gray-700">{t('mystlings.crystals')}:</span>
-          <span className="font-medium">
-            {mystling.elementalCrystals} / 10
-          </span>
-        </div>
-        <div className="w-full bg-gray-200 rounded-full h-4">
-          <div
-            className="bg-blue-600 h-4 rounded-full transition-all"
-            style={{ width: `${crystalsPercent}%` }}
-            role="progressbar"
-            aria-valuenow={mystling.elementalCrystals}
-            aria-valuemin={0}
-            aria-valuemax={10}
-          />
-        </div>
-        <div className="text-xs text-gray-500 mt-1">
-          ({Math.round(crystalsPercent)}%)
-        </div>
+        <HealthCounter
+          label={t('mystlings.crystals')}
+          current={mystling.elementalCrystals}
+          max={10}
+          onChange={onCrystalsChange}
+          showProgressBar={true}
+          largeSteps={[-5, 5]}
+          progressBarColor="bg-blue-600"
+        />
       </div>
 
       {/* Active Checkbox */}
@@ -109,7 +96,10 @@ export default function MystlingCard({
         <input
           type="checkbox"
           checked={mystling.isActive}
-          onChange={onToggleActive}
+          onChange={(e) => {
+            e.stopPropagation();
+            onToggleActive();
+          }}
           className="w-5 h-5 text-primary rounded focus:ring-2 focus:ring-primary"
           aria-label={`Toggle active status for ${mystling.name}`}
         />

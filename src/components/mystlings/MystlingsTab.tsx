@@ -27,6 +27,8 @@ export default function MystlingsTab() {
   const updateMystling = useGameStore((state) => state.updateMystling);
   const deleteMystling = useGameStore((state) => state.deleteMystling);
   const toggleMystlingActive = useGameStore((state) => state.toggleMystlingActive);
+  const updateMystlingHealth = useGameStore((state) => state.updateMystlingHealth);
+  const updateMystlingCrystals = useGameStore((state) => state.updateMystlingCrystals);
 
   const handleTooltipEnter = () => {
     setIsTooltipExiting(false);
@@ -88,6 +90,14 @@ export default function MystlingsTab() {
         type: 'error',
       });
     }
+  };
+
+  const handleHealthChange = (id: string, health: number) => {
+    updateMystlingHealth(id, health);
+  };
+
+  const handleCrystalsChange = (id: string, crystals: number) => {
+    updateMystlingCrystals(id, crystals);
   };
 
   const handleSave = (data: Omit<Mystling, 'id'>) => {
@@ -153,6 +163,8 @@ export default function MystlingsTab() {
           onEdit={handleEdit}
           onDelete={handleDelete}
           onToggleActive={handleToggleActive}
+          onHealthChange={handleHealthChange}
+          onCrystalsChange={handleCrystalsChange}
         />
       </div>
 
