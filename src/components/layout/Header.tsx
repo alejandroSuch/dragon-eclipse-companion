@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useGameStore } from '@/stores';
 import LanguageSelector from '@/components/common/LanguageSelector';
 
 interface HeaderProps {
@@ -8,13 +9,21 @@ interface HeaderProps {
 
 export default function Header({ onNewGame, onNewScenario }: HeaderProps) {
   const { t } = useTranslation();
+  const currentScenario = useGameStore((state) => state.meta.currentScenario);
 
   return (
     <header className="h-16 bg-white shadow-md flex items-center justify-between px-3 sm:px-4">
       {/* Title - responsive text size */}
-      <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-primary truncate mr-2">
-        {t('common.app_name')}
-      </h1>
+      <div className="flex flex-col">
+        <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-primary truncate">
+          {t('common.app_name')}
+        </h1>
+        {currentScenario !== null && currentScenario > 0 && (
+          <span className="text-xs sm:text-sm text-gray-600">
+            Scenario #{currentScenario}
+          </span>
+        )}
+      </div>
 
       {/* Actions - hide buttons on mobile, show on tablet+ */}
       <div className="flex gap-2 sm:gap-3 items-center">

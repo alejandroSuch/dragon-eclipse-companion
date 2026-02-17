@@ -52,7 +52,7 @@ export default function ConfirmDialog({
         <h2 id="dialog-title" className="text-xl font-bold mb-4">
           {title}
         </h2>
-        <p id="dialog-description" className="text-gray-700 mb-6">
+        <p id="dialog-description" className="text-gray-700 mb-6 whitespace-pre-line">
           {message}
         </p>
         <div className="flex gap-3 justify-end">

@@ -26,7 +26,7 @@
     "new_game": "Nueva Partida",
     "new_scenario": "Nuevo Escenario",
     "new_game_confirm": "Esto reiniciará TODOS los datos. ¿Estás seguro?",
-    "new_scenario_confirm": "¿Iniciar nuevo escenario? Esto reiniciará la salud de los mystlings, recursos del escenario y estado de batalla. El árbol de exploración, recursos persistentes e inventario se mantendrán.",
+    "new_scenario_confirm": "¿Iniciar nuevo escenario?\n\nSe reiniciará:\n• Salud de mystlings → máxima\n• Cristales de mystlings → 0\n• Recursos del escenario\n• Estado de batalla\n\nSe mantendrá:\n• Árbol de exploración\n• Recursos persistentes\n• Roster de mystlings\n• Inventario\n• Historial",
     "new_game_success": "¡Nueva partida iniciada!",
     "new_scenario_success": "¡Nuevo escenario iniciado!"
   }
