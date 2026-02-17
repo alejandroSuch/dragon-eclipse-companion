@@ -39,6 +39,33 @@
     "delete_latest_confirm": "Delete the most recent script? This cannot be undone.",
     "delete_script_confirm": "Delete this script? This action cannot be undone."
   },
+  "mystlings": {
+    "add_mystling": "Add Mystling",
+    "edit_mystling": "Edit Mystling",
+    "name": "Name",
+    "max_health": "Max Health",
+    "current_health": "Current Health",
+    "elemental_crystals": "Elemental Crystals",
+    "element": "Element",
+    "active_for_scenario": "Active for scenario",
+    "health": "Health",
+    "crystals": "Crystals",
+    "mystling_added": "Mystling added successfully",
+    "mystling_updated": "Mystling updated successfully",
+    "mystling_deleted": "Mystling deleted",
+    "delete_mystling_confirm": "Are you sure you want to delete {{name}}?",
+    "cannot_delete_active": "Cannot delete active mystlings",
+    "max_active_error": "Maximum 2 mystlings can be active",
+    "empty_state": "No mystlings yet. Tame your first creature!",
+    "elements": {
+      "fire": "Fire",
+      "water": "Water",
+      "earth": "Earth",
+      "air": "Air",
+      "dark": "Dark",
+      "light": "Light"
+    }
+  },
   "validation": {
     "required": "This field is required",
     "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",

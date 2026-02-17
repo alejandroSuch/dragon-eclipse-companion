@@ -39,6 +39,33 @@
     "delete_latest_confirm": "¿Eliminar el script más reciente? Esta acción no se puede deshacer.",
     "delete_script_confirm": "¿Eliminar este script? Esta acción no se puede deshacer."
   },
+  "mystlings": {
+    "add_mystling": "Añadir Mystling",
+    "edit_mystling": "Editar Mystling",
+    "name": "Nombre",
+    "max_health": "Salud Máxima",
+    "current_health": "Salud Actual",
+    "elemental_crystals": "Cristales Elementales",
+    "element": "Elemento",
+    "active_for_scenario": "Activo para escenario",
+    "health": "Salud",
+    "crystals": "Cristales",
+    "mystling_added": "Mystling añadido exitosamente",
+    "mystling_updated": "Mystling actualizado exitosamente",
+    "mystling_deleted": "Mystling eliminado",
+    "delete_mystling_confirm": "¿Estás seguro de que quieres eliminar a {{name}}?",
+    "cannot_delete_active": "No se pueden eliminar mystlings activos",
+    "max_active_error": "Máximo 2 mystlings pueden estar activos",
+    "empty_state": "Aún no hay mystlings. ¡Doma tu primera criatura!",
+    "elements": {
+      "fire": "Fuego",
+      "water": "Agua",
+      "earth": "Tierra",
+      "air": "Aire",
+      "dark": "Oscuridad",
+      "light": "Luz"
+    }
+  },
   "validation": {
     "required": "Este campo es obligatorio",
     "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",

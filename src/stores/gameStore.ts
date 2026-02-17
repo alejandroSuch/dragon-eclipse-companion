@@ -59,6 +59,14 @@ interface GameActions {
   addScriptNode: (scriptId: string, notes: string, parentId?: string) => void;
   updateScriptNode: (nodeId: string, notes: string) => void;
   deleteScriptNode: (nodeId: string) => void;
+
+  // Mystlings
+  addMystling: (mystling: Omit<Mystling, 'id'>) => void;
+  updateMystling: (id: string, updates: Partial<Mystling>) => void;
+  deleteMystling: (id: string) => void;
+  toggleMystlingActive: (id: string) => void;
+  updateMystlingHealth: (id: string, health: number) => void;
+  updateMystlingCrystals: (id: string, crystals: number) => void;
 }
 
 // Create store with persistence
@@ -174,6 +182,92 @@ export const useGameStore = create<GameState & GameActions>()(
             tree: finalTree,
           },
         });
+      },
+
+      // Mystlings
+      addMystling: (mystling) => {
+        const state = get();
+        const newMystling: Mystling = {
+          ...mystling,
+          id: uuidv4(),
+        };
+        set({
+          mystlings: {
+            ...state.mystlings,
+            roster: [...state.mystlings.roster, newMystling],
+          },
+          meta: {
+            ...state.meta,
+            lastModified: Date.now(),
+          },
+        });
+      },
+
+      updateMystling: (id, updates) => {
+        const state = get();
+        set({
+          mystlings: {
+            ...state.mystlings,
+            roster: state.mystlings.roster.map((m) =>
+              m.id === id ? { ...m, ...updates } : m
+            ),
+          },
+          meta: {
+            ...state.meta,
+            lastModified: Date.now(),
+          },
+        });
+      },
+
+      deleteMystling: (id) => {
+        const state = get();
+        const mystling = state.mystlings.roster.find((m) => m.id === id);
+        if (mystling?.isActive) {
+          throw new Error('Cannot delete active mystlings');
+        }
+        set({
+          mystlings: {
+            ...state.mystlings,
+            roster: state.mystlings.roster.filter((m) => m.id !== id),
+          },
+          meta: {
+            ...state.meta,
+            lastModified: Date.now(),
+          },
+        });
+      },
+
+      toggleMystlingActive: (id) => {
+        const state = get();
+        const mystling = state.mystlings.roster.find((m) => m.id === id);
+        if (!mystling) return;
+
+        const currentActiveCount = state.mystlings.roster.filter(
+          (m) => m.isActive
+        ).length;
+
+        if (!mystling.isActive && currentActiveCount >= 2) {
+          throw new Error('Maximum 2 mystlings can be active');
+        }
+
+        get().updateMystling(id, { isActive: !mystling.isActive });
+      },
+
+      updateMystlingHealth: (id, health) => {
+        const state = get();
+        const mystling = state.mystlings.roster.find((m) => m.id === id);
+        if (!mystling) return;
+
+        const clampedHealth = Math.max(
+          0,
+          Math.min(health, mystling.maxHealth)
+        );
+        get().updateMystling(id, { currentHealth: clampedHealth });
+      },
+
+      updateMystlingCrystals: (id, crystals) => {
+        const clampedCrystals = Math.max(0, Math.min(crystals, 10));
+        get().updateMystling(id, { elementalCrystals: clampedCrystals });
       },
     }),
     {
