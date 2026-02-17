@@ -1,10 +1,12 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { TabId } from '@/types/navigation';
+import { useGameStore } from '@/stores';
 import Header from './Header';
 import TabNavigation from './TabNavigation';
 import TabContent from './TabContent';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
+import Toast, { ToastType } from '@/components/common/Toast';
 
 interface LayoutProps {
   children?: React.ReactNode;
@@ -12,10 +14,20 @@ interface LayoutProps {
 
 type DialogType = 'new_game' | 'new_scenario' | null;
 
+interface ToastState {
+  message: string;
+  type: ToastType;
+}
+
 export default function Layout({ children }: LayoutProps) {
   const { t } = useTranslation();
   const [activeTab, setActiveTab] = useState<TabId>('exploration');
   const [dialogType, setDialogType] = useState<DialogType>(null);
+  const [toast, setToast] = useState<ToastState | null>(null);
+
+  // Get store actions
+  const resetGame = useGameStore((state) => state.resetGame);
+  const startNewScenario = useGameStore((state) => state.startNewScenario);
 
   const handleNewGame = () => {
     setDialogType('new_game');
@@ -27,11 +39,19 @@ export default function Layout({ children }: LayoutProps) {
 
   const handleConfirmDialog = () => {
     if (dialogType === 'new_game') {
-      // TODO: Implement new game logic in future US
-      console.log('New game started');
+      resetGame();
+      setActiveTab('exploration');
+      window.location.hash = 'exploration';
+      setToast({
+        message: t('actions.new_game_success'),
+        type: 'success',
+      });
     } else if (dialogType === 'new_scenario') {
-      // TODO: Implement new scenario logic in future US
-      console.log('New scenario started');
+      startNewScenario();
+      setToast({
+        message: t('actions.new_scenario_success'),
+        type: 'success',
+      });
     }
     setDialogType(null);
   };
@@ -77,6 +97,14 @@ export default function Layout({ children }: LayoutProps) {
         onConfirm={handleConfirmDialog}
         onCancel={() => setDialogType(null)}
       />
+
+      {toast && (
+        <Toast
+          message={toast.message}
+          type={toast.type}
+          onClose={() => setToast(null)}
+        />
+      )}
     </div>
   );
 }
