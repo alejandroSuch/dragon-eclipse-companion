@@ -214,12 +214,12 @@ describe('LanguageSelector', () => {
       const button = screen.getByRole('button', { name: /select language/i });
       const arrow = button.querySelector('svg');
 
-      expect(arrow?.className).not.toContain('rotate-180');
+      expect(arrow?.classList.contains('rotate-180')).toBe(false);
 
       fireEvent.click(button);
 
       await waitFor(() => {
-        expect(arrow?.className).toContain('rotate-180');
+        expect(arrow?.classList.contains('rotate-180')).toBe(true);
       });
     });
   });

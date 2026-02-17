@@ -36,7 +36,7 @@ describe('gameStore', () => {
     it('should have default meta values', () => {
       const state = useGameStore.getState();
 
-      expect(state.meta.version).toBe('1.0.0');
+      expect(state.meta.version).toBe('1.1.0');
       expect(state.meta.currentScenario).toBeNull();
       expect(state.meta.createdAt).toBeGreaterThan(0);
       expect(state.meta.lastModified).toBeGreaterThan(0);
@@ -74,7 +74,7 @@ describe('gameStore', () => {
             {
               id: 'test-1',
               scriptId: 'A15',
-              decision: 'Test decision',
+              notes: 'Test notes',
               timestamp: Date.now(),
               parentId: null,
               children: [],
@@ -117,7 +117,7 @@ describe('gameStore', () => {
             {
               id: 'test',
               scriptId: 'A1',
-              decision: 'test',
+              notes: 'test',
               timestamp: Date.now(),
               parentId: null,
               children: [],
@@ -206,7 +206,7 @@ describe('gameStore', () => {
       useGameStore.getState().resetGame();
       const state = useGameStore.getState();
 
-      expect(state.meta.version).toBe('1.0.0');
+      expect(state.meta.version).toBe('1.1.0');
     });
 
     it('should reset currentScenario to null', () => {
@@ -446,7 +446,7 @@ describe('gameStore', () => {
             {
               id: 'node-1',
               scriptId: 'A1',
-              decision: 'Keep this',
+              notes: 'Keep this',
               timestamp: Date.now(),
               parentId: null,
               children: [],
@@ -459,7 +459,7 @@ describe('gameStore', () => {
 
       const state = useGameStore.getState();
       expect(state.exploration.tree).toHaveLength(1);
-      expect(state.exploration.tree[0].decision).toBe('Keep this');
+      expect(state.exploration.tree[0].notes).toBe('Keep this');
     });
 
     it('should NOT reset inventory', () => {

@@ -5,7 +5,7 @@ export interface ExplorationState {
 export interface ScriptNode {
   id: string; // UUID
   scriptId: string; // e.g., "A15", "B32"
-  decision: string; // max 100 chars
+  notes: string; // Optional notes, max 100 chars
   timestamp: number;
   parentId: string | null;
   children: string[]; // array of child node IDs

@@ -24,7 +24,25 @@
   },
   "exploration": {
     "empty_state": "Sin exploración aún. ¡Agrega tu primer script!",
-    "empty_state_hint": "Comienza tu aventura agregando un nodo de script para rastrear tu viaje."
+    "empty_state_hint": "Comienza tu aventura agregando un nodo de script para rastrear tu viaje.",
+    "add_script": "Agregar Script",
+    "edit_notes": "Editar Notas",
+    "edit_script": "Editar Script",
+    "delete_latest": "Eliminar Último",
+    "delete_script": "Eliminar Script",
+    "script_id": "ID de Script",
+    "notes": "Notas",
+    "add_notes_placeholder": "Agrega notas sobre este script (opcional)",
+    "add_script_success": "¡Script agregado exitosamente!",
+    "notes_updated_success": "¡Notas actualizadas exitosamente!",
+    "script_deleted_success": "¡Script eliminado exitosamente!",
+    "delete_latest_confirm": "¿Eliminar el script más reciente? Esta acción no se puede deshacer.",
+    "delete_script_confirm": "¿Eliminar este script? Esta acción no se puede deshacer."
+  },
+  "validation": {
+    "required": "Este campo es obligatorio",
+    "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",
+    "max_length": "Máximo {{max}} caracteres"
   },
   "actions": {
     "new_game": "Nueva Partida",

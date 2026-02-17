@@ -6,21 +6,18 @@ import ScriptNodeComponent from './ScriptNodeComponent';
 interface ExplorationTreeProps {
   nodes: ScriptNode[];
   onNodeClick?: (nodeId: string) => void;
+  onDeleteLatest?: () => void;
 }
 
-export default function ExplorationTree({ nodes, onNodeClick }: ExplorationTreeProps) {
+export default function ExplorationTree({ nodes, onNodeClick, onDeleteLatest }: ExplorationTreeProps) {
   const { t } = useTranslation();
   const latestNodeRef = useRef<HTMLDivElement>(null);
 
-  // Find leaf nodes (nodes with no children)
-  const leafNodes = nodes.filter(node => node.children.length === 0);
+  // Sort nodes by timestamp descending (newest first)
+  const sortedNodes = [...nodes].sort((a, b) => b.timestamp - a.timestamp);
 
-  // Find latest node (most recent timestamp among leaf nodes)
-  const latestNode = leafNodes.length > 0
-    ? leafNodes.reduce((latest, current) =>
-        current.timestamp > latest.timestamp ? current : latest
-      )
-    : null;
+  // Find latest node (first in sorted list)
+  const latestNode = sortedNodes.length > 0 ? sortedNodes[0] : null;
 
   // Auto-scroll to latest node on load
   useEffect(() => {
@@ -50,59 +47,38 @@ export default function ExplorationTree({ nodes, onNodeClick }: ExplorationTreeP
     );
   }
 
-  // Build tree structure - organize nodes by hierarchy
-  const rootNodes = nodes.filter(node => node.parentId === null);
-
-  // Recursive function to render a node and its children
-  const renderNode = (node: ScriptNode, level: number = 0): JSX.Element => {
-    const isLatest = latestNode?.id === node.id;
-    const children = nodes.filter(n => n.parentId === node.id);
-
-    return (
-      <div key={node.id} className="flex flex-col items-start">
-        {/* Node container with reference for latest */}
-        <div
-          ref={isLatest ? latestNodeRef : null}
-          className="mb-4"
-        >
-          <ScriptNodeComponent
-            node={node}
-            isLatest={isLatest}
-            onClick={() => onNodeClick?.(node.id)}
-          />
-        </div>
-
-        {/* Children */}
-        {children.length > 0 && (
-          <div className="relative ml-8 pl-4 border-l-2 border-gray-300">
-            {/* Connecting line indicator */}
-            <div className="absolute -left-[2px] top-0 w-4 h-6 border-b-2 border-gray-300" />
-
-            <div className="space-y-4">
-              {children.map(child => renderNode(child, level + 1))}
-            </div>
-          </div>
-        )}
-      </div>
-    );
-  };
-
   return (
     <div className="w-full h-full overflow-auto p-6 scroll-smooth">
-      <div className="min-w-max">
-        {/* Desktop: Horizontal layout */}
-        <div className="hidden md:flex md:flex-row md:gap-8 md:items-start">
-          {rootNodes.map(node => (
-            <div key={node.id} className="flex flex-row gap-8 items-start">
-              {renderNode(node)}
-            </div>
-          ))}
-        </div>
+      {/* Vertical linear list - sorted by date descending */}
+      <div className="flex flex-col items-center max-w-md mx-auto">
+        {sortedNodes.map((node, index) => {
+          const isLatest = latestNode?.id === node.id;
+          const isLast = index === sortedNodes.length - 1;
 
-        {/* Mobile/Tablet: Vertical layout */}
-        <div className="md:hidden flex flex-col gap-4">
-          {rootNodes.map(node => renderNode(node))}
-        </div>
+          return (
+            <div key={node.id} className="flex flex-col items-center w-full">
+              {/* Node container */}
+              <div
+                ref={isLatest ? latestNodeRef : null}
+                className="w-full"
+              >
+                <ScriptNodeComponent
+                  node={node}
+                  isLatest={isLatest}
+                  onClick={() => onNodeClick?.(node.id)}
+                  onDelete={isLatest ? onDeleteLatest : undefined}
+                />
+              </div>
+
+              {/* Connector line (except for last node) */}
+              {!isLast && (
+                <div className="flex justify-center w-full my-2">
+                  <div className="w-0.5 h-8 bg-gray-300" />
+                </div>
+              )}
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -15,6 +15,11 @@ export function formatDate(
 ): string {
   const dateObj = typeof date === 'string' || typeof date === 'number' ? new Date(date) : date;
 
+  // Check if date is valid
+  if (isNaN(dateObj.getTime())) {
+    return 'Invalid Date';
+  }
+
   const defaultOptions: Intl.DateTimeFormatOptions = {
     year: 'numeric',
     month: 'long',
@@ -121,7 +126,7 @@ export function formatRelativeTime(
 ): string {
   const dateObj = typeof date === 'string' || typeof date === 'number' ? new Date(date) : date;
   const now = new Date();
-  const diffInSeconds = Math.floor((dateObj.getTime() - now.getTime()) / 1000);
+  const diffInSeconds = Math.floor((now.getTime() - dateObj.getTime()) / 1000);
 
   const rtf = new Intl.RelativeTimeFormat(locale, { numeric: 'auto' });
 
@@ -138,7 +143,7 @@ export function formatRelativeTime(
   for (const { unit, seconds } of units) {
     const value = Math.floor(diffInSeconds / seconds);
     if (Math.abs(value) >= 1) {
-      return rtf.format(value, unit);
+      return rtf.format(-value, unit); // Negative for past dates
     }
   }
 

@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
 
@@ -10,13 +10,21 @@ interface ToastProps {
 }
 
 export default function Toast({ message, type = 'success', duration = 3000, onClose }: ToastProps) {
+  const [isExiting, setIsExiting] = useState(false);
+
   useEffect(() => {
     const timer = setTimeout(() => {
-      onClose();
+      handleClose();
     }, duration);
 
     return () => clearTimeout(timer);
-  }, [duration, onClose]);
+  }, [duration]);
+
+  const handleClose = () => {
+    setIsExiting(true);
+    // Call onClose immediately for manual close
+    onClose();
+  };
 
   const typeStyles = {
     success: 'bg-green-600 text-white',
@@ -66,14 +74,17 @@ export default function Toast({ message, type = 'success', duration = 3000, onCl
 
   return (
     <div
-      className={`fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg ${typeStyles[type]} animate-slide-up`}
+      style={{
+        animation: isExiting ? 'toast-out 0.3s ease-in forwards' : 'toast-in 0.3s ease-out forwards'
+      }}
+      className={`fixed bottom-4 right-4 z-50 flex items-center gap-3 px-4 py-3 rounded-lg shadow-lg animate-slide-up ${typeStyles[type]}`}
       role="alert"
       aria-live="assertive"
     >
       {icons[type]}
       <span className="text-sm font-medium">{message}</span>
       <button
-        onClick={onClose}
+        onClick={handleClose}
         className="ml-2 hover:opacity-75 transition-opacity"
         aria-label="Close notification"
       >

@@ -15,7 +15,7 @@ describe('ExplorationTree', () => {
     {
       id: 'node-1',
       scriptId: 'A15',
-      decision: 'Go left',
+      notes: 'Go left',
       timestamp: Date.now() - 3600000, // 1 hour ago
       parentId: null,
       children: ['node-2'],
@@ -23,7 +23,7 @@ describe('ExplorationTree', () => {
     {
       id: 'node-2',
       scriptId: 'A16',
-      decision: 'Open the door',
+      notes: 'Open the door',
       timestamp: Date.now() - 1800000, // 30 min ago
       parentId: 'node-1',
       children: [],
@@ -54,7 +54,7 @@ describe('ExplorationTree', () => {
       expect(screen.getAllByText('A16')[0]).toBeInTheDocument();
     });
 
-    it('should render decision text', () => {
+    it('should render notes text', () => {
       renderWithI18n(<ExplorationTree nodes={mockNodes} />);
       expect(screen.getAllByText('Go left')[0]).toBeInTheDocument();
       expect(screen.getAllByText('Open the door')[0]).toBeInTheDocument();
@@ -104,7 +104,7 @@ describe('ExplorationTree', () => {
         {
           id: 'node-1',
           scriptId: 'A1',
-          decision: 'First',
+          notes: 'First',
           timestamp: 1000,
           parentId: null,
           children: ['node-2'],
@@ -112,7 +112,7 @@ describe('ExplorationTree', () => {
         {
           id: 'node-2',
           scriptId: 'A2',
-          decision: 'Second',
+          notes: 'Second',
           timestamp: 2000,
           parentId: 'node-1',
           children: [],
@@ -120,7 +120,7 @@ describe('ExplorationTree', () => {
         {
           id: 'node-3',
           scriptId: 'A3',
-          decision: 'Third',
+          notes: 'Third',
           timestamp: 3000,
           parentId: null,
           children: [],
@@ -137,7 +137,7 @@ describe('ExplorationTree', () => {
         {
           id: 'parent',
           scriptId: 'A1',
-          decision: 'Parent',
+          notes: 'Parent',
           timestamp: 5000, // Most recent but has children
           parentId: null,
           children: ['child'],
@@ -145,7 +145,7 @@ describe('ExplorationTree', () => {
         {
           id: 'child',
           scriptId: 'A2',
-          decision: 'Child',
+          notes: 'Child',
           timestamp: 1000,
           parentId: 'parent',
           children: [],
@@ -165,7 +165,7 @@ describe('ExplorationTree', () => {
         {
           id: 'root',
           scriptId: 'A1',
-          decision: 'Root',
+          notes: 'Root',
           timestamp: 1000,
           parentId: null,
           children: ['child1', 'child2'],
@@ -173,7 +173,7 @@ describe('ExplorationTree', () => {
         {
           id: 'child1',
           scriptId: 'A2',
-          decision: 'Child 1',
+          notes: 'Child 1',
           timestamp: 2000,
           parentId: 'root',
           children: [],
@@ -181,7 +181,7 @@ describe('ExplorationTree', () => {
         {
           id: 'child2',
           scriptId: 'A3',
-          decision: 'Child 2',
+          notes: 'Child 2',
           timestamp: 3000,
           parentId: 'root',
           children: [],
@@ -200,7 +200,7 @@ describe('ExplorationTree', () => {
         {
           id: 'root1',
           scriptId: 'A1',
-          decision: 'Root 1',
+          notes: 'Root 1',
           timestamp: 1000,
           parentId: null,
           children: [],
@@ -208,7 +208,7 @@ describe('ExplorationTree', () => {
         {
           id: 'root2',
           scriptId: 'B1',
-          decision: 'Root 2',
+          notes: 'Root 2',
           timestamp: 2000,
           parentId: null,
           children: [],

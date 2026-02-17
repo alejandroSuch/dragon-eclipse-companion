@@ -24,7 +24,25 @@
   },
   "exploration": {
     "empty_state": "No exploration yet. Add your first script!",
-    "empty_state_hint": "Start your adventure by adding a script node to track your journey."
+    "empty_state_hint": "Start your adventure by adding a script node to track your journey.",
+    "add_script": "Add Script",
+    "edit_notes": "Edit Notes",
+    "edit_script": "Edit Script",
+    "delete_latest": "Delete Latest",
+    "delete_script": "Delete Script",
+    "script_id": "Script ID",
+    "notes": "Notes",
+    "add_notes_placeholder": "Add any notes about this script (optional)",
+    "add_script_success": "Script added successfully!",
+    "notes_updated_success": "Notes updated successfully!",
+    "script_deleted_success": "Script deleted successfully!",
+    "delete_latest_confirm": "Delete the most recent script? This cannot be undone.",
+    "delete_script_confirm": "Delete this script? This action cannot be undone."
+  },
+  "validation": {
+    "required": "This field is required",
+    "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",
+    "max_length": "Maximum {{max}} characters"
   },
   "actions": {
     "new_game": "New Game",
