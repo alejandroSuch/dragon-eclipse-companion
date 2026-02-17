@@ -22,6 +22,10 @@
     "history": "History",
     "inventory": "Inventory"
   },
+  "exploration": {
+    "empty_state": "No exploration yet. Add your first script!",
+    "empty_state_hint": "Start your adventure by adding a script node to track your journey."
+  },
   "actions": {
     "new_game": "New Game",
     "new_scenario": "New Scenario",

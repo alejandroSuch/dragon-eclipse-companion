@@ -1,5 +1,5 @@
 import { TabId } from '@/types/navigation';
-import ExplorationTab from '@/components/exploration/ExplorationTab';
+import ExplorationTab from '@/components/tabs/ExplorationTab';
 import MystlingsTab from '@/components/mystlings/MystlingsTab';
 import BattleTab from '@/components/battle/BattleTab';
 import ResourcesTab from '@/components/resources/ResourcesTab';
