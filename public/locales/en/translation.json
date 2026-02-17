@@ -1,0 +1,34 @@
+{
+  "common": {
+    "app_name": "Dragon Eclipse Companion",
+    "save": "Save",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "delete": "Delete",
+    "add": "Add",
+    "edit": "Edit",
+    "close": "Close",
+    "yes": "Yes",
+    "no": "No",
+    "loading": "Loading...",
+    "error": "Error",
+    "success": "Success"
+  },
+  "navigation": {
+    "exploration": "Exploration",
+    "mystlings": "Mystlings",
+    "battle": "Battle",
+    "resources": "Resources",
+    "history": "History",
+    "inventory": "Inventory"
+  },
+  "actions": {
+    "new_game": "New Game",
+    "new_scenario": "New Scenario",
+    "new_game_confirm": "This will reset ALL data. Are you sure?",
+    "new_scenario_confirm": "Start new scenario? This will reset mystling health, scenario resources, and battle state. Exploration tree, persistent resources, and inventory will be kept.",
+    "new_game_success": "New game started!",
+    "new_scenario_success": "New scenario started!"
+  }
+}
+
