@@ -67,6 +67,11 @@ interface GameActions {
   toggleMystlingActive: (id: string) => void;
   updateMystlingHealth: (id: string, health: number) => void;
   updateMystlingCrystals: (id: string, crystals: number) => void;
+
+  // Battle
+  startBattle: (selectedMystlingId: string) => void;
+  updateBattlePlayerHealth: (health: number) => void;
+  endBattle: () => void;
 }
 
 // Create store with persistence
@@ -242,12 +247,23 @@ export const useGameStore = create<GameState & GameActions>()(
         const mystling = state.mystlings.roster.find((m) => m.id === id);
         if (!mystling) return;
 
-        const currentActiveCount = state.mystlings.roster.filter(
-          (m) => m.isActive
-        ).length;
+        const activeMystlings = state.mystlings.roster.filter((m) => m.isActive);
+        const currentActiveCount = activeMystlings.length;
 
-        if (!mystling.isActive && currentActiveCount >= 2) {
-          throw new Error('Maximum 2 mystlings can be active');
+        // If activating a mystling
+        if (!mystling.isActive) {
+          // Check maximum count
+          if (currentActiveCount >= 2) {
+            throw new Error('Maximum 2 mystlings can be active');
+          }
+
+          // Check for duplicate elements
+          const hasSameElement = activeMystlings.some(
+            (m) => m.element === mystling.element
+          );
+          if (hasSameElement) {
+            throw new Error('Cannot select mystlings with the same element');
+          }
         }
 
         get().updateMystling(id, { isActive: !mystling.isActive });
@@ -268,6 +284,71 @@ export const useGameStore = create<GameState & GameActions>()(
       updateMystlingCrystals: (id, crystals) => {
         const clampedCrystals = Math.max(0, Math.min(crystals, 10));
         get().updateMystling(id, { elementalCrystals: clampedCrystals });
+      },
+
+      // Battle
+      startBattle: (selectedMystlingId) => {
+        const state = get();
+        const mystling = state.mystlings.roster.find((m) => m.id === selectedMystlingId);
+        if (!mystling) return;
+
+        set({
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: mystling.currentHealth,
+              enemyCurrentHealth: 0,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId,
+            },
+          },
+          meta: {
+            ...state.meta,
+            lastModified: Date.now(),
+          },
+        });
+      },
+
+      updateBattlePlayerHealth: (health) => {
+        const state = get();
+        if (!state.battle.currentState) return;
+
+        const { selectedMystlingId } = state.battle.currentState;
+        const mystling = state.mystlings.roster.find((m) => m.id === selectedMystlingId);
+        if (!mystling) return;
+
+        const clampedHealth = Math.max(0, Math.min(health, mystling.maxHealth));
+
+        // Update both battle state and mystling health
+        set({
+          battle: {
+            ...state.battle,
+            currentState: {
+              ...state.battle.currentState,
+              playerCurrentHealth: clampedHealth,
+            },
+          },
+        });
+
+        get().updateMystlingHealth(selectedMystlingId, clampedHealth);
+      },
+
+      endBattle: () => {
+        const state = get();
+        set({
+          battle: {
+            isActive: false,
+            setup: null,
+            currentState: null,
+          },
+          meta: {
+            ...state.meta,
+            lastModified: Date.now(),
+          },
+        });
       },
     }),
     {

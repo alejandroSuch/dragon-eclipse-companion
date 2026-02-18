@@ -495,6 +495,312 @@ describe('gameStore', () => {
     });
   });
 
+  describe('Battle Actions', () => {
+    describe('startBattle', () => {
+      it('should start battle with selected mystling', () => {
+        // Add a mystling first
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 15,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().startBattle('mystling-1');
+
+        const state = useGameStore.getState();
+        expect(state.battle.isActive).toBe(true);
+        expect(state.battle.currentState).toBeDefined();
+        expect(state.battle.currentState?.selectedMystlingId).toBe('mystling-1');
+        expect(state.battle.currentState?.playerCurrentHealth).toBe(15);
+      });
+
+      it('should not start battle if mystling not found', () => {
+        useGameStore.getState().startBattle('non-existent');
+
+        const state = useGameStore.getState();
+        expect(state.battle.isActive).toBe(false);
+      });
+    });
+
+    describe('updateBattlePlayerHealth', () => {
+      it('should update both battle and mystling health', () => {
+        // Setup mystling and battle
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 15,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: 15,
+              enemyCurrentHealth: 20,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().updateBattlePlayerHealth(10);
+
+        const state = useGameStore.getState();
+        expect(state.battle.currentState?.playerCurrentHealth).toBe(10);
+        expect(state.mystlings.roster[0].currentHealth).toBe(10);
+      });
+
+      it('should clamp health to max value', () => {
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 15,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: 15,
+              enemyCurrentHealth: 20,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().updateBattlePlayerHealth(25);
+
+        const state = useGameStore.getState();
+        expect(state.battle.currentState?.playerCurrentHealth).toBe(20);
+        expect(state.mystlings.roster[0].currentHealth).toBe(20);
+      });
+
+      it('should clamp health to 0', () => {
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 15,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: 15,
+              enemyCurrentHealth: 20,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().updateBattlePlayerHealth(-5);
+
+        const state = useGameStore.getState();
+        expect(state.battle.currentState?.playerCurrentHealth).toBe(0);
+        expect(state.mystlings.roster[0].currentHealth).toBe(0);
+      });
+    });
+
+    describe('endBattle', () => {
+      it('should end battle and reset battle state', () => {
+        useGameStore.setState({
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: 10,
+              enemyCurrentHealth: 15,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().endBattle();
+
+        const state = useGameStore.getState();
+        expect(state.battle.isActive).toBe(false);
+        expect(state.battle.setup).toBeNull();
+        expect(state.battle.currentState).toBeNull();
+      });
+
+      it('should persist mystling health changes after battle', () => {
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 10,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+          battle: {
+            isActive: true,
+            setup: null,
+            currentState: {
+              playerCurrentHealth: 10,
+              enemyCurrentHealth: 15,
+              enemyDeck: [],
+              activeCardIndex: 0,
+              discardedIndices: [],
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+        } as Partial<GameState>);
+
+        useGameStore.getState().endBattle();
+
+        const state = useGameStore.getState();
+        expect(state.mystlings.roster[0].currentHealth).toBe(10);
+      });
+    });
+  });
+
+  describe('Mystling Element Validation', () => {
+    it('should prevent activating mystlings with same element', () => {
+      useGameStore.setState({
+        mystlings: {
+          roster: [
+            {
+              id: 'mystling-1',
+              name: 'Fire Mystling 1',
+              currentHealth: 10,
+              maxHealth: 20,
+              elementalCrystals: 5,
+              element: 'fire',
+              isActive: true,
+            },
+            {
+              id: 'mystling-2',
+              name: 'Fire Mystling 2',
+              currentHealth: 15,
+              maxHealth: 20,
+              elementalCrystals: 3,
+              element: 'fire',
+              isActive: false,
+            },
+          ],
+          activeIds: [],
+        },
+      } as Partial<GameState>);
+
+      expect(() => {
+        useGameStore.getState().toggleMystlingActive('mystling-2');
+      }).toThrow('Cannot select mystlings with the same element');
+    });
+
+    it('should allow activating mystlings with different elements', () => {
+      useGameStore.setState({
+        mystlings: {
+          roster: [
+            {
+              id: 'mystling-1',
+              name: 'Fire Mystling',
+              currentHealth: 10,
+              maxHealth: 20,
+              elementalCrystals: 5,
+              element: 'fire',
+              isActive: true,
+            },
+            {
+              id: 'mystling-2',
+              name: 'Water Mystling',
+              currentHealth: 15,
+              maxHealth: 20,
+              elementalCrystals: 3,
+              element: 'water',
+              isActive: false,
+            },
+          ],
+          activeIds: [],
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().toggleMystlingActive('mystling-2');
+
+      const state = useGameStore.getState();
+      expect(state.mystlings.roster[1].isActive).toBe(true);
+    });
+
+    it('should allow deactivating mystlings regardless of element', () => {
+      useGameStore.setState({
+        mystlings: {
+          roster: [
+            {
+              id: 'mystling-1',
+              name: 'Fire Mystling',
+              currentHealth: 10,
+              maxHealth: 20,
+              elementalCrystals: 5,
+              element: 'fire',
+              isActive: true,
+            },
+          ],
+          activeIds: [],
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().toggleMystlingActive('mystling-1');
+
+      const state = useGameStore.getState();
+      expect(state.mystlings.roster[0].isActive).toBe(false);
+    });
+  });
+
   describe('Store Persistence', () => {
     it('should persist state to localStorage', () => {
       const state = useGameStore.getState();

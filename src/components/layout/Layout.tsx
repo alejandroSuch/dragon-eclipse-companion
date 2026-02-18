@@ -7,6 +7,7 @@ import TabNavigation from './TabNavigation';
 import TabContent from './TabContent';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Toast, { ToastType } from '@/components/common/Toast';
+import MystlingSelectionModal from '@/components/mystlings/MystlingSelectionModal';
 
 interface LayoutProps {
   children?: React.ReactNode;
@@ -24,10 +25,13 @@ export default function Layout({ children }: LayoutProps) {
   const [activeTab, setActiveTab] = useState<TabId>('exploration');
   const [dialogType, setDialogType] = useState<DialogType>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
+  const [showMystlingSelection, setShowMystlingSelection] = useState(false);
 
-  // Get store actions
+  // Get store data and actions
+  const mystlings = useGameStore((state) => state.mystlings.roster);
   const resetGame = useGameStore((state) => state.resetGame);
   const startNewScenario = useGameStore((state) => state.startNewScenario);
+  const updateMystling = useGameStore((state) => state.updateMystling);
 
   const handleNewGame = () => {
     setDialogType('new_game');
@@ -46,14 +50,40 @@ export default function Layout({ children }: LayoutProps) {
         message: t('actions.new_game_success'),
         type: 'success',
       });
+      setDialogType(null);
     } else if (dialogType === 'new_scenario') {
-      startNewScenario();
-      setToast({
-        message: t('actions.new_scenario_success'),
-        type: 'success',
-      });
+      // Close dialog and open mystling selection
+      setDialogType(null);
+      setShowMystlingSelection(true);
     }
-    setDialogType(null);
+  };
+
+  const handleMystlingSelectionConfirm = (selectedIds: string[]) => {
+    // First, deactivate all mystlings
+    mystlings.forEach((m) => {
+      if (m.isActive) {
+        updateMystling(m.id, { isActive: false });
+      }
+    });
+
+    // Then activate the selected ones
+    selectedIds.forEach((id) => {
+      updateMystling(id, { isActive: true });
+    });
+
+    // Start new scenario
+    startNewScenario();
+
+    // Close modal and show success toast
+    setShowMystlingSelection(false);
+    setToast({
+      message: t('actions.new_scenario_success'),
+      type: 'success',
+    });
+  };
+
+  const handleMystlingSelectionCancel = () => {
+    setShowMystlingSelection(false);
   };
 
   const handleTabChange = (tab: TabId) => {
@@ -96,6 +126,13 @@ export default function Layout({ children }: LayoutProps) {
         message={t('actions.new_scenario_confirm')}
         onConfirm={handleConfirmDialog}
         onCancel={() => setDialogType(null)}
+      />
+
+      <MystlingSelectionModal
+        isOpen={showMystlingSelection}
+        mystlings={mystlings}
+        onConfirm={handleMystlingSelectionConfirm}
+        onCancel={handleMystlingSelectionCancel}
       />
 
       {toast && (

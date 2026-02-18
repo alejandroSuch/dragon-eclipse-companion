@@ -272,7 +272,7 @@ describe('MystlingCard', () => {
       const activeMystling = { ...mockMystling, isActive: true };
       renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} />);
       // Badge text appears in the active badge
-      const badges = screen.getAllByText(/active for scenario/i);
+      const badges = screen.getAllByText(/selected for scenario/i);
       expect(badges.length).toBeGreaterThan(0);
     });
 
@@ -294,7 +294,7 @@ describe('MystlingCard', () => {
 
     it('should display active label', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
-      expect(screen.getByText(/active for scenario/i)).toBeInTheDocument();
+      expect(screen.getByText(/selected for scenario/i)).toBeInTheDocument();
     });
 
     it('should not trigger onEdit when checkbox is clicked', async () => {
@@ -306,6 +306,80 @@ describe('MystlingCard', () => {
 
       expect(mockOnToggleActive).toHaveBeenCalledTimes(1);
       expect(mockOnEdit).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('In Battle Badge', () => {
+    it('should show "In Battle" badge when isInBattle is true', () => {
+      renderWithI18n(<MystlingCard {...defaultProps} isInBattle={true} />);
+      expect(screen.getByText(/in battle/i)).toBeInTheDocument();
+    });
+
+    it('should not show "In Battle" badge when isInBattle is false', () => {
+      renderWithI18n(<MystlingCard {...defaultProps} isInBattle={false} />);
+      expect(screen.queryByText(/in battle/i)).not.toBeInTheDocument();
+    });
+
+    it('should have red border when in battle', () => {
+      renderWithI18n(<MystlingCard {...defaultProps} isInBattle={true} />);
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('border-red-500');
+      expect(card.className).toContain('bg-red-50');
+    });
+
+    it('should have pulsing animation when in battle', () => {
+      renderWithI18n(<MystlingCard {...defaultProps} isInBattle={true} />);
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('animate-pulse');
+    });
+
+    it('should hide selected badge when in battle', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} isInBattle={true} />);
+
+      // Should show "In Battle" badge
+      expect(screen.getByText(/in battle/i)).toBeInTheDocument();
+
+      // Should not show "Selected for scenario" badge (only checkbox label should show)
+      const selectedTexts = screen.queryAllByText(/selected for scenario/i);
+      // There should be exactly 1 - from the checkbox label, not from a badge
+      expect(selectedTexts.length).toBe(1);
+    });
+
+    it('should prioritize in-battle styling over active styling', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} isInBattle={true} />);
+
+      const card = screen.getByRole('button', { name: /edit young emberling/i });
+      expect(card.className).toContain('border-red-500');
+      expect(card.className).not.toContain('border-primary');
+    });
+
+    it('should disable active checkbox when in battle', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} isInBattle={true} />);
+
+      const checkbox = screen.getByLabelText(/toggle active status/i) as HTMLInputElement;
+      expect(checkbox).toBeDisabled();
+    });
+
+    it('should not call onToggleActive when checkbox is clicked while in battle', async () => {
+      const user = userEvent.setup();
+      const activeMystling = { ...mockMystling, isActive: true };
+      renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} isInBattle={true} />);
+
+      const checkbox = screen.getByLabelText(/toggle active status/i);
+      await user.click(checkbox);
+
+      expect(mockOnToggleActive).not.toHaveBeenCalled();
+    });
+
+    it('should show gray text for checkbox label when in battle', () => {
+      const activeMystling = { ...mockMystling, isActive: true };
+      const { container } = renderWithI18n(<MystlingCard {...defaultProps} mystling={activeMystling} isInBattle={true} />);
+
+      const label = container.querySelector('label span');
+      expect(label?.className).toContain('text-gray-400');
     });
   });
 

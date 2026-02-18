@@ -23,12 +23,17 @@ export default function MystlingsTab() {
 
   // Store
   const mystlings = useGameStore((state) => state.mystlings.roster);
+  const battle = useGameStore((state) => state.battle);
   const addMystling = useGameStore((state) => state.addMystling);
   const updateMystling = useGameStore((state) => state.updateMystling);
   const deleteMystling = useGameStore((state) => state.deleteMystling);
   const toggleMystlingActive = useGameStore((state) => state.toggleMystlingActive);
   const updateMystlingHealth = useGameStore((state) => state.updateMystlingHealth);
   const updateMystlingCrystals = useGameStore((state) => state.updateMystlingCrystals);
+
+  const mystlingInBattleId = battle.isActive && battle.currentState
+    ? battle.currentState.selectedMystlingId
+    : null;
 
   const handleTooltipEnter = () => {
     setIsTooltipExiting(false);
@@ -85,8 +90,13 @@ export default function MystlingsTab() {
     try {
       toggleMystlingActive(id);
     } catch (error) {
+      const errorMessage = error instanceof Error ? error.message : '';
+      const messageKey = errorMessage.includes('same element')
+        ? 'mystlings.same_element_error'
+        : 'mystlings.max_active_error';
+
       setToast({
-        message: t('mystlings.max_active_error'),
+        message: t(messageKey),
         type: 'error',
       });
     }
@@ -156,7 +166,7 @@ export default function MystlingsTab() {
       </button>
 
       {/* Roster */}
-      <div className="flex-1 overflow-hidden">
+      <div className="flex-1 overflow-y-auto">
         <MystlingRoster
           mystlings={mystlings}
           onAdd={handleAdd}
@@ -165,6 +175,7 @@ export default function MystlingsTab() {
           onToggleActive={handleToggleActive}
           onHealthChange={handleHealthChange}
           onCrystalsChange={handleCrystalsChange}
+          mystlingInBattleId={mystlingInBattleId}
         />
       </div>
 

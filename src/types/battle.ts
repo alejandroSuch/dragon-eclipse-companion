@@ -30,6 +30,7 @@ export interface BattleCombatState {
   enemyDeck: EnemyCard[];
   activeCardIndex: number; // 0-based
   discardedIndices: number[];
+  selectedMystlingId: string; // ID of mystling in battle
 }
 
 export interface EnemyCard {

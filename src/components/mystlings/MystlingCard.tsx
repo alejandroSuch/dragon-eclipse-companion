@@ -9,6 +9,7 @@ interface MystlingCardProps {
   onToggleActive: () => void;
   onHealthChange: (health: number) => void;
   onCrystalsChange: (crystals: number) => void;
+  isInBattle?: boolean;
 }
 
 const ELEMENT_ICONS: Record<MystlingElement, string> = {
@@ -27,6 +28,7 @@ export default function MystlingCard({
   onToggleActive,
   onHealthChange,
   onCrystalsChange,
+  isInBattle = false,
 }: MystlingCardProps) {
   const { t } = useTranslation();
 
@@ -34,7 +36,9 @@ export default function MystlingCard({
     <div
       className={`
         relative rounded-lg p-4 shadow-sm cursor-pointer transition-all hover:shadow-lg
-        ${mystling.isActive
+        ${isInBattle
+          ? 'border-2 border-red-500 bg-red-50 animate-pulse'
+          : mystling.isActive
           ? 'border-2 border-primary bg-blue-50'
           : 'border border-gray-300 bg-white'
         }
@@ -50,8 +54,15 @@ export default function MystlingCard({
       }}
       aria-label={`Edit ${mystling.name}`}
     >
+      {/* In Battle Badge */}
+      {isInBattle && (
+        <div className="absolute -top-2 -left-2 bg-red-600 text-white text-xs px-2 py-1 rounded-full shadow-md font-semibold">
+          {t('mystlings.in_battle')}
+        </div>
+      )}
+
       {/* Active Badge */}
-      {mystling.isActive && (
+      {mystling.isActive && !isInBattle && (
         <div className="absolute -top-2 -right-2 bg-primary text-white text-xs px-2 py-1 rounded-full shadow-md">
           {t('mystlings.active_for_scenario')}
         </div>
@@ -90,8 +101,9 @@ export default function MystlingCard({
 
       {/* Active Checkbox */}
       <label
-        className="flex items-center gap-2 cursor-pointer"
+        className={`flex items-center gap-2 ${isInBattle ? 'cursor-not-allowed' : 'cursor-pointer'}`}
         onClick={(e) => e.stopPropagation()}
+        title={isInBattle ? t('mystlings.cannot_deactivate_in_battle') : t('mystlings.active_for_scenario_tooltip')}
       >
         <input
           type="checkbox"
@@ -100,10 +112,11 @@ export default function MystlingCard({
             e.stopPropagation();
             onToggleActive();
           }}
-          className="w-5 h-5 text-primary rounded focus:ring-2 focus:ring-primary"
+          disabled={isInBattle}
+          className="w-5 h-5 text-primary rounded focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={`Toggle active status for ${mystling.name}`}
         />
-        <span className="text-sm text-gray-700">
+        <span className={`text-sm ${isInBattle ? 'text-gray-400' : 'text-gray-700'}`}>
           {t('mystlings.active_for_scenario')}
         </span>
       </label>

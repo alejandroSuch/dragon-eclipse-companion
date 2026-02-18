@@ -81,7 +81,7 @@ describe('MystlingRoster', () => {
 
     it('should show active count in title when has active mystlings', () => {
       renderWithI18n(<MystlingRoster {...defaultProps} mystlings={mockMystlings} />);
-      expect(screen.getByText(/\(1 active for scenario\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/\(1 selected for scenario\)/i)).toBeInTheDocument();
     });
 
     it('should not show active count in header when no active mystlings', () => {
@@ -95,7 +95,7 @@ describe('MystlingRoster', () => {
     it('should show correct count with 2 active mystlings', () => {
       const twoActive = mockMystlings.map((m, i) => ({ ...m, isActive: i < 2 }));
       renderWithI18n(<MystlingRoster {...defaultProps} mystlings={twoActive} />);
-      expect(screen.getByText(/\(2 active for scenario\)/i)).toBeInTheDocument();
+      expect(screen.getByText(/\(2 selected for scenario\)/i)).toBeInTheDocument();
     });
 
     it('should sort active mystlings first', () => {
@@ -207,6 +207,47 @@ describe('MystlingRoster', () => {
 
       expect(screen.getByText('Young Emberling')).toBeInTheDocument();
       expect(screen.queryByText('Water Spirit')).not.toBeInTheDocument();
+    });
+  });
+
+  describe('In Battle Badge', () => {
+    it('should pass isInBattle prop to mystling card', () => {
+      renderWithI18n(
+        <MystlingRoster
+          {...defaultProps}
+          mystlings={mockMystlings}
+          mystlingInBattleId="2"
+        />
+      );
+
+      // Mystling with id "2" should show "In Battle" badge
+      expect(screen.getByText(/in battle/i)).toBeInTheDocument();
+    });
+
+    it('should not show in battle badge when no mystling in battle', () => {
+      renderWithI18n(
+        <MystlingRoster
+          {...defaultProps}
+          mystlings={mockMystlings}
+          mystlingInBattleId={null}
+        />
+      );
+
+      expect(screen.queryByText(/in battle/i)).not.toBeInTheDocument();
+    });
+
+    it('should show in battle badge only for selected mystling', () => {
+      renderWithI18n(
+        <MystlingRoster
+          {...defaultProps}
+          mystlings={mockMystlings}
+          mystlingInBattleId="1"
+        />
+      );
+
+      // Should have exactly one "In Battle" badge
+      const inBattleBadges = screen.queryAllByText(/in battle/i);
+      expect(inBattleBadges.length).toBe(1);
     });
   });
 
