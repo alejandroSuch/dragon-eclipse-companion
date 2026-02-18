@@ -95,12 +95,23 @@
     "end_battle": "End Battle",
     "player_health": "Player Health",
     "enemy_health": "Enemy Health",
-    "enemy_name": "Enemy Name"
+    "enemy_name": "Enemy Name",
+    "battle_setup": "Battle Setup",
+    "battle_configuration": "Battle Configuration",
+    "player_max_health": "Player Max Health",
+    "enemy_max_health": "Enemy Max Health",
+    "enemy_name_placeholder": "e.g., Shadow Wolf",
+    "special_ability_slot": "Special Ability Slot (1-5)",
+    "special_ability_help": "Card position that triggers the special ability",
+    "configure_enemy_deck": "Configure Enemy Deck",
+    "deck_config_placeholder": "(Deck configuration will be implemented in US-015)",
+    "edit_setup": "Edit Setup"
   },
   "validation": {
     "required": "This field is required",
     "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",
-    "max_length": "Maximum {{max}} characters"
+    "max_length": "Maximum {{max}} characters",
+    "min_max_range": "Value must be between {{min}} and {{max}}"
   },
   "actions": {
     "new_game": "New Game",

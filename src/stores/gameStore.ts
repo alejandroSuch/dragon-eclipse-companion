@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -69,7 +69,7 @@ interface GameActions {
   updateMystlingCrystals: (id: string, crystals: number) => void;
 
   // Battle
-  startBattle: (selectedMystlingId: string) => void;
+  startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
   updateBattlePlayerHealth: (health: number) => void;
   endBattle: () => void;
 }
@@ -287,7 +287,7 @@ export const useGameStore = create<GameState & GameActions>()(
       },
 
       // Battle
-      startBattle: (selectedMystlingId) => {
+      startBattle: (setup, selectedMystlingId) => {
         const state = get();
         const mystling = state.mystlings.roster.find((m) => m.id === selectedMystlingId);
         if (!mystling) return;
@@ -295,10 +295,10 @@ export const useGameStore = create<GameState & GameActions>()(
         set({
           battle: {
             isActive: true,
-            setup: null,
+            setup,
             currentState: {
-              playerCurrentHealth: mystling.currentHealth,
-              enemyCurrentHealth: 0,
+              playerCurrentHealth: setup.playerMaxHealth,
+              enemyCurrentHealth: setup.enemyMaxHealth,
               enemyDeck: [],
               activeCardIndex: 0,
               discardedIndices: [],

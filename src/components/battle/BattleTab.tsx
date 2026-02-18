@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import { useGameStore } from '@/stores/gameStore';
+import type { BattleSetup as BattleSetupType } from '@/types';
 import BattleSetup from './BattleSetup';
 import BattleCombat from './BattleCombat';
 
@@ -9,12 +11,20 @@ export default function BattleTab() {
   const updateBattlePlayerHealth = useGameStore((state) => state.updateBattlePlayerHealth);
   const endBattle = useGameStore((state) => state.endBattle);
 
-  const handleStartBattle = (selectedMystlingId: string) => {
-    startBattle(selectedMystlingId);
+  const [isSetupCollapsed, setIsSetupCollapsed] = useState(false);
+
+  const handleStartBattle = (setup: BattleSetupType, selectedMystlingId: string) => {
+    startBattle(setup, selectedMystlingId);
+    setIsSetupCollapsed(true);
+  };
+
+  const handleEditSetup = () => {
+    setIsSetupCollapsed(false);
   };
 
   const handleEndBattle = () => {
     endBattle();
+    setIsSetupCollapsed(false);
   };
 
   if (battle.isActive && battle.currentState) {
@@ -27,15 +37,23 @@ export default function BattleTab() {
     }
 
     return (
-      <BattleCombat
-        selectedMystling={selectedMystling}
-        playerHealth={battle.currentState.playerCurrentHealth}
-        onHealthChange={updateBattlePlayerHealth}
-        onEndBattle={handleEndBattle}
-      />
+      <div>
+        <BattleSetup
+          mystlings={mystlings}
+          onStartBattle={handleStartBattle}
+          isCollapsed={isSetupCollapsed}
+          currentSetup={battle.setup}
+          onEdit={handleEditSetup}
+        />
+        <BattleCombat
+          selectedMystling={selectedMystling}
+          playerHealth={battle.currentState.playerCurrentHealth}
+          onHealthChange={updateBattlePlayerHealth}
+          onEndBattle={handleEndBattle}
+        />
+      </div>
     );
   }
 
   return <BattleSetup mystlings={mystlings} onStartBattle={handleStartBattle} />;
 }
-

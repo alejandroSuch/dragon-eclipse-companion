@@ -243,6 +243,7 @@ describe('gameStore', () => {
             enemyDeck: [],
             activeCardIndex: 0,
             discardedIndices: [],
+            selectedMystlingId: 'mystling-1',
           },
         },
       } as Partial<GameState>);
@@ -516,17 +517,32 @@ describe('gameStore', () => {
           },
         } as Partial<GameState>);
 
-        useGameStore.getState().startBattle('mystling-1');
+        const setup = {
+          playerMaxHealth: 20,
+          enemyMaxHealth: 15,
+          enemyName: 'Test Enemy',
+          specialAbilitySlot: 3,
+          deckConfiguration: { cards: [] },
+        };
+        useGameStore.getState().startBattle(setup, 'mystling-1');
 
         const state = useGameStore.getState();
         expect(state.battle.isActive).toBe(true);
         expect(state.battle.currentState).toBeDefined();
         expect(state.battle.currentState?.selectedMystlingId).toBe('mystling-1');
-        expect(state.battle.currentState?.playerCurrentHealth).toBe(15);
+        expect(state.battle.currentState?.playerCurrentHealth).toBe(20);
+        expect(state.battle.setup).toEqual(setup);
       });
 
       it('should not start battle if mystling not found', () => {
-        useGameStore.getState().startBattle('non-existent');
+        const setup = {
+          playerMaxHealth: 20,
+          enemyMaxHealth: 15,
+          enemyName: 'Test Enemy',
+          specialAbilitySlot: 3,
+          deckConfiguration: { cards: [] },
+        };
+        useGameStore.getState().startBattle(setup, 'non-existent');
 
         const state = useGameStore.getState();
         expect(state.battle.isActive).toBe(false);

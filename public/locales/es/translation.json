@@ -95,12 +95,23 @@
     "end_battle": "Terminar Batalla",
     "player_health": "Salud del Jugador",
     "enemy_health": "Salud del Enemigo",
-    "enemy_name": "Nombre del Enemigo"
+    "enemy_name": "Nombre del Enemigo",
+    "battle_setup": "Configuración de Batalla",
+    "battle_configuration": "Configuración de Batalla",
+    "player_max_health": "Salud Máxima del Jugador",
+    "enemy_max_health": "Salud Máxima del Enemigo",
+    "enemy_name_placeholder": "ej: Lobo Sombrío",
+    "special_ability_slot": "Ranura de Habilidad Especial (1-5)",
+    "special_ability_help": "Posición de carta que activa la habilidad especial",
+    "configure_enemy_deck": "Configurar Mazo del Enemigo",
+    "deck_config_placeholder": "(La configuración del mazo se implementará en US-015)",
+    "edit_setup": "Editar Configuración"
   },
   "validation": {
     "required": "Este campo es obligatorio",
     "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",
-    "max_length": "Máximo {{max}} caracteres"
+    "max_length": "Máximo {{max}} caracteres",
+    "min_max_range": "El valor debe estar entre {{min}} y {{max}}"
   },
   "actions": {
     "new_game": "Nueva Partida",
