@@ -8,6 +8,7 @@ export interface BattleSetup {
   playerMaxHealth: number;
   enemyMaxHealth: number;
   enemyName: string;
+  enemyElement?: import('./mystlings').MystlingElement;
   deckConfiguration: EnemyDeckConfig;
   specialAbilitySlot: number; // 1-5
 }

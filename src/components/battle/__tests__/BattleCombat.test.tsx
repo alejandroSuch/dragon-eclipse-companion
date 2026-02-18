@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
@@ -21,18 +21,27 @@ describe('BattleCombat', () => {
     isActive: true,
   };
 
-  const mockOnHealthChange = vi.fn();
+  const mockOnPlayerHealthChange = vi.fn();
+  const mockOnPlayerCrystalsChange = vi.fn();
+  const mockOnEnemyHealthChange = vi.fn();
   const mockOnEndBattle = vi.fn();
 
   const defaultProps = {
     selectedMystling: mockMystling,
     playerHealth: 15,
-    onHealthChange: mockOnHealthChange,
+    enemyHealth: 10,
+    enemyMaxHealth: 15,
+    enemyName: 'Dragon',
+    onPlayerHealthChange: mockOnPlayerHealthChange,
+    onPlayerCrystalsChange: mockOnPlayerCrystalsChange,
+    onEnemyHealthChange: mockOnEnemyHealthChange,
     onEndBattle: mockOnEndBattle,
   };
 
   beforeEach(() => {
-    mockOnHealthChange.mockClear();
+    mockOnPlayerHealthChange.mockClear();
+    mockOnPlayerCrystalsChange.mockClear();
+    mockOnEnemyHealthChange.mockClear();
     mockOnEndBattle.mockClear();
   });
 
@@ -52,6 +61,13 @@ describe('BattleCombat', () => {
       expect(screen.getByText('15 / 20')).toBeInTheDocument();
     });
 
+    it('should display enemy health counter', () => {
+      renderWithI18n(<BattleCombat {...defaultProps} />);
+
+      expect(screen.getByText('Dragon:')).toBeInTheDocument();
+      expect(screen.getByText('10 / 15')).toBeInTheDocument();
+    });
+
     it('should have end battle button', () => {
       renderWithI18n(<BattleCombat {...defaultProps} />);
 
@@ -60,32 +76,41 @@ describe('BattleCombat', () => {
   });
 
   describe('Health Changes', () => {
-    it('should call onHealthChange when health is incremented', async () => {
+    it('should call onPlayerHealthChange when player health is incremented', async () => {
       const user = userEvent.setup();
       renderWithI18n(<BattleCombat {...defaultProps} />);
 
       const incrementButton = screen.getByLabelText(/increase player health by 1/i);
       await user.click(incrementButton);
 
-      expect(mockOnHealthChange).toHaveBeenCalledWith(16);
+      expect(mockOnPlayerHealthChange).toHaveBeenCalledWith(16);
     });
 
-    it('should call onHealthChange when health is decremented', async () => {
+    it('should call onPlayerHealthChange when player health is decremented', async () => {
       const user = userEvent.setup();
       renderWithI18n(<BattleCombat {...defaultProps} />);
 
       const decrementButton = screen.getByLabelText(/decrease player health by 1/i);
       await user.click(decrementButton);
 
-      expect(mockOnHealthChange).toHaveBeenCalledWith(14);
+      expect(mockOnPlayerHealthChange).toHaveBeenCalledWith(14);
     });
 
-    it('should show health progress bar', () => {
+    it('should call onEnemyHealthChange when enemy +1 is clicked', async () => {
+      const user = userEvent.setup();
+      renderWithI18n(<BattleCombat {...defaultProps} />);
+
+      const incrementButton = screen.getByLabelText(/increase dragon by 1/i);
+      await user.click(incrementButton);
+
+      expect(mockOnEnemyHealthChange).toHaveBeenCalledWith(11);
+    });
+
+    it('should show three progress bars (player health, crystals, enemy health)', () => {
       const { container } = renderWithI18n(<BattleCombat {...defaultProps} />);
 
-      const progressBar = container.querySelector('[role="progressbar"]');
-      expect(progressBar).toBeInTheDocument();
-      expect(progressBar?.getAttribute('aria-valuenow')).toBe('15');
+      const progressBars = container.querySelectorAll('[role="progressbar"]');
+      expect(progressBars).toHaveLength(3);
     });
   });
 
@@ -96,6 +121,18 @@ describe('BattleCombat', () => {
 
       const endButton = screen.getByRole('button', { name: /end battle/i });
       await user.click(endButton);
+
+      expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+    });
+
+    it('should auto-detect battle end when playerHealth is 0', () => {
+      renderWithI18n(<BattleCombat {...defaultProps} playerHealth={0} />);
+
+      expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+    });
+
+    it('should auto-detect battle end when enemyHealth is 0', () => {
+      renderWithI18n(<BattleCombat {...defaultProps} enemyHealth={0} />);
 
       expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
     });

@@ -1,19 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import type { MystlingElement } from '@/types';
+import { ELEMENT_EMOJIS } from '@/utils/elements';
 
 interface ElementFilterProps {
   selectedElements: MystlingElement[];
   onFilterChange: (elements: MystlingElement[]) => void;
 }
-
-const ELEMENT_ICONS: Record<MystlingElement, string> = {
-  fire: '🔥',
-  water: '💧',
-  earth: '🌍',
-  air: '🌬️',
-  dark: '🌑',
-  light: '☀️',
-};
 
 const ALL_ELEMENTS: MystlingElement[] = ['fire', 'water', 'earth', 'air', 'dark', 'light'];
 
@@ -77,7 +69,7 @@ export default function ElementFilter({ selectedElements, onFilterChange }: Elem
               }
             `}
           >
-            <span>{ELEMENT_ICONS[element]}</span>
+            <span>{ELEMENT_EMOJIS[element]}</span>
             <span>{t(`mystlings.elements.${element}`)}</span>
           </button>
         );

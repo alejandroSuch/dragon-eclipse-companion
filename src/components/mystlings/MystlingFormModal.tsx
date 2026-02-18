@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
+import { ELEMENT_EMOJIS } from '@/utils/elements';
 
 interface MystlingFormModalProps {
   isOpen: boolean;
@@ -8,15 +9,6 @@ interface MystlingFormModalProps {
   onSave: (data: Omit<Mystling, 'id'>) => void;
   onClose: () => void;
 }
-
-const ELEMENT_ICONS: Record<MystlingElement, string> = {
-  fire: '🔥',
-  water: '💧',
-  earth: '🌍',
-  air: '🌬️',
-  dark: '🌑',
-  light: '☀️',
-};
 
 export default function MystlingFormModal({
   isOpen,
@@ -224,7 +216,7 @@ export default function MystlingFormModal({
               onChange={(e) => setElement(e.target.value as MystlingElement)}
               className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
             >
-              {Object.entries(ELEMENT_ICONS).map(([key, icon]) => (
+              {Object.entries(ELEMENT_EMOJIS).map(([key, icon]) => (
                 <option key={key} value={key}>
                   {icon} {t(`mystlings.elements.${key}`)}
                 </option>

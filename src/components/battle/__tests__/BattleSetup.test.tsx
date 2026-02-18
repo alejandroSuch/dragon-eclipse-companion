@@ -123,13 +123,14 @@ describe('BattleSetup', () => {
       expect(screen.getByText(/card position that triggers/i)).toBeInTheDocument();
     });
 
-    it('should show deck configuration placeholder', () => {
+    it('should show deck configuration section with 3 fixed rows', () => {
       renderWithI18n(
         <BattleSetup mystlings={mockActiveMystlings} onStartBattle={mockOnStartBattle} />
       );
 
       expect(screen.getByText(/configure enemy deck/i)).toBeInTheDocument();
-      expect(screen.getByText(/us-015/i)).toBeInTheDocument();
+      // 3 deck quantity inputs + player health + enemy health + special ability = 6 spinbuttons
+      expect(screen.getAllByRole('spinbutton')).toHaveLength(6);
     });
   });
 
@@ -250,15 +251,17 @@ describe('BattleSetup', () => {
 
       const [setup, mystlingId] = mockOnStartBattle.mock.calls[0];
       expect(mystlingId).toBe('1');
-      expect(setup).toMatchObject({
-        playerMaxHealth: 20,
-        enemyName: 'Shadow Wolf',
-        deckConfiguration: { cards: [] },
-      });
+      expect(setup.playerMaxHealth).toBe(20);
+      expect(setup.enemyName).toBe('Shadow Wolf');
       // Default values from component initialization
       expect(setup.enemyMaxHealth).toBeGreaterThanOrEqual(1);
       expect(setup.specialAbilitySlot).toBeGreaterThanOrEqual(1);
       expect(setup.specialAbilitySlot).toBeLessThanOrEqual(5);
+      // Deck should have real cards (default 3 rows: square/2, circle/2, triangle/1)
+      expect(setup.deckConfiguration.cards).toHaveLength(3);
+      expect(setup.deckConfiguration.cards[0]).toMatchObject({ symbol: 'square', quantity: 2 });
+      expect(setup.deckConfiguration.cards[1]).toMatchObject({ symbol: 'circle', quantity: 2 });
+      expect(setup.deckConfiguration.cards[2]).toMatchObject({ symbol: 'triangle', quantity: 1 });
     });
 
     it('should trim enemy name before submitting', async () => {

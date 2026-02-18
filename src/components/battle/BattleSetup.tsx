@@ -1,6 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Mystling, BattleSetup as BattleSetupType } from '@/types';
+import { v4 as uuidv4 } from 'uuid';
+import type { Mystling, BattleSetup as BattleSetupType, EnemyCardConfig, MystlingElement } from '@/types';
+import { ELEMENT_EMOJIS } from '@/utils/elements';
+import EnemyDeckConfigComponent from './EnemyDeckConfig';
 
 interface BattleSetupProps {
   mystlings: Mystling[];
@@ -35,8 +38,14 @@ export default function BattleSetup({
     activeMystlings[0]?.maxHealth || 1
   );
   const [enemyName, setEnemyName] = useState<string>('');
+  const [enemyElement, setEnemyElement] = useState<MystlingElement | ''>('');
   const [enemyMaxHealth, setEnemyMaxHealth] = useState<number>(1);
   const [specialAbilitySlot, setSpecialAbilitySlot] = useState<number>(3);
+  const [cards, setCards] = useState<EnemyCardConfig[]>([
+    { id: uuidv4(), symbol: 'square', quantity: 2 },
+    { id: uuidv4(), symbol: 'circle', quantity: 2 },
+    { id: uuidv4(), symbol: 'triangle', quantity: 1 },
+  ]);
 
   // Validation state
   const [errors, setErrors] = useState<ErrorState>({});
@@ -100,10 +109,9 @@ export default function BattleSetup({
       playerMaxHealth,
       enemyMaxHealth,
       enemyName: enemyName.trim(),
+      enemyElement: enemyElement || undefined,
       specialAbilitySlot,
-      deckConfiguration: {
-        cards: [], // Will be implemented in US-015
-      },
+      deckConfiguration: { cards },
     };
 
     onStartBattle(setup, selectedMystlingId);
@@ -248,6 +256,26 @@ export default function BattleSetup({
           </div>
         </div>
 
+        {/* Enemy Element */}
+        <div className="space-y-2">
+          <label htmlFor="enemy-element" className="block text-sm font-medium text-gray-700">
+            {t('battle.enemy_element')}
+          </label>
+          <select
+            id="enemy-element"
+            value={enemyElement}
+            onChange={(e) => setEnemyElement(e.target.value as MystlingElement | '')}
+            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
+          >
+            <option value="">—</option>
+            {(Object.keys(ELEMENT_EMOJIS) as MystlingElement[]).map((el) => (
+              <option key={el} value={el}>
+                {ELEMENT_EMOJIS[el]} {t(`mystlings.elements.${el}`)}
+              </option>
+            ))}
+          </select>
+        </div>
+
         {/* Enemy Max Health */}
         <div className="space-y-2">
           <label
@@ -311,12 +339,15 @@ export default function BattleSetup({
           <p className="text-sm text-gray-500">{t('battle.special_ability_help')}</p>
         </div>
 
-        {/* Deck Configuration Placeholder */}
-        <div className="border-t pt-4">
-          <h3 className="font-medium mb-2 text-gray-700">
+        {/* Deck Configuration */}
+        <div className="border-t pt-4 space-y-3">
+          <h3 className="font-medium text-gray-700">
             {t('battle.configure_enemy_deck')}
           </h3>
-          <p className="text-sm text-gray-500">{t('battle.deck_config_placeholder')}</p>
+          <EnemyDeckConfigComponent
+            cards={cards}
+            onChange={setCards}
+          />
         </div>
 
         {/* Start Button */}

@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
+import { ELEMENT_EMOJIS } from '@/utils/elements';
 import ElementFilter from './ElementFilter';
 
 interface MystlingSelectionModalProps {
@@ -9,15 +10,6 @@ interface MystlingSelectionModalProps {
   onConfirm: (selectedIds: string[]) => void;
   onCancel: () => void;
 }
-
-const ELEMENT_ICONS: Record<MystlingElement, string> = {
-  fire: '🔥',
-  water: '💧',
-  earth: '🌍',
-  air: '🌬️',
-  dark: '🌑',
-  light: '☀️',
-};
 
 export default function MystlingSelectionModal({
   isOpen,
@@ -159,7 +151,7 @@ export default function MystlingSelectionModal({
 
                     {/* Mystling Info */}
                     <div className="flex items-center gap-3 mb-3">
-                      <span className="text-4xl">{ELEMENT_ICONS[mystling.element]}</span>
+                      <span className="text-4xl">{ELEMENT_EMOJIS[mystling.element]}</span>
                       <div className="flex-1 min-w-0">
                         <h3 className="font-bold text-lg truncate">{mystling.name}</h3>
                         <p className="text-sm text-gray-600">

@@ -9,6 +9,8 @@ export default function BattleTab() {
   const mystlings = useGameStore((state) => state.mystlings.roster);
   const startBattle = useGameStore((state) => state.startBattle);
   const updateBattlePlayerHealth = useGameStore((state) => state.updateBattlePlayerHealth);
+  const updateBattleEnemyHealth = useGameStore((state) => state.updateBattleEnemyHealth);
+  const updateMystlingCrystals = useGameStore((state) => state.updateMystlingCrystals);
   const endBattle = useGameStore((state) => state.endBattle);
 
   const [isSetupCollapsed, setIsSetupCollapsed] = useState(false);
@@ -45,12 +47,20 @@ export default function BattleTab() {
           currentSetup={battle.setup}
           onEdit={handleEditSetup}
         />
-        <BattleCombat
-          selectedMystling={selectedMystling}
-          playerHealth={battle.currentState.playerCurrentHealth}
-          onHealthChange={updateBattlePlayerHealth}
-          onEndBattle={handleEndBattle}
-        />
+        {isSetupCollapsed && (
+          <BattleCombat
+            selectedMystling={selectedMystling}
+            playerHealth={battle.currentState.playerCurrentHealth}
+            enemyHealth={battle.currentState.enemyCurrentHealth}
+            enemyMaxHealth={battle.setup!.enemyMaxHealth}
+            enemyName={battle.setup!.enemyName}
+            enemyElement={battle.setup!.enemyElement}
+            onPlayerHealthChange={updateBattlePlayerHealth}
+            onPlayerCrystalsChange={(crystals) => updateMystlingCrystals(selectedMystling.id, crystals)}
+            onEnemyHealthChange={updateBattleEnemyHealth}
+            onEndBattle={handleEndBattle}
+          />
+        )}
       </div>
     );
   }

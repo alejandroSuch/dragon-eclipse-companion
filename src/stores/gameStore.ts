@@ -71,6 +71,7 @@ interface GameActions {
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
   updateBattlePlayerHealth: (health: number) => void;
+  updateBattleEnemyHealth: (health: number) => void;
   endBattle: () => void;
 }
 
@@ -334,6 +335,21 @@ export const useGameStore = create<GameState & GameActions>()(
         });
 
         get().updateMystlingHealth(selectedMystlingId, clampedHealth);
+      },
+
+      updateBattleEnemyHealth: (health) => {
+        const state = get();
+        if (!state.battle.currentState || !state.battle.setup) return;
+        const clampedHealth = Math.max(0, Math.min(health, state.battle.setup.enemyMaxHealth));
+        set({
+          battle: {
+            ...state.battle,
+            currentState: {
+              ...state.battle.currentState,
+              enemyCurrentHealth: clampedHealth,
+            },
+          },
+        });
       },
 
       endBattle: () => {

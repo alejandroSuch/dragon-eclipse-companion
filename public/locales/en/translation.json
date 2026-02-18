@@ -96,6 +96,7 @@
     "player_health": "Player Health",
     "enemy_health": "Enemy Health",
     "enemy_name": "Enemy Name",
+    "enemy_element": "Enemy Element",
     "battle_setup": "Battle Setup",
     "battle_configuration": "Battle Configuration",
     "player_max_health": "Player Max Health",
@@ -105,13 +106,26 @@
     "special_ability_help": "Card position that triggers the special ability",
     "configure_enemy_deck": "Configure Enemy Deck",
     "deck_config_placeholder": "(Deck configuration will be implemented in US-015)",
-    "edit_setup": "Edit Setup"
+    "edit_setup": "Edit Setup",
+    "add_card_type": "Add Card Type",
+    "symbol": "Symbol",
+    "quantity": "Quantity",
+    "total_cards": "Total: {{count}} cards",
+    "symbols": {
+      "square": "Square: Basic Attack",
+      "square_short": "Attack",
+      "circle": "Circle: Movement",
+      "circle_short": "Movement",
+      "triangle": "Triangle: Special Attack",
+      "triangle_short": "Special"
+    }
   },
   "validation": {
     "required": "This field is required",
     "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",
     "max_length": "Maximum {{max}} characters",
-    "min_max_range": "Value must be between {{min}} and {{max}}"
+    "min_max_range": "Value must be between {{min}} and {{max}}",
+    "at_least_one_card": "At least one card type is required"
   },
   "actions": {
     "new_game": "New Game",

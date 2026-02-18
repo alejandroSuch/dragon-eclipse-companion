@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
-import type { Mystling, MystlingElement } from '@/types';
+import type { Mystling } from '@/types';
+import { ELEMENT_EMOJIS } from '@/utils/elements';
 import HealthCounter from './HealthCounter';
 
 interface MystlingCardProps {
@@ -11,15 +12,6 @@ interface MystlingCardProps {
   onCrystalsChange: (crystals: number) => void;
   isInBattle?: boolean;
 }
-
-const ELEMENT_ICONS: Record<MystlingElement, string> = {
-  fire: '🔥',
-  water: '💧',
-  earth: '🌍',
-  air: '🌬️',
-  dark: '🌑',
-  light: '☀️',
-};
 
 export default function MystlingCard({
   mystling,
@@ -71,7 +63,7 @@ export default function MystlingCard({
       {/* Header */}
       <div className="flex items-center gap-2 mb-3">
         <h3 className="font-bold text-lg">{mystling.name}</h3>
-        <span className="text-2xl">{ELEMENT_ICONS[mystling.element]}</span>
+        <span className="text-2xl">{ELEMENT_EMOJIS[mystling.element]}</span>
       </div>
 
       {/* Health */}

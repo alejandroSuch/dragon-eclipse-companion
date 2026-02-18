@@ -96,6 +96,7 @@
     "player_health": "Salud del Jugador",
     "enemy_health": "Salud del Enemigo",
     "enemy_name": "Nombre del Enemigo",
+    "enemy_element": "Elemento del Enemigo",
     "battle_setup": "Configuración de Batalla",
     "battle_configuration": "Configuración de Batalla",
     "player_max_health": "Salud Máxima del Jugador",
@@ -105,13 +106,26 @@
     "special_ability_help": "Posición de carta que activa la habilidad especial",
     "configure_enemy_deck": "Configurar Mazo del Enemigo",
     "deck_config_placeholder": "(La configuración del mazo se implementará en US-015)",
-    "edit_setup": "Editar Configuración"
+    "edit_setup": "Editar Configuración",
+    "add_card_type": "Añadir Tipo de Carta",
+    "symbol": "Símbolo",
+    "quantity": "Cantidad",
+    "total_cards": "Total: {{count}} cartas",
+    "symbols": {
+      "square": "Cuadrado: Ataque Básico",
+      "square_short": "Ataque",
+      "circle": "Círculo: Movimiento",
+      "circle_short": "Movimiento",
+      "triangle": "Triángulo: Ataque Especial",
+      "triangle_short": "Especial"
+    }
   },
   "validation": {
     "required": "Este campo es obligatorio",
     "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",
     "max_length": "Máximo {{max}} caracteres",
-    "min_max_range": "El valor debe estar entre {{min}} y {{max}}"
+    "min_max_range": "El valor debe estar entre {{min}} y {{max}}",
+    "at_least_one_card": "Se requiere al menos un tipo de carta"
   },
   "actions": {
     "new_game": "Nueva Partida",
