@@ -220,7 +220,7 @@ describe('MystlingCard', () => {
     });
 
     it('should be a circular button with trash icon', () => {
-      const { container } = renderWithI18n(<MystlingCard {...defaultProps} />);
+      renderWithI18n(<MystlingCard {...defaultProps} />);
       const deleteButton = screen.getByLabelText(/delete young emberling/i);
       expect(deleteButton.className).toContain('rounded-full');
       expect(deleteButton.className).toContain('w-8');

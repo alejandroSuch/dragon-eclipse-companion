@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
 
 interface HealthCounterProps {
   label: string;
@@ -22,7 +21,6 @@ export default function HealthCounter({
   disabled = false,
   progressBarColor,
 }: HealthCounterProps) {
-  const { t } = useTranslation();
   const [isEditing, setIsEditing] = useState(false);
   const [inputValue, setInputValue] = useState(current.toString());
 

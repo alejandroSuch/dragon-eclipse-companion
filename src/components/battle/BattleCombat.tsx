@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Mystling, MystlingElement } from '@/types';
+import type { Mystling, MystlingElement, EnemyCard } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
 import BattleHealthTracker from './BattleHealthTracker';
+import EnemyDeckDisplay from './EnemyDeckDisplay';
 
 interface BattleCombatProps {
   selectedMystling: Mystling;
@@ -11,9 +12,20 @@ interface BattleCombatProps {
   enemyMaxHealth: number;
   enemyName: string;
   enemyElement?: MystlingElement;
+  // Enemy deck
+  topOfDeck: EnemyCard | null;
+  activeCard: EnemyCard | null;
+  enemySlots: (EnemyCard | null)[];
+  deckRemainingCount: number;
+  deckExhausted: boolean;
+  specialAbilitySlot: number;
+  hasDeck: boolean;
+  // Callbacks
   onPlayerHealthChange: (health: number) => void;
   onPlayerCrystalsChange: (crystals: number) => void;
   onEnemyHealthChange: (health: number) => void;
+  onDrawNext: () => void;
+  onClearDeckExhausted: () => void;
   onEndBattle: () => void;
 }
 
@@ -24,9 +36,18 @@ export default function BattleCombat({
   enemyMaxHealth,
   enemyName,
   enemyElement,
+  topOfDeck,
+  activeCard,
+  enemySlots,
+  deckRemainingCount,
+  deckExhausted,
+  specialAbilitySlot,
+  hasDeck,
   onPlayerHealthChange,
   onPlayerCrystalsChange,
   onEnemyHealthChange,
+  onDrawNext,
+  onClearDeckExhausted,
   onEndBattle,
 }: BattleCombatProps) {
   const { t } = useTranslation();
@@ -35,7 +56,7 @@ export default function BattleCombat({
     if (playerHealth === 0 || enemyHealth === 0) {
       onEndBattle();
     }
-  }, [playerHealth, enemyHealth]);
+  }, [playerHealth, enemyHealth, onEndBattle]);
 
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto">
@@ -60,7 +81,7 @@ export default function BattleCombat({
           </div>
         </div>
 
-        {/* Health Trackers */}
+        {/* Health & Crystals */}
         <BattleHealthTracker
           playerHealth={playerHealth}
           playerMaxHealth={selectedMystling.maxHealth}
@@ -73,6 +94,22 @@ export default function BattleCombat({
           onPlayerCrystalsChange={onPlayerCrystalsChange}
           onEnemyHealthChange={onEnemyHealthChange}
         />
+
+        {/* Enemy Deck */}
+        {hasDeck && (
+          <div className="border-t pt-6">
+            <EnemyDeckDisplay
+              topOfDeck={topOfDeck}
+              activeCard={activeCard}
+              slots={enemySlots}
+              deckRemainingCount={deckRemainingCount}
+              specialAbilitySlot={specialAbilitySlot}
+              deckExhausted={deckExhausted}
+              onDrawNext={onDrawNext}
+              onClearDeckExhausted={onClearDeckExhausted}
+            />
+          </div>
+        )}
 
         {/* End Battle Button */}
         <div className="flex justify-end pt-4 border-t">

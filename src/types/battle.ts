@@ -28,18 +28,18 @@ export type EnemyCardSymbol = 'square' | 'circle' | 'triangle';
 export interface BattleCombatState {
   playerCurrentHealth: number;
   enemyCurrentHealth: number;
-  enemyDeck: EnemyCard[];
-  activeCardIndex: number; // 0-based
-  discardedIndices: number[];
-  selectedMystlingId: string; // ID of mystling in battle
+  selectedMystlingId: string;
+
+  // Enemy attack deck — modelled as separate areas matching the physical game
+  deck: EnemyCard[];            // face-down draw pile (deck[0] = top card)
+  activeCard: EnemyCard | null; // face-up card currently in space 1 (being resolved)
+  slots: (EnemyCard | null)[];  // face-down cards in spaces 2-5 (length 4; slots[0]=space2 … slots[3]=space5)
+  discardPile: EnemyCard[];     // cards removed from space 5 overflow + after special ability
+  deckExhausted: boolean;       // true when deck ran out this draw → user must take fatigue
 }
 
 export interface EnemyCard {
-  id: string; // References EnemyCardConfig.id
+  id: string;
   symbol: EnemyCardSymbol;
-  position: number;
-  status: CardStatus;
+  position: number; // original position in the shuffled deck (for reference)
 }
-
-export type CardStatus = 'pending' | 'active' | 'resolved';
-

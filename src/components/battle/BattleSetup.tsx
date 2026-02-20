@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { v4 as uuidv4 } from 'uuid';
 import type { Mystling, BattleSetup as BattleSetupType, EnemyCardConfig, MystlingElement } from '@/types';
@@ -64,7 +64,7 @@ export default function BattleSetup({
   }, [selectedMystlingId, mystlings]);
 
   // Validation function
-  const validate = (): boolean => {
+  const validate = useCallback((): boolean => {
     const newErrors: ErrorState = {};
 
     if (isNaN(playerMaxHealth) || playerMaxHealth < 1 || playerMaxHealth > 99) {
@@ -89,14 +89,14 @@ export default function BattleSetup({
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
-  };
+  }, [playerMaxHealth, enemyName, enemyMaxHealth, specialAbilitySlot, t]);
 
   // Real-time validation after first submit attempt
   useEffect(() => {
     if (hasAttemptedSubmit) {
       validate();
     }
-  }, [playerMaxHealth, enemyName, enemyMaxHealth, specialAbilitySlot, hasAttemptedSubmit]);
+  }, [hasAttemptedSubmit, validate]);
 
   const handleStartBattle = () => {
     setHasAttemptedSubmit(true);

@@ -17,7 +17,7 @@ interface MystlingRosterProps {
 
 export default function MystlingRoster({
   mystlings,
-  onAdd,
+  onAdd: _onAdd,
   onEdit,
   onDelete,
   onToggleActive,
@@ -28,22 +28,8 @@ export default function MystlingRoster({
   const { t } = useTranslation();
   const [selectedElements, setSelectedElements] = useState<MystlingElement[]>([]);
 
-  // Empty state
-  if (mystlings.length === 0) {
-    return (
-      <div className="flex items-center justify-center h-full min-h-[400px] text-center p-8">
-        <div className="max-w-md">
-          <div className="text-6xl mb-4">🐉</div>
-          <p className="text-lg text-gray-600 mb-2">
-            {t('mystlings.empty_state')}
-          </p>
-        </div>
-      </div>
-    );
-  }
-
   // Filter and sort: filter by element, then sort active mystlings first
-  // Use useMemo to stabilize the sorted array and prevent unnecessary re-sorts
+  // Declared before any early return so hooks are called unconditionally
   const sortedMystlings = useMemo(() => {
     let filtered = mystlings;
 
@@ -61,6 +47,20 @@ export default function MystlingRoster({
   }, [mystlings, selectedElements]);
 
   const activeCount = mystlings.filter((m) => m.isActive).length;
+
+  // Empty state
+  if (mystlings.length === 0) {
+    return (
+      <div className="flex items-center justify-center h-full min-h-[400px] text-center p-8">
+        <div className="max-w-md">
+          <div className="text-6xl mb-4">🐉</div>
+          <p className="text-lg text-gray-600 mb-2">
+            {t('mystlings.empty_state')}
+          </p>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="p-4 md:p-6">

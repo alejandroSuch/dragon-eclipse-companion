@@ -4,11 +4,17 @@ import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@/services/i18n';
 import BattleCombat from '../BattleCombat';
-import type { Mystling } from '@/types';
+import type { Mystling, EnemyCard } from '@/types';
 
 const renderWithI18n = (component: React.ReactElement) => {
   return render(<I18nextProvider i18n={i18n}>{component}</I18nextProvider>);
 };
+
+const makeCard = (symbol: EnemyCard['symbol'] = 'square'): EnemyCard => ({
+  id: 'c1',
+  symbol,
+  position: 0,
+});
 
 describe('BattleCombat', () => {
   const mockMystling: Mystling = {
@@ -24,6 +30,8 @@ describe('BattleCombat', () => {
   const mockOnPlayerHealthChange = vi.fn();
   const mockOnPlayerCrystalsChange = vi.fn();
   const mockOnEnemyHealthChange = vi.fn();
+  const mockOnDrawNext = vi.fn();
+  const mockOnClearDeckExhausted = vi.fn();
   const mockOnEndBattle = vi.fn();
 
   const defaultProps = {
@@ -32,9 +40,18 @@ describe('BattleCombat', () => {
     enemyHealth: 10,
     enemyMaxHealth: 15,
     enemyName: 'Dragon',
+    topOfDeck: null,
+    activeCard: null,
+    enemySlots: [null, null, null, null] as (EnemyCard | null)[],
+    deckRemainingCount: 3,
+    deckExhausted: false,
+    specialAbilitySlot: 3,
+    hasDeck: true,
     onPlayerHealthChange: mockOnPlayerHealthChange,
     onPlayerCrystalsChange: mockOnPlayerCrystalsChange,
     onEnemyHealthChange: mockOnEnemyHealthChange,
+    onDrawNext: mockOnDrawNext,
+    onClearDeckExhausted: mockOnClearDeckExhausted,
     onEndBattle: mockOnEndBattle,
   };
 
@@ -42,6 +59,8 @@ describe('BattleCombat', () => {
     mockOnPlayerHealthChange.mockClear();
     mockOnPlayerCrystalsChange.mockClear();
     mockOnEnemyHealthChange.mockClear();
+    mockOnDrawNext.mockClear();
+    mockOnClearDeckExhausted.mockClear();
     mockOnEndBattle.mockClear();
   });
 
@@ -135,6 +154,36 @@ describe('BattleCombat', () => {
       renderWithI18n(<BattleCombat {...defaultProps} enemyHealth={0} />);
 
       expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+    });
+  });
+
+  describe('Enemy Deck', () => {
+    it('renders the enemy deck section when hasDeck is true', () => {
+      renderWithI18n(<BattleCombat {...defaultProps} hasDeck={true} />);
+
+      expect(screen.getByRole('button', { name: /draw next card/i })).toBeInTheDocument();
+    });
+
+    it('does not render enemy deck section when hasDeck is false', () => {
+      renderWithI18n(<BattleCombat {...defaultProps} hasDeck={false} />);
+
+      expect(screen.queryByRole('button', { name: /draw next card/i })).not.toBeInTheDocument();
+    });
+
+    it('calls onDrawNext when Draw Next Card is clicked', async () => {
+      const user = userEvent.setup();
+      renderWithI18n(
+        <BattleCombat
+          {...defaultProps}
+          hasDeck={true}
+          activeCard={makeCard()}
+          deckRemainingCount={3}
+        />
+      );
+
+      await user.click(screen.getByRole('button', { name: /draw next card/i }));
+
+      expect(mockOnDrawNext).toHaveBeenCalledTimes(1);
     });
   });
 });

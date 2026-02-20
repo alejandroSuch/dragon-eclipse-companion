@@ -7,6 +7,8 @@ interface ConfirmDialogProps {
   message: string;
   onConfirm: () => void;
   onCancel: () => void;
+  confirmText?: string;
+  confirmVariant?: 'default' | 'danger';
 }
 
 export default function ConfirmDialog({
@@ -15,6 +17,8 @@ export default function ConfirmDialog({
   message,
   onConfirm,
   onCancel,
+  confirmText,
+  confirmVariant = 'default',
 }: ConfirmDialogProps) {
   const { t } = useTranslation();
 
@@ -64,9 +68,13 @@ export default function ConfirmDialog({
           </button>
           <button
             onClick={onConfirm}
-            className="px-4 py-2 bg-primary text-white rounded hover:bg-primary-hover transition-all min-h-[44px] min-w-[44px]"
+            className={`px-4 py-2 text-white rounded transition-all min-h-[44px] min-w-[44px] ${
+              confirmVariant === 'danger'
+                ? 'bg-red-600 hover:bg-red-700'
+                : 'bg-primary hover:bg-primary-hover'
+            }`}
           >
-            {t('common.confirm')}
+            {confirmText ?? t('common.confirm')}
           </button>
         </div>
       </div>

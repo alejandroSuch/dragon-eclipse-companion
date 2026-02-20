@@ -11,6 +11,8 @@ export default function BattleTab() {
   const updateBattlePlayerHealth = useGameStore((state) => state.updateBattlePlayerHealth);
   const updateBattleEnemyHealth = useGameStore((state) => state.updateBattleEnemyHealth);
   const updateMystlingCrystals = useGameStore((state) => state.updateMystlingCrystals);
+  const drawNextCard = useGameStore((state) => state.drawNextCard);
+  const clearDeckExhausted = useGameStore((state) => state.clearDeckExhausted);
   const endBattle = useGameStore((state) => state.endBattle);
 
   const [isSetupCollapsed, setIsSetupCollapsed] = useState(false);
@@ -38,26 +40,43 @@ export default function BattleTab() {
       return null;
     }
 
+    const cs = battle.currentState;
+    const setup = battle.setup!;
+
+    // Whether the setup includes a deck at all
+    const hasDeck = setup.deckConfiguration.cards.some((c) => c.quantity > 0);
+
     return (
       <div>
         <BattleSetup
           mystlings={mystlings}
           onStartBattle={handleStartBattle}
           isCollapsed={isSetupCollapsed}
-          currentSetup={battle.setup}
+          currentSetup={setup}
           onEdit={handleEditSetup}
         />
         {isSetupCollapsed && (
           <BattleCombat
             selectedMystling={selectedMystling}
-            playerHealth={battle.currentState.playerCurrentHealth}
-            enemyHealth={battle.currentState.enemyCurrentHealth}
-            enemyMaxHealth={battle.setup!.enemyMaxHealth}
-            enemyName={battle.setup!.enemyName}
-            enemyElement={battle.setup!.enemyElement}
+            playerHealth={cs.playerCurrentHealth}
+            enemyHealth={cs.enemyCurrentHealth}
+            enemyMaxHealth={setup.enemyMaxHealth}
+            enemyName={setup.enemyName}
+            enemyElement={setup.enemyElement}
+            topOfDeck={cs.deck[0] ?? null}
+            activeCard={cs.activeCard}
+            enemySlots={cs.slots}
+            deckRemainingCount={cs.deck.length}
+            deckExhausted={cs.deckExhausted}
+            specialAbilitySlot={setup.specialAbilitySlot}
+            hasDeck={hasDeck}
             onPlayerHealthChange={updateBattlePlayerHealth}
-            onPlayerCrystalsChange={(crystals) => updateMystlingCrystals(selectedMystling.id, crystals)}
+            onPlayerCrystalsChange={(crystals) =>
+              updateMystlingCrystals(selectedMystling.id, crystals)
+            }
             onEnemyHealthChange={updateBattleEnemyHealth}
+            onDrawNext={drawNextCard}
+            onClearDeckExhausted={clearDeckExhausted}
             onEndBattle={handleEndBattle}
           />
         )}

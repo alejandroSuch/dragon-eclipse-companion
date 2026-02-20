@@ -231,7 +231,7 @@ describe('HealthCounter', () => {
       const display = screen.getByRole('button', { name: /health: 15 of 20/i });
       await user.click(display);
 
-      const input = screen.getByRole('spinbutton');
+      screen.getByRole('spinbutton');
       await user.keyboard('{Escape}');
 
       await waitFor(() => {

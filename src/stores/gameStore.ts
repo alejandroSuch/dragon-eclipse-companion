@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode, BattleSetup } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -72,6 +72,8 @@ interface GameActions {
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
   updateBattlePlayerHealth: (health: number) => void;
   updateBattleEnemyHealth: (health: number) => void;
+  drawNextCard: () => void;
+  clearDeckExhausted: () => void;
   endBattle: () => void;
 }
 
@@ -293,6 +295,25 @@ export const useGameStore = create<GameState & GameActions>()(
         const mystling = state.mystlings.roster.find((m) => m.id === selectedMystlingId);
         if (!mystling) return;
 
+        // Build flat deck from configuration
+        const rawCards: EnemyCard[] = [];
+        setup.deckConfiguration.cards.forEach((cardConfig) => {
+          for (let i = 0; i < cardConfig.quantity; i++) {
+            rawCards.push({
+              id: uuidv4(),
+              symbol: cardConfig.symbol,
+              position: rawCards.length,
+            });
+          }
+        });
+
+        // Fisher-Yates shuffle
+        const shuffled = [...rawCards];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+
         set({
           battle: {
             isActive: true,
@@ -300,10 +321,12 @@ export const useGameStore = create<GameState & GameActions>()(
             currentState: {
               playerCurrentHealth: setup.playerMaxHealth,
               enemyCurrentHealth: setup.enemyMaxHealth,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
               selectedMystlingId,
+              deck: shuffled,
+              activeCard: null,
+              slots: [null, null, null, null],
+              discardPile: [],
+              deckExhausted: false,
             },
           },
           meta: {
@@ -347,6 +370,90 @@ export const useGameStore = create<GameState & GameActions>()(
             currentState: {
               ...state.battle.currentState,
               enemyCurrentHealth: clampedHealth,
+            },
+          },
+        });
+      },
+
+      drawNextCard: () => {
+        const state = get();
+        if (!state.battle.currentState || !state.battle.setup) return;
+
+        const cs = state.battle.currentState;
+
+        // Deck exhausted and waiting for fatigue acknowledgement — block until resolved
+        if (cs.deck.length === 0) return;
+
+        const { specialAbilitySlot } = state.battle.setup;
+
+        // Detect whether the special ability is currently triggered
+        const specialAbilityTriggered =
+          specialAbilitySlot === 1
+            ? cs.activeCard !== null
+            : (cs.slots[specialAbilitySlot - 2] ?? null) !== null;
+
+        let deck = [...cs.deck];
+        const discardPile = [...cs.discardPile];
+        let activeCard: EnemyCard | null = cs.activeCard;
+        let slots: (EnemyCard | null)[] = [...cs.slots];
+
+        if (specialAbilityTriggered) {
+          // Discard all Arena cards (space 1 + spaces 2-5) as per the SA game mechanic
+          if (activeCard) discardPile.push(activeCard);
+          discardPile.push(...slots.filter((s): s is EnemyCard => s !== null));
+          slots = [null, null, null, null];
+          activeCard = null;
+        } else {
+          // Normal draw: slide spaces right — space5→discard, …, activeCard→space2
+          if (slots[3] !== null) discardPile.push(slots[3]!);
+          slots = [activeCard, slots[0], slots[1], slots[2]];
+        }
+
+        // Draw top card from deck into space 1
+        activeCard = deck[0];
+        deck = deck.slice(1);
+
+        // Deck ran out on this draw → flag for immediate fatigue resolution
+        // The reshuffle will happen only after the player acknowledges (clearDeckExhausted)
+        const deckExhausted = deck.length === 0;
+
+        set({
+          battle: {
+            ...state.battle,
+            currentState: {
+              ...state.battle.currentState,
+              deck,
+              activeCard,
+              slots,
+              discardPile,
+              deckExhausted,
+            },
+          },
+        });
+      },
+
+      clearDeckExhausted: () => {
+        const state = get();
+        if (!state.battle.currentState) return;
+
+        const cs = state.battle.currentState;
+
+        // Reshuffle only the discard pile into a new deck.
+        // Cards in the Arena (activeCard + slots) remain where they are per the rules.
+        const newDeck = [...cs.discardPile];
+        for (let i = newDeck.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [newDeck[i], newDeck[j]] = [newDeck[j], newDeck[i]];
+        }
+
+        set({
+          battle: {
+            ...state.battle,
+            currentState: {
+              ...cs,
+              deck: newDeck,
+              discardPile: [],
+              deckExhausted: false,
             },
           },
         });

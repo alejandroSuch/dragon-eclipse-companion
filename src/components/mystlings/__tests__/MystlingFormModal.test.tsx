@@ -179,7 +179,6 @@ describe('MystlingFormModal', () => {
       await user.click(saveButton);
 
       await waitFor(() => {
-        const errorElement = screen.queryByText(/maxHealth-error/i);
         const hasError = healthInput.getAttribute('aria-invalid') === 'true';
         expect(hasError).toBe(true);
       });

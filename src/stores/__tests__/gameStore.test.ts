@@ -240,9 +240,9 @@ describe('gameStore', () => {
           currentState: {
             playerCurrentHealth: 8,
             enemyCurrentHealth: 12,
-            enemyDeck: [],
-            activeCardIndex: 0,
-            discardedIndices: [],
+            deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+            
+            deckExhausted: false,
             selectedMystlingId: 'mystling-1',
           },
         },
@@ -573,9 +573,9 @@ describe('gameStore', () => {
             currentState: {
               playerCurrentHealth: 15,
               enemyCurrentHealth: 20,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              
+              deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
@@ -610,9 +610,9 @@ describe('gameStore', () => {
             currentState: {
               playerCurrentHealth: 15,
               enemyCurrentHealth: 20,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              
+              deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
@@ -647,9 +647,9 @@ describe('gameStore', () => {
             currentState: {
               playerCurrentHealth: 15,
               enemyCurrentHealth: 20,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              
+              deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
@@ -672,9 +672,9 @@ describe('gameStore', () => {
             currentState: {
               playerCurrentHealth: 10,
               enemyCurrentHealth: 15,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              
+              deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
@@ -710,9 +710,9 @@ describe('gameStore', () => {
             currentState: {
               playerCurrentHealth: 10,
               enemyCurrentHealth: 15,
-              enemyDeck: [],
-              activeCardIndex: 0,
-              discardedIndices: [],
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              
+              deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
@@ -723,6 +723,180 @@ describe('gameStore', () => {
         const state = useGameStore.getState();
         expect(state.mystlings.roster[0].currentHealth).toBe(10);
       });
+    });
+  });
+
+  describe('drawNextCard', () => {
+    const makeCard = (id: string, symbol: 'square' | 'circle' | 'triangle' = 'square') => ({
+      id,
+      symbol,
+      position: 0,
+    });
+
+    const makeSetup = (specialAbilitySlot = 3) => ({
+      playerMaxHealth: 20,
+      enemyMaxHealth: 15,
+      enemyName: 'Boss',
+      deckConfiguration: { cards: [] },
+      specialAbilitySlot,
+    });
+
+    it('slides cards right on a normal draw', () => {
+      useGameStore.setState({
+        battle: {
+          isActive: true,
+          setup: makeSetup(3),
+          currentState: {
+            playerCurrentHealth: 10,
+            enemyCurrentHealth: 10,
+            selectedMystlingId: 'x',
+            deck: [makeCard('d1'), makeCard('d2')],
+            activeCard: makeCard('a1'),
+            slots: [null, null, null, null],
+            discardPile: [],
+            deckExhausted: false,
+          },
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().drawNextCard();
+
+      const cs = useGameStore.getState().battle.currentState!;
+      // d1 becomes new activeCard
+      expect(cs.activeCard?.id).toBe('d1');
+      // previous activeCard (a1) slides to slot[0]
+      expect(cs.slots[0]?.id).toBe('a1');
+      // remaining deck only has d2
+      expect(cs.deck).toHaveLength(1);
+      expect(cs.deck[0].id).toBe('d2');
+    });
+
+    it('when special ability is triggered: discards all Arena cards and draws one fresh card', () => {
+      // specialAbilitySlot=3 → slots[1] must be non-null to trigger
+      const cardInSlot0 = makeCard('s0');
+      const cardInSlot1 = makeCard('s1'); // slot[1] = space 3 = SA slot
+      const active = makeCard('ac');
+      const deckCard = makeCard('dk');
+
+      useGameStore.setState({
+        battle: {
+          isActive: true,
+          setup: makeSetup(3),
+          currentState: {
+            playerCurrentHealth: 10,
+            enemyCurrentHealth: 10,
+            selectedMystlingId: 'x',
+            deck: [deckCard],
+            activeCard: active,
+            slots: [cardInSlot0, cardInSlot1, null, null],
+            discardPile: [],
+            deckExhausted: false,
+          },
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().drawNextCard();
+
+      const cs = useGameStore.getState().battle.currentState!;
+      // All previous Arena cards moved to discard pile
+      expect(cs.discardPile).toHaveLength(3); // active + slot0 + slot1
+      // Slots cleared
+      expect(cs.slots.every((s) => s === null)).toBe(true);
+      // Deck card drawn into space 1
+      expect(cs.activeCard?.id).toBe('dk');
+      expect(cs.deck).toHaveLength(0);
+      // Drawing last card sets deckExhausted immediately
+      expect(cs.deckExhausted).toBe(true);
+    });
+
+    it('drawing the last card sets deckExhausted but does NOT reshuffle yet', () => {
+      useGameStore.setState({
+        battle: {
+          isActive: true,
+          setup: makeSetup(3),
+          currentState: {
+            playerCurrentHealth: 10,
+            enemyCurrentHealth: 10,
+            selectedMystlingId: 'x',
+            deck: [makeCard('last')],
+            activeCard: null,
+            slots: [null, null, null, null],
+            discardPile: [makeCard('dp1'), makeCard('dp2')],
+            deckExhausted: false,
+          },
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().drawNextCard();
+
+      const cs = useGameStore.getState().battle.currentState!;
+      expect(cs.deckExhausted).toBe(true);
+      expect(cs.activeCard?.id).toBe('last');
+      // Discard pile untouched — reshuffle happens only after acknowledgement
+      expect(cs.discardPile).toHaveLength(2);
+      expect(cs.deck).toHaveLength(0);
+    });
+
+    it('drawNextCard does nothing when deck is already empty (awaiting fatigue acknowledgement)', () => {
+      useGameStore.setState({
+        battle: {
+          isActive: true,
+          setup: makeSetup(3),
+          currentState: {
+            playerCurrentHealth: 10,
+            enemyCurrentHealth: 10,
+            selectedMystlingId: 'x',
+            deck: [],
+            activeCard: makeCard('ac'),
+            slots: [null, null, null, null],
+            discardPile: [makeCard('dp1')],
+            deckExhausted: true,
+          },
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().drawNextCard();
+
+      const cs = useGameStore.getState().battle.currentState!;
+      // State unchanged
+      expect(cs.activeCard?.id).toBe('ac');
+      expect(cs.discardPile).toHaveLength(1);
+      expect(cs.deck).toHaveLength(0);
+    });
+
+    it('clearDeckExhausted reshuffles discard pile into deck; Arena cards stay in place', () => {
+      const arenaActive = makeCard('arena-active');
+      const arenaSlot = makeCard('arena-slot');
+      const discard1 = makeCard('dp1');
+      const discard2 = makeCard('dp2');
+
+      useGameStore.setState({
+        battle: {
+          isActive: true,
+          setup: makeSetup(3),
+          currentState: {
+            playerCurrentHealth: 10,
+            enemyCurrentHealth: 10,
+            selectedMystlingId: 'x',
+            deck: [],
+            activeCard: arenaActive,
+            slots: [arenaSlot, null, null, null],
+            discardPile: [discard1, discard2],
+            deckExhausted: true,
+          },
+        },
+      } as Partial<GameState>);
+
+      useGameStore.getState().clearDeckExhausted();
+
+      const cs = useGameStore.getState().battle.currentState!;
+      expect(cs.deckExhausted).toBe(false);
+      // Discard pile reshuffled into deck (2 cards)
+      expect(cs.deck).toHaveLength(2);
+      expect(cs.discardPile).toHaveLength(0);
+      // Arena cards untouched
+      expect(cs.activeCard?.id).toBe('arena-active');
+      expect(cs.slots[0]?.id).toBe('arena-slot');
     });
   });
 
