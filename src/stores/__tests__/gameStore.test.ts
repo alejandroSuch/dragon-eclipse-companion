@@ -1037,6 +1037,60 @@ describe('gameStore', () => {
     });
   });
 
+  describe('updatePersistentSilver', () => {
+    it('sets silver to given value', () => {
+      useGameStore.getState().updatePersistentSilver(7);
+
+      expect(useGameStore.getState().resources.persistent.silver).toBe(7);
+    });
+
+    it('clamps silver at max 10', () => {
+      useGameStore.getState().updatePersistentSilver(15);
+
+      expect(useGameStore.getState().resources.persistent.silver).toBe(10);
+    });
+
+    it('clamps silver at min 0', () => {
+      useGameStore.getState().updatePersistentSilver(-3);
+
+      expect(useGameStore.getState().resources.persistent.silver).toBe(0);
+    });
+
+    it('does not reset by startNewScenario', () => {
+      useGameStore.getState().updatePersistentSilver(8);
+      useGameStore.getState().startNewScenario();
+
+      expect(useGameStore.getState().resources.persistent.silver).toBe(8);
+    });
+  });
+
+  describe('updateEssence', () => {
+    it('sets essence to given value', () => {
+      useGameStore.getState().updateEssence(4);
+
+      expect(useGameStore.getState().resources.persistent.essence).toBe(4);
+    });
+
+    it('clamps essence at max 6', () => {
+      useGameStore.getState().updateEssence(10);
+
+      expect(useGameStore.getState().resources.persistent.essence).toBe(6);
+    });
+
+    it('clamps essence at min 0', () => {
+      useGameStore.getState().updateEssence(-1);
+
+      expect(useGameStore.getState().resources.persistent.essence).toBe(0);
+    });
+
+    it('does not reset by startNewScenario', () => {
+      useGameStore.getState().updateEssence(5);
+      useGameStore.getState().startNewScenario();
+
+      expect(useGameStore.getState().resources.persistent.essence).toBe(5);
+    });
+  });
+
   describe('Store Persistence', () => {
     it('should persist state to localStorage', () => {
       const state = useGameStore.getState();

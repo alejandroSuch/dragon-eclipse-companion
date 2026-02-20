@@ -137,6 +137,13 @@
       "triangle_short": "Special"
     }
   },
+  "resources": {
+    "persistent": "Persistent (Keep Between Scenarios)",
+    "persistent_label": "Persistent",
+    "silver": "Silver",
+    "essence": "Essence",
+    "max_badge": "MAX"
+  },
   "validation": {
     "required": "This field is required",
     "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",

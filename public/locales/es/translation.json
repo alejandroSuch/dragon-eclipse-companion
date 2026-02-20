@@ -137,6 +137,13 @@
       "triangle_short": "Especial"
     }
   },
+  "resources": {
+    "persistent": "Persistente (Se Mantiene Entre Escenarios)",
+    "persistent_label": "Persistente",
+    "silver": "Plata",
+    "essence": "Esencia",
+    "max_badge": "MÁX"
+  },
   "validation": {
     "required": "Este campo es obligatorio",
     "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",

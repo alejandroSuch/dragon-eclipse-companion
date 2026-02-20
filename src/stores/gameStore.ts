@@ -68,6 +68,10 @@ interface GameActions {
   updateMystlingHealth: (id: string, health: number) => void;
   updateMystlingCrystals: (id: string, crystals: number) => void;
 
+  // Resources
+  updatePersistentSilver: (amount: number) => void;
+  updateEssence: (amount: number) => void;
+
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
   updateBattlePlayerHealth: (health: number) => void;
@@ -287,6 +291,29 @@ export const useGameStore = create<GameState & GameActions>()(
       updateMystlingCrystals: (id, crystals) => {
         const clampedCrystals = Math.max(0, Math.min(crystals, 10));
         get().updateMystling(id, { elementalCrystals: clampedCrystals });
+      },
+
+      // Resources
+      updatePersistentSilver: (amount) => {
+        const clamped = Math.max(0, Math.min(amount, 10));
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            persistent: { ...state.resources.persistent, silver: clamped },
+          },
+        });
+      },
+
+      updateEssence: (amount) => {
+        const clamped = Math.max(0, Math.min(amount, 6));
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            persistent: { ...state.resources.persistent, essence: clamped },
+          },
+        });
       },
 
       // Battle
