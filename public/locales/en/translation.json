@@ -158,7 +158,11 @@
     "status_name": "Status Name",
     "max_parts": "Max Parts",
     "part_progress": "Part {{current}} of {{max}}",
-    "delete_status_confirm": "Delete status \"{{name}}\"?"
+    "delete_status_confirm": "Delete status \"{{name}}\"?",
+    "quick_notes": "Quick Notes",
+    "quick_notes_placeholder": "Add notes about your adventure...",
+    "saving": "Saving...",
+    "saved": "Saved ✓"
   },
   "validation": {
     "required": "This field is required",

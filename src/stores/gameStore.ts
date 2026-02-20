@@ -78,6 +78,7 @@ interface GameActions {
   updateStatusProgress: (id: string, part: number) => void;
   editStatus: (id: string, data: Omit<Status, 'id' | 'createdAt'>) => void;
   deleteStatus: (id: string) => void;
+  updateNotes: (notes: string) => void;
 
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
@@ -368,7 +369,9 @@ export const useGameStore = create<GameState & GameActions>()(
 
       deleteCustomToken: (name) => {
         const state = get();
-        const { [name]: _, ...rest } = state.resources.scenario.other;
+        const rest = Object.fromEntries(
+          Object.entries(state.resources.scenario.other).filter(([k]) => k !== name)
+        );
         set({
           resources: {
             ...state.resources,
@@ -435,6 +438,16 @@ export const useGameStore = create<GameState & GameActions>()(
           resources: {
             ...state.resources,
             statuses: state.resources.statuses.filter((s) => s.id !== id),
+          },
+        });
+      },
+
+      updateNotes: (notes) => {
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            notes: notes.substring(0, 5000),
           },
         });
       },

@@ -158,7 +158,11 @@
     "status_name": "Nombre del Estado",
     "max_parts": "Partes Máximas",
     "part_progress": "Parte {{current}} de {{max}}",
-    "delete_status_confirm": "¿Eliminar estado «{{name}}»?"
+    "delete_status_confirm": "¿Eliminar estado «{{name}}»?",
+    "quick_notes": "Notas Rápidas",
+    "quick_notes_placeholder": "Añade notas sobre tu aventura...",
+    "saving": "Guardando...",
+    "saved": "Guardado ✓"
   },
   "validation": {
     "required": "Este campo es obligatorio",

@@ -3,6 +3,7 @@ import { useGameStore } from '@/stores/gameStore';
 import PersistentResources from './PersistentResources';
 import ScenarioResources from './ScenarioResources';
 import StatusList from './StatusList';
+import QuickNotes from './QuickNotes';
 
 export default function ResourcesTab() {
   const { t } = useTranslation();
@@ -16,6 +17,7 @@ export default function ResourcesTab() {
   const updateStatusProgress = useGameStore((state) => state.updateStatusProgress);
   const editStatus = useGameStore((state) => state.editStatus);
   const deleteStatus = useGameStore((state) => state.deleteStatus);
+  const updateNotes = useGameStore((state) => state.updateNotes);
 
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto space-y-6">
@@ -41,6 +43,11 @@ export default function ResourcesTab() {
         onUpdate={updateStatusProgress}
         onEdit={editStatus}
         onDelete={deleteStatus}
+      />
+
+      <QuickNotes
+        notes={resources.notes}
+        onChange={updateNotes}
       />
     </div>
   );

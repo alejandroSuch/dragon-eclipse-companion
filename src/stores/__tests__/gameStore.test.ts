@@ -1331,5 +1331,24 @@ describe('gameStore', () => {
       });
     });
   });
+
+  describe('updateNotes', () => {
+    it('saves notes to resources state', () => {
+      useGameStore.getState().updateNotes('Remember the north cave');
+      expect(useGameStore.getState().resources.notes).toBe('Remember the north cave');
+    });
+
+    it('trims to 5000 characters', () => {
+      const longText = 'x'.repeat(6000);
+      useGameStore.getState().updateNotes(longText);
+      expect(useGameStore.getState().resources.notes).toHaveLength(5000);
+    });
+
+    it('persists through startNewScenario', () => {
+      useGameStore.getState().updateNotes('Important note');
+      useGameStore.getState().startNewScenario();
+      expect(useGameStore.getState().resources.notes).toBe('Important note');
+    });
+  });
 });
 
