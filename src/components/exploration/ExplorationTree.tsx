@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { ScriptNode } from '@/types';
 import { useTranslation } from 'react-i18next';
 import ScriptNodeComponent from './ScriptNodeComponent';
+import EmptyState from '@/components/common/EmptyState';
 
 interface ExplorationTreeProps {
   nodes: ScriptNode[];
@@ -33,17 +34,11 @@ export default function ExplorationTree({ nodes, onNodeClick, onDeleteLatest }: 
   // Empty state
   if (nodes.length === 0) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[400px] text-center p-8">
-        <div className="max-w-md">
-          <div className="text-6xl mb-4">🗺️</div>
-          <p className="text-lg text-gray-600 mb-2">
-            {t('exploration.empty_state')}
-          </p>
-          <p className="text-sm text-gray-500">
-            {t('exploration.empty_state_hint')}
-          </p>
-        </div>
-      </div>
+      <EmptyState
+        icon="🗺️"
+        title={t('exploration.empty_state')}
+        hint={t('exploration.empty_state_hint')}
+      />
     );
   }
 

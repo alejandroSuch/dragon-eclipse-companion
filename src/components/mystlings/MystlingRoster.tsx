@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
 import MystlingCard from './MystlingCard';
 import ElementFilter from './ElementFilter';
+import EmptyState from '@/components/common/EmptyState';
 
 interface MystlingRosterProps {
   mystlings: Mystling[];
@@ -51,14 +52,10 @@ export default function MystlingRoster({
   // Empty state
   if (mystlings.length === 0) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[400px] text-center p-8">
-        <div className="max-w-md">
-          <div className="text-6xl mb-4">🐉</div>
-          <p className="text-lg text-gray-600 mb-2">
-            {t('mystlings.empty_state')}
-          </p>
-        </div>
-      </div>
+      <EmptyState
+        icon="🐉"
+        title={t('mystlings.empty_state')}
+      />
     );
   }
 
@@ -89,17 +86,11 @@ export default function MystlingRoster({
 
       {/* Grid or Empty State */}
       {sortedMystlings.length === 0 ? (
-        <div className="flex items-center justify-center min-h-[300px] text-center p-8">
-          <div className="max-w-md">
-            <div className="text-6xl mb-4">🔍</div>
-            <p className="text-lg text-gray-600 mb-2">
-              {t('mystlings.no_mystlings_match_filter')}
-            </p>
-            <p className="text-sm text-gray-500">
-              {t('mystlings.try_different_filter')}
-            </p>
-          </div>
-        </div>
+        <EmptyState
+          icon="🔍"
+          title={t('mystlings.no_mystlings_match_filter')}
+          hint={t('mystlings.try_different_filter')}
+        />
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {sortedMystlings.map((mystling) => (

@@ -3,6 +3,9 @@ import { useTranslation } from 'react-i18next';
 import type { InventoryItem } from '@/types';
 import ItemCard from './ItemCard';
 import AddItemModal from './AddItemModal';
+import EmptyState from '@/components/common/EmptyState';
+import SectionHeader from '@/components/common/SectionHeader';
+import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 const MAX_ITEMS = 3;
 
@@ -38,21 +41,11 @@ export default function ItemInventory({
   return (
     <div className="space-y-4">
       {/* Header */}
-      <div className="flex items-center justify-between">
-        <h3 className="font-semibold text-gray-700 text-base">
-          {t('inventory.items_title')}
-        </h3>
-      </div>
+      <SectionHeader title={t('inventory.items_title')} />
 
       {/* Empty state */}
       {items.length === 0 ? (
-        <div className="flex items-center justify-center min-h-[300px] text-center p-8">
-          <div className="max-w-sm">
-            <div className="text-6xl mb-4">🎒</div>
-            <p className="text-lg text-gray-600 mb-2">{t('inventory.empty_state')}</p>
-            <p className="text-sm text-gray-400">{t('inventory.empty_state_hint')}</p>
-          </div>
-        </div>
+        <EmptyState icon="🎒" title={t('inventory.empty_state')} hint={t('inventory.empty_state_hint')} />
       ) : (
         <>
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
@@ -83,33 +76,15 @@ export default function ItemInventory({
       />
 
       {/* Delete confirmation */}
-      {deleteConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-            <p className="text-center text-gray-800">
-              {t('inventory.delete_item_confirm', { name: deleteConfirm.name })}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDeleteConfirm(null)}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
-              >
-                {t('common.cancel')}
-              </button>
-              <button
-                onClick={() => { onDelete(deleteConfirm.id); setDeleteConfirm(null); }}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors min-h-[44px]"
-              >
-                {t('common.delete')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        isOpen={deleteConfirm !== null}
+        title={t('common.delete')}
+        message={deleteConfirm ? t('inventory.delete_item_confirm', { name: deleteConfirm.name }) : ''}
+        onConfirm={() => { if (deleteConfirm) { onDelete(deleteConfirm.id); } setDeleteConfirm(null); }}
+        onCancel={() => setDeleteConfirm(null)}
+        confirmText={t('common.delete')}
+        confirmVariant="danger"
+      />
     </div>
   );
 }

@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
+import FormField from '@/components/common/FormField';
 
 interface MystlingFormModalProps {
   isOpen: boolean;
@@ -127,89 +128,47 @@ export default function MystlingFormModal({
 
         <div className="space-y-4">
           {/* Name Field */}
-          <div>
-            <label
-              htmlFor="name"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              {t('mystlings.name')} <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="name"
-              type="text"
-              value={name}
-              onChange={(e) => {
-                setName(e.target.value);
-                if (errors.name) {
-                  setErrors({ ...errors, name: undefined });
-                }
-              }}
-              maxLength={50}
-              className={`
-                w-full px-3 py-2 border rounded-md
-                ${errors.name ? 'border-red-500' : 'border-gray-300'}
-                focus:outline-none focus:ring-2 focus:ring-primary
-              `}
-              aria-invalid={!!errors.name}
-              aria-describedby={errors.name ? 'name-error' : undefined}
-            />
-            {errors.name && (
-              <p id="name-error" className="text-red-500 text-sm mt-1">
-                {errors.name}
-              </p>
-            )}
-            <p className="text-sm text-gray-500 mt-1">
-              {name.length}/50
-            </p>
-          </div>
+          <FormField
+            id="name"
+            label={t('mystlings.name')}
+            required
+            type="text"
+            value={name}
+            onChange={(value) => {
+              setName(value);
+              if (errors.name) {
+                setErrors({ ...errors, name: undefined });
+              }
+            }}
+            maxLength={50}
+            error={errors.name}
+            showCharCount
+          />
 
           {/* Max Health Field */}
-          <div>
-            <label
-              htmlFor="maxHealth"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              {t('mystlings.max_health')} <span className="text-red-500">*</span>
-            </label>
-            <input
-              id="maxHealth"
-              type="number"
-              value={maxHealth}
-              onChange={(e) => {
-                const value = parseInt(e.target.value, 10);
-                if (!isNaN(value)) {
-                  setMaxHealth(value);
-                  if (errors.maxHealth) {
-                    setErrors({ ...errors, maxHealth: undefined });
-                  }
+          <FormField
+            id="maxHealth"
+            label={t('mystlings.max_health')}
+            required
+            type="number"
+            value={maxHealth}
+            onChange={(value) => {
+              const parsed = parseInt(value, 10);
+              if (!isNaN(parsed)) {
+                setMaxHealth(parsed);
+                if (errors.maxHealth) {
+                  setErrors({ ...errors, maxHealth: undefined });
                 }
-              }}
-              min={1}
-              max={99}
-              className={`
-                w-full px-3 py-2 border rounded-md
-                ${errors.maxHealth ? 'border-red-500' : 'border-gray-300'}
-                focus:outline-none focus:ring-2 focus:ring-primary
-              `}
-              aria-invalid={!!errors.maxHealth}
-              aria-describedby={errors.maxHealth ? 'maxHealth-error' : undefined}
-            />
-            {errors.maxHealth && (
-              <p id="maxHealth-error" className="text-red-500 text-sm mt-1">
-                {errors.maxHealth}
-              </p>
-            )}
-            <p className="text-sm text-gray-500 mt-1">1-99</p>
-          </div>
+              }
+            }}
+            min={1}
+            max={99}
+            error={errors.maxHealth}
+            helpText="1-99"
+          />
 
           {/* Element Dropdown */}
-          <div>
-            <label
-              htmlFor="element"
-              className="block text-sm font-medium text-gray-700 mb-1"
-            >
-              {t('mystlings.element')} <span className="text-red-500">*</span>
-            </label>
+          <FormField id="element" label={t('mystlings.element')} required>
             <select
               id="element"
               value={element}
@@ -222,7 +181,7 @@ export default function MystlingFormModal({
                 </option>
               ))}
             </select>
-          </div>
+          </FormField>
         </div>
 
         {/* Buttons */}

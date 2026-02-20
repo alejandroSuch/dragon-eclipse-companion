@@ -4,6 +4,8 @@ import { v4 as uuidv4 } from 'uuid';
 import type { Mystling, BattleSetup as BattleSetupType, EnemyCardConfig, MystlingElement } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
 import EnemyDeckConfigComponent from './EnemyDeckConfig';
+import EmptyState from '@/components/common/EmptyState';
+import FormField from '@/components/common/FormField';
 
 interface BattleSetupProps {
   mystlings: Mystling[];
@@ -120,17 +122,11 @@ export default function BattleSetup({
   // Empty state - no active mystlings
   if (!hasActiveMystlings) {
     return (
-      <div className="flex items-center justify-center h-full min-h-[400px] text-center p-8">
-        <div className="max-w-md">
-          <div className="text-6xl mb-4">⚔️</div>
-          <p className="text-lg text-gray-600 mb-2">
-            {t('battle.no_active_mystlings_message')}
-          </p>
-          <p className="text-sm text-gray-500">
-            {t('battle.no_active_mystlings_hint')}
-          </p>
-        </div>
-      </div>
+      <EmptyState
+        icon="⚔️"
+        title={t('battle.no_active_mystlings_message')}
+        hint={t('battle.no_active_mystlings_hint')}
+      />
     );
   }
 
@@ -169,13 +165,7 @@ export default function BattleSetup({
 
       <div className="bg-white rounded-lg shadow-md p-6 space-y-6">
         {/* Mystling Selector */}
-        <div className="space-y-2">
-          <label
-            htmlFor="mystling-select"
-            className="block text-sm font-medium text-gray-700"
-          >
-            {t('battle.select_mystling')} <span className="text-red-500">*</span>
-          </label>
+        <FormField id="mystling-select" label={t('battle.select_mystling')} required>
           <select
             id="mystling-select"
             value={selectedMystlingId}
@@ -189,78 +179,39 @@ export default function BattleSetup({
               </option>
             ))}
           </select>
-        </div>
+        </FormField>
 
         {/* Player Max Health */}
-        <div className="space-y-2">
-          <label
-            htmlFor="player-health"
-            className="block text-sm font-medium text-gray-700"
-          >
-            {t('battle.player_max_health')} <span className="text-red-500">*</span>
-          </label>
-          <input
-            id="player-health"
-            type="number"
-            min={1}
-            max={99}
-            value={playerMaxHealth}
-            onChange={(e) => {
-              const value = parseInt(e.target.value);
-              setPlayerMaxHealth(isNaN(value) ? 1 : value);
-            }}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary ${
-              errors.playerMaxHealth ? 'border-red-500' : 'border-gray-300'
-            }`}
-            aria-invalid={!!errors.playerMaxHealth}
-            aria-describedby={errors.playerMaxHealth ? 'player-health-error' : undefined}
-          />
-          {errors.playerMaxHealth && (
-            <p id="player-health-error" className="text-sm text-red-500">
-              {errors.playerMaxHealth}
-            </p>
-          )}
-        </div>
+        <FormField
+          id="player-health"
+          label={t('battle.player_max_health')}
+          required
+          type="number"
+          value={playerMaxHealth}
+          onChange={(value) => {
+            const parsed = parseInt(value);
+            setPlayerMaxHealth(isNaN(parsed) ? 1 : parsed);
+          }}
+          min={1}
+          max={99}
+          error={errors.playerMaxHealth}
+        />
 
         {/* Enemy Name */}
-        <div className="space-y-2">
-          <label htmlFor="enemy-name" className="block text-sm font-medium text-gray-700">
-            {t('battle.enemy_name')}
-          </label>
-          <input
-            id="enemy-name"
-            type="text"
-            maxLength={50}
-            value={enemyName}
-            onChange={(e) => setEnemyName(e.target.value)}
-            placeholder={t('battle.enemy_name_placeholder')}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary ${
-              errors.enemyName ? 'border-red-500' : 'border-gray-300'
-            }`}
-            aria-invalid={!!errors.enemyName}
-            aria-describedby={errors.enemyName ? 'enemy-name-error' : undefined}
-          />
-          <div className="flex justify-between items-center">
-            {errors.enemyName && (
-              <p id="enemy-name-error" className="text-sm text-red-500">
-                {errors.enemyName}
-              </p>
-            )}
-            <p
-              className={`text-xs ${
-                enemyName.length > 45 ? 'text-orange-500' : 'text-gray-500'
-              } ml-auto`}
-            >
-              {enemyName.length}/50
-            </p>
-          </div>
-        </div>
+        <FormField
+          id="enemy-name"
+          label={t('battle.enemy_name')}
+          type="text"
+          value={enemyName}
+          onChange={setEnemyName}
+          placeholder={t('battle.enemy_name_placeholder')}
+          maxLength={50}
+          error={errors.enemyName}
+          showCharCount
+        />
 
         {/* Enemy Element */}
-        <div className="space-y-2">
-          <label htmlFor="enemy-element" className="block text-sm font-medium text-gray-700">
-            {t('battle.enemy_element')}
-          </label>
+        <FormField id="enemy-element" label={t('battle.enemy_element')}>
           <select
             id="enemy-element"
             value={enemyElement}
@@ -274,70 +225,40 @@ export default function BattleSetup({
               </option>
             ))}
           </select>
-        </div>
+        </FormField>
 
         {/* Enemy Max Health */}
-        <div className="space-y-2">
-          <label
-            htmlFor="enemy-health"
-            className="block text-sm font-medium text-gray-700"
-          >
-            {t('battle.enemy_max_health')} <span className="text-red-500">*</span>
-          </label>
-          <input
-            id="enemy-health"
-            type="number"
-            min={1}
-            max={99}
-            value={enemyMaxHealth}
-            onChange={(e) => {
-              const value = parseInt(e.target.value);
-              setEnemyMaxHealth(isNaN(value) ? 1 : value);
-            }}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary ${
-              errors.enemyMaxHealth ? 'border-red-500' : 'border-gray-300'
-            }`}
-            aria-invalid={!!errors.enemyMaxHealth}
-            aria-describedby={errors.enemyMaxHealth ? 'enemy-health-error' : undefined}
-          />
-          {errors.enemyMaxHealth && (
-            <p id="enemy-health-error" className="text-sm text-red-500">
-              {errors.enemyMaxHealth}
-            </p>
-          )}
-        </div>
+        <FormField
+          id="enemy-health"
+          label={t('battle.enemy_max_health')}
+          required
+          type="number"
+          value={enemyMaxHealth}
+          onChange={(value) => {
+            const parsed = parseInt(value);
+            setEnemyMaxHealth(isNaN(parsed) ? 1 : parsed);
+          }}
+          min={1}
+          max={99}
+          error={errors.enemyMaxHealth}
+        />
 
         {/* Special Ability Slot */}
-        <div className="space-y-2">
-          <label
-            htmlFor="special-ability"
-            className="block text-sm font-medium text-gray-700"
-          >
-            {t('battle.special_ability_slot')} <span className="text-red-500">*</span>
-          </label>
-          <input
-            id="special-ability"
-            type="number"
-            min={1}
-            max={5}
-            value={specialAbilitySlot}
-            onChange={(e) => {
-              const value = parseInt(e.target.value);
-              setSpecialAbilitySlot(isNaN(value) ? 1 : value);
-            }}
-            className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary ${
-              errors.specialAbilitySlot ? 'border-red-500' : 'border-gray-300'
-            }`}
-            aria-invalid={!!errors.specialAbilitySlot}
-            aria-describedby={errors.specialAbilitySlot ? 'special-ability-error' : undefined}
-          />
-          {errors.specialAbilitySlot && (
-            <p id="special-ability-error" className="text-sm text-red-500">
-              {errors.specialAbilitySlot}
-            </p>
-          )}
-          <p className="text-sm text-gray-500">{t('battle.special_ability_help')}</p>
-        </div>
+        <FormField
+          id="special-ability"
+          label={t('battle.special_ability_slot')}
+          required
+          type="number"
+          value={specialAbilitySlot}
+          onChange={(value) => {
+            const parsed = parseInt(value);
+            setSpecialAbilitySlot(isNaN(parsed) ? 1 : parsed);
+          }}
+          min={1}
+          max={5}
+          error={errors.specialAbilitySlot}
+          helpText={t('battle.special_ability_help')}
+        />
 
         {/* Deck Configuration */}
         <div className="border-t pt-4 space-y-3">

@@ -6,6 +6,7 @@ import AddScriptModal from '@/components/exploration/AddScriptModal';
 import EditNotesModal from '@/components/exploration/EditNotesModal';
 import ConfirmDialog from '@/components/common/ConfirmDialog';
 import Toast, { ToastType } from '@/components/common/Toast';
+import FAB from '@/components/common/FAB';
 
 interface ToastState {
   message: string;
@@ -19,9 +20,6 @@ export default function ExplorationTab() {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastState | null>(null);
-  const [isTooltipVisible, setIsTooltipVisible] = useState(false);
-  const [isTooltipExiting, setIsTooltipExiting] = useState(false);
-
   const explorationTree = useGameStore((state) => state.exploration.tree);
   const addScriptNode = useGameStore((state) => state.addScriptNode);
   const updateScriptNode = useGameStore((state) => state.updateScriptNode);
@@ -33,20 +31,6 @@ export default function ExplorationTab() {
         current.timestamp > latest.timestamp ? current : latest
       )
     : null;
-
-  const handleTooltipEnter = () => {
-    setIsTooltipExiting(false);
-    setIsTooltipVisible(true);
-  };
-
-  const handleTooltipLeave = () => {
-    setIsTooltipExiting(true);
-    setTimeout(() => {
-      setIsTooltipVisible(false);
-      setIsTooltipExiting(false);
-    }, 300); // Match animation duration
-  };
-
 
   const handleNodeClick = (nodeId: string) => {
     setSelectedNodeId(nodeId);
@@ -102,41 +86,7 @@ export default function ExplorationTab() {
   return (
     <div className="h-full flex flex-col relative">
       {/* Floating Action Button (FAB) */}
-      <button
-        onClick={() => setIsAddModalOpen(true)}
-        onMouseEnter={handleTooltipEnter}
-        onMouseLeave={handleTooltipLeave}
-        className="fixed bottom-6 right-6 z-10 w-14 h-14 bg-primary text-white rounded-full shadow-lg hover:shadow-xl hover:bg-primary-hover transition-all flex items-center justify-center group"
-        aria-label={t('exploration.add_script')}
-      >
-        {/* Plus icon */}
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-6 w-6 group-hover:rotate-90 transition-transform duration-300"
-          fill="none"
-          viewBox="0 0 24 24"
-          stroke="currentColor"
-          strokeWidth={2}
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M12 4v16m8-8H4"
-          />
-        </svg>
-
-        {/* Tooltip with CSS animations */}
-        {isTooltipVisible && (
-          <span
-            style={{
-              animation: isTooltipExiting ? 'tooltip-out 0.3s ease-in forwards' : 'tooltip-in 0.3s ease-out forwards'
-            }}
-            className="absolute right-full mr-3 px-3 py-2 bg-gray-800 text-white text-sm rounded whitespace-nowrap pointer-events-none"
-          >
-            {t('exploration.add_script')}
-          </span>
-        )}
-      </button>
+      <FAB onClick={() => setIsAddModalOpen(true)} label={t('exploration.add_script')} />
 
       {/* Tree */}
       <div className="flex-1 overflow-hidden">

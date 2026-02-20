@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { CombatRecord, CombatResult } from '@/types';
 import CombatHistoryRow from './CombatHistoryRow';
 import CombatResultBadge from './CombatResultBadge';
+import EmptyState from '@/components/common/EmptyState';
 
 const PAGE_SIZE = 25;
 const PAGINATION_THRESHOLD = 50;
@@ -26,6 +27,38 @@ function SortIcon({ active, dir }: { field: string; active: boolean; dir: SortDi
     <span className="ml-1 text-gray-600 select-none" aria-label={`sorted ${dir === 'asc' ? 'ascending' : 'descending'}`}>
       {dir === 'asc' ? '↑' : '↓'}
     </span>
+  );
+}
+
+interface PaginationControlsProps {
+  page: number;
+  totalPages: number;
+  onPrev: () => void;
+  onNext: () => void;
+}
+
+function PaginationControls({ page, totalPages, onPrev, onNext }: PaginationControlsProps) {
+  const { t } = useTranslation();
+  return (
+    <div className="flex items-center justify-between pt-2">
+      <button
+        onClick={onPrev}
+        disabled={page === 1}
+        className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {t('history.prev_page')}
+      </button>
+      <span className="text-sm text-gray-600">
+        {t('history.page_of', { current: page, total: totalPages })}
+      </span>
+      <button
+        onClick={onNext}
+        disabled={page === totalPages}
+        className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+      >
+        {t('history.next_page')}
+      </button>
+    </div>
   );
 }
 
@@ -163,13 +196,7 @@ export default function CombatHistory({ combats, onCombatClick }: CombatHistoryP
 
       {/* Empty state — no combats at all */}
       {combats.length === 0 && (
-        <div className="flex items-center justify-center min-h-[300px] text-center p-8">
-          <div className="max-w-sm">
-            <div className="text-6xl mb-4">⚔️</div>
-            <p className="text-lg text-gray-600 mb-2">{t('history.empty_state')}</p>
-            <p className="text-sm text-gray-400">{t('history.empty_state_hint')}</p>
-          </div>
-        </div>
+        <EmptyState icon="⚔️" title={t('history.empty_state')} hint={t('history.empty_state_hint')} />
       )}
 
       {/* No results from search/filter */}
@@ -247,25 +274,12 @@ export default function CombatHistory({ combats, onCombatClick }: CombatHistoryP
 
       {/* Pagination */}
       {showPagination && (
-        <div className="flex items-center justify-between pt-2">
-          <button
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
-            disabled={page === 1}
-            className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {t('history.prev_page')}
-          </button>
-          <span className="text-sm text-gray-600">
-            {t('history.page_of', { current: page, total: totalPages })}
-          </span>
-          <button
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            disabled={page === totalPages}
-            className="px-3 py-2 text-sm border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {t('history.next_page')}
-          </button>
-        </div>
+        <PaginationControls
+          page={page}
+          totalPages={totalPages}
+          onPrev={() => setPage((p) => Math.max(1, p - 1))}
+          onNext={() => setPage((p) => Math.min(totalPages, p + 1))}
+        />
       )}
     </div>
   );

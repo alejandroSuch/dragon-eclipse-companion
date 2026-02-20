@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import HealthCounter from '@/components/mystlings/HealthCounter';
+import SectionHeader from '@/components/common/SectionHeader';
 
 interface PersistentResourcesProps {
   silver: number;
@@ -25,12 +26,11 @@ export default function PersistentResources({
   return (
     <div className="border-2 border-primary rounded-xl p-5 space-y-6">
       {/* Section Header */}
-      <div className="flex items-center gap-2">
-        <span className="text-lg" aria-hidden="true">🔒</span>
-        <h3 className="font-semibold text-primary text-base">
-          {t('resources.persistent')}
-        </h3>
-      </div>
+      <SectionHeader
+        icon="🔒"
+        title={t('resources.persistent')}
+        variant="featured"
+      />
 
       {/* Silver */}
       <div

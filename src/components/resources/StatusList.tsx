@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { Status } from '@/types';
 import StatusItem from './StatusItem';
 import AddStatusModal from './AddStatusModal';
+import SectionHeader from '@/components/common/SectionHeader';
+import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 interface StatusListProps {
   statuses: Status[];
@@ -56,20 +58,12 @@ export default function StatusList({
   return (
     <div className="border-2 border-violet-400 rounded-xl p-5 space-y-4">
       {/* Section header */}
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
-          <span className="text-lg" aria-hidden="true">📖</span>
-          <h3 className="font-semibold text-violet-600 text-base">
-            {t('resources.statuses')}
-          </h3>
-        </div>
-        <button
-          onClick={handleOpenAdd}
-          className="px-3 py-2 bg-primary text-white rounded-lg text-sm font-medium hover:bg-primary-dark transition-colors min-h-[40px]"
-        >
-          + {t('resources.add_status')}
-        </button>
-      </div>
+      <SectionHeader
+        icon="📖"
+        title={t('resources.statuses')}
+        variant="highlight"
+        action={{ label: `+ ${t('resources.add_status')}`, onClick: handleOpenAdd }}
+      />
 
       {/* Status list */}
       {sorted.length === 0 ? (
@@ -102,33 +96,15 @@ export default function StatusList({
       />
 
       {/* Delete confirmation */}
-      {deleteConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-            <p className="text-center text-gray-800">
-              {t('resources.delete_status_confirm', { name: deleteConfirm.name })}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDeleteConfirm(null)}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
-              >
-                {t('common.cancel')}
-              </button>
-              <button
-                onClick={handleDeleteConfirm}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors min-h-[44px]"
-              >
-                {t('common.delete')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        isOpen={deleteConfirm !== null}
+        title={t('common.delete')}
+        message={deleteConfirm ? t('resources.delete_status_confirm', { name: deleteConfirm.name }) : ''}
+        onConfirm={handleDeleteConfirm}
+        onCancel={() => setDeleteConfirm(null)}
+        confirmText={t('common.delete')}
+        confirmVariant="danger"
+      />
     </div>
   );
 }

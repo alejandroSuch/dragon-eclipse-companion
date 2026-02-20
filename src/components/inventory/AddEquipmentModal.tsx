@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { InventoryEquipment, EquipmentSymbol } from '@/types';
 import { SYMBOL_CONFIG } from './SymbolIcon';
+import FormField from '@/components/common/FormField';
 
 interface AddEquipmentModalProps {
   isOpen: boolean;
@@ -62,36 +63,26 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
         </h2>
 
         {/* Name */}
-        <div>
-          <label htmlFor="equipment-name" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('inventory.equipment_name')} *
-          </label>
-          <input
-            id="equipment-name"
-            type="text"
-            value={name}
-            onChange={(e) => { setName(e.target.value.slice(0, 50)); setNameError(''); }}
-            maxLength={50}
-            autoFocus
-            className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
-              nameError ? 'border-red-500' : 'border-gray-300'
-            }`}
-          />
-          <div className="flex justify-between mt-1">
-            {nameError ? (
-              <span className="text-xs text-red-600">{nameError}</span>
-            ) : (
-              <span />
-            )}
-            <span className="text-xs text-gray-400">{name.length}/50</span>
-          </div>
-        </div>
+        <FormField
+          id="equipment-name"
+          label={`${t('inventory.equipment_name')} *`}
+          type="text"
+          value={name}
+          onChange={(value) => { setName(value.slice(0, 50)); setNameError(''); }}
+          maxLength={50}
+          error={nameError}
+          showCharCount
+          autoFocus
+        />
 
         {/* Description */}
-        <div>
-          <label htmlFor="equipment-description" className="block text-sm font-medium text-gray-700 mb-1">
-            {t('inventory.equipment_description')}
-          </label>
+        <FormField
+          id="equipment-description"
+          label={t('inventory.equipment_description')}
+          value={description}
+          maxLength={200}
+          showCharCount
+        >
           <textarea
             id="equipment-description"
             value={description}
@@ -100,10 +91,7 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
             rows={3}
             className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
           />
-          <div className="flex justify-end mt-1">
-            <span className="text-xs text-gray-400">{description.length}/200</span>
-          </div>
-        </div>
+        </FormField>
 
         {/* Symbols */}
         <div>

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ScenarioResources as ScenarioResourcesType } from '@/types';
 import TokenCounter from './TokenCounter';
+import SectionHeader from '@/components/common/SectionHeader';
+import ConfirmDialog from '@/components/common/ConfirmDialog';
 
 interface ScenarioResourcesProps {
   resources: ScenarioResourcesType;
@@ -39,12 +41,11 @@ export default function ScenarioResources({
   return (
     <div className="border-2 border-gray-300 rounded-xl p-5 space-y-4">
       {/* Section Header */}
-      <div className="flex items-center gap-2">
-        <span className="text-lg" aria-hidden="true">🔄</span>
-        <h3 className="font-semibold text-gray-600 text-base">
-          {t('resources.scenario')}
-        </h3>
-      </div>
+      <SectionHeader
+        icon="🔄"
+        title={t('resources.scenario')}
+        variant="muted"
+      />
 
       {/* Scenario Silver (unlimited, has -5 step) */}
       <TokenCounter
@@ -148,33 +149,15 @@ export default function ScenarioResources({
       </div>
 
       {/* Delete confirmation dialog */}
-      {deleteConfirm && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
-          role="dialog"
-          aria-modal="true"
-        >
-          <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-            <p className="text-center text-gray-800">
-              {t('resources.delete_token_confirm', { name: deleteConfirm })}
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDeleteConfirm(null)}
-                className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
-              >
-                {t('common.cancel')}
-              </button>
-              <button
-                onClick={handleDeleteConfirm}
-                className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors min-h-[44px]"
-              >
-                {t('common.delete')}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        isOpen={deleteConfirm !== null}
+        title={t('common.delete')}
+        message={deleteConfirm ? t('resources.delete_token_confirm', { name: deleteConfirm }) : ''}
+        onConfirm={handleDeleteConfirm}
+        onCancel={() => setDeleteConfirm(null)}
+        confirmText={t('common.delete')}
+        confirmVariant="danger"
+      />
     </div>
   );
 }
