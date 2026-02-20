@@ -164,6 +164,21 @@
     "saving": "Saving...",
     "saved": "Saved ✓"
   },
+  "inventory": {
+    "items_title": "Items (Max 3)",
+    "add_item": "Add Item",
+    "item_name": "Name",
+    "item_description": "Description",
+    "item_quantity": "Quantity",
+    "item_name_placeholder": "e.g., Health Potion",
+    "item_description_placeholder": "Optional description...",
+    "max_items_tooltip": "You can only carry 3 items",
+    "max_items_warning": "⚠️ You can only carry 3 items",
+    "delete_item_confirm": "Delete \"{{name}}\"?",
+    "quantity_zero_prompt": "Delete this item?",
+    "empty_state": "No items yet. Add your first item!",
+    "empty_state_hint": "Keep track of potions, scrolls and other items you carry."
+  },
   "validation": {
     "required": "This field is required",
     "script_id_pattern": "Script ID must be Letter + Number (e.g., A15, B32)",

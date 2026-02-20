@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord, Status } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord, Status, InventoryItem } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -79,6 +79,11 @@ interface GameActions {
   editStatus: (id: string, data: Omit<Status, 'id' | 'createdAt'>) => void;
   deleteStatus: (id: string) => void;
   updateNotes: (notes: string) => void;
+
+  // Inventory
+  addItem: (item: Omit<InventoryItem, 'id' | 'createdAt'>) => void;
+  updateItemQuantity: (id: string, quantity: number) => void;
+  deleteItem: (id: string) => void;
 
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
@@ -450,6 +455,33 @@ export const useGameStore = create<GameState & GameActions>()(
             notes: notes.substring(0, 5000),
           },
         });
+      },
+
+      // Inventory
+      addItem: (item) => {
+        const state = get();
+        if (state.inventory.items.length >= 3) return;
+        const newItem: InventoryItem = {
+          ...item,
+          id: uuidv4(),
+          createdAt: Date.now(),
+        };
+        set({ inventory: { ...state.inventory, items: [...state.inventory.items, newItem] } });
+      },
+
+      updateItemQuantity: (id, quantity) => {
+        const state = get();
+        set({
+          inventory: {
+            ...state.inventory,
+            items: state.inventory.items.map((i) => (i.id === id ? { ...i, quantity: Math.max(1, quantity) } : i)),
+          },
+        });
+      },
+
+      deleteItem: (id) => {
+        const state = get();
+        set({ inventory: { ...state.inventory, items: state.inventory.items.filter((i) => i.id !== id) } });
       },
 
       // Battle

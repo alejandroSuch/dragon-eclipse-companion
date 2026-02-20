@@ -164,6 +164,21 @@
     "saving": "Guardando...",
     "saved": "Guardado ✓"
   },
+  "inventory": {
+    "items_title": "Objetos (Máx. 3)",
+    "add_item": "Añadir Objeto",
+    "item_name": "Nombre",
+    "item_description": "Descripción",
+    "item_quantity": "Cantidad",
+    "item_name_placeholder": "ej., Poción de Vida",
+    "item_description_placeholder": "Descripción opcional...",
+    "max_items_tooltip": "Solo puedes llevar 3 objetos",
+    "max_items_warning": "⚠️ Solo puedes llevar 3 objetos",
+    "delete_item_confirm": "¿Eliminar «{{name}}»?",
+    "quantity_zero_prompt": "¿Eliminar este objeto?",
+    "empty_state": "Sin objetos todavía. ¡Añade tu primer objeto!",
+    "empty_state_hint": "Lleva el control de pociones, pergaminos y otros objetos que portas."
+  },
   "validation": {
     "required": "Este campo es obligatorio",
     "script_id_pattern": "El ID de script debe ser Letra + Número (ej: A15, B32)",

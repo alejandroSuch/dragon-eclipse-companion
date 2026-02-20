@@ -1350,5 +1350,71 @@ describe('gameStore', () => {
       expect(useGameStore.getState().resources.notes).toBe('Important note');
     });
   });
+
+  describe('Inventory Item Actions', () => {
+    beforeEach(() => {
+      useGameStore.setState({ inventory: { items: [], equipment: [] } } as Partial<GameState>);
+    });
+
+    describe('addItem', () => {
+      it('adds an item with generated id and createdAt', () => {
+        useGameStore.getState().addItem({ name: 'Potion', description: 'Heals', quantity: 2 });
+        const { items } = useGameStore.getState().inventory;
+        expect(items).toHaveLength(1);
+        expect(items[0].name).toBe('Potion');
+        expect(items[0].quantity).toBe(2);
+        expect(items[0].id).toBeTruthy();
+        expect(items[0].createdAt).toBeGreaterThan(0);
+      });
+
+      it('does not add a 4th item when at max', () => {
+        for (let i = 1; i <= 3; i++) {
+          useGameStore.getState().addItem({ name: `Item ${i}`, description: '', quantity: 1 });
+        }
+        useGameStore.getState().addItem({ name: 'Item 4', description: '', quantity: 1 });
+        expect(useGameStore.getState().inventory.items).toHaveLength(3);
+      });
+    });
+
+    describe('updateItemQuantity', () => {
+      it('updates quantity for the matching item', () => {
+        useGameStore.getState().addItem({ name: 'Potion', description: '', quantity: 1 });
+        const id = useGameStore.getState().inventory.items[0].id;
+        useGameStore.getState().updateItemQuantity(id, 5);
+        expect(useGameStore.getState().inventory.items[0].quantity).toBe(5);
+      });
+
+      it('clamps quantity to 1 minimum', () => {
+        useGameStore.getState().addItem({ name: 'Potion', description: '', quantity: 3 });
+        const id = useGameStore.getState().inventory.items[0].id;
+        useGameStore.getState().updateItemQuantity(id, 0);
+        expect(useGameStore.getState().inventory.items[0].quantity).toBe(1);
+      });
+    });
+
+    describe('deleteItem', () => {
+      it('removes item by id', () => {
+        useGameStore.getState().addItem({ name: 'Sword', description: '', quantity: 1 });
+        const id = useGameStore.getState().inventory.items[0].id;
+        useGameStore.getState().deleteItem(id);
+        expect(useGameStore.getState().inventory.items).toHaveLength(0);
+      });
+
+      it('does not remove other items', () => {
+        useGameStore.getState().addItem({ name: 'Keep', description: '', quantity: 1 });
+        useGameStore.getState().addItem({ name: 'Remove', description: '', quantity: 1 });
+        const removeId = useGameStore.getState().inventory.items.find((i) => i.name === 'Remove')!.id;
+        useGameStore.getState().deleteItem(removeId);
+        expect(useGameStore.getState().inventory.items).toHaveLength(1);
+        expect(useGameStore.getState().inventory.items[0].name).toBe('Keep');
+      });
+
+      it('items persist through startNewScenario', () => {
+        useGameStore.getState().addItem({ name: 'Sword', description: '', quantity: 1 });
+        useGameStore.getState().startNewScenario();
+        expect(useGameStore.getState().inventory.items).toHaveLength(1);
+      });
+    });
+  });
 });
 
