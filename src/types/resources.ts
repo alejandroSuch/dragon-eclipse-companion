@@ -22,7 +22,7 @@ export interface ScenarioResources {
 export interface Status {
   id: string; // UUID
   name: string;
-  currentPart: number;
+  completedParts: number[]; // 1-based indices of individually completed parts
   maxParts: number;
   createdAt: number;
 }

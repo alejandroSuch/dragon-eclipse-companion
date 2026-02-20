@@ -151,7 +151,14 @@
     "burn": "Burn Tokens",
     "add_custom_token": "Add Custom Token",
     "token_name_placeholder": "e.g., Silence Tokens",
-    "delete_token_confirm": "Delete \"{{name}}\" counter?"
+    "delete_token_confirm": "Delete \"{{name}}\" counter?",
+    "statuses": "Statuses (Story Progress)",
+    "add_status": "Add Status",
+    "edit_status": "Edit Status",
+    "status_name": "Status Name",
+    "max_parts": "Max Parts",
+    "part_progress": "Part {{current}} of {{max}}",
+    "delete_status_confirm": "Delete status \"{{name}}\"?"
   },
   "validation": {
     "required": "This field is required",

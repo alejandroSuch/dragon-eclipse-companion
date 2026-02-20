@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord, Status } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -74,6 +74,10 @@ interface GameActions {
   updateScenarioResource: (key: string, value: number) => void;
   addCustomToken: (name: string) => void;
   deleteCustomToken: (name: string) => void;
+  addStatus: (status: Omit<Status, 'id' | 'createdAt'>) => void;
+  updateStatusProgress: (id: string, part: number) => void;
+  editStatus: (id: string, data: Omit<Status, 'id' | 'createdAt'>) => void;
+  deleteStatus: (id: string) => void;
 
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
@@ -136,7 +140,7 @@ export const useGameStore = create<GameState & GameActions>()(
                 Object.keys(state.resources.scenario.other).map((k) => [k, 0])
               ),
             },
-            statuses: [],
+            // Statuses persist through scenario resets (US-021 AC#7)
           },
         });
       },
@@ -364,11 +368,73 @@ export const useGameStore = create<GameState & GameActions>()(
 
       deleteCustomToken: (name) => {
         const state = get();
-        const { [name]: _removed, ...rest } = state.resources.scenario.other;
+        const { [name]: _, ...rest } = state.resources.scenario.other;
         set({
           resources: {
             ...state.resources,
             scenario: { ...state.resources.scenario, other: rest },
+          },
+        });
+      },
+
+      addStatus: (status) => {
+        const state = get();
+        const newStatus: Status = {
+          ...status,
+          completedParts: [],
+          id: uuidv4(),
+          createdAt: Date.now(),
+        };
+        set({
+          resources: {
+            ...state.resources,
+            statuses: [...state.resources.statuses, newStatus],
+          },
+        });
+      },
+
+      updateStatusProgress: (id, part) => {
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            statuses: state.resources.statuses.map((s) => {
+              if (s.id !== id) return s;
+              const completed = s.completedParts.includes(part)
+                ? s.completedParts.filter((p) => p !== part)
+                : [...s.completedParts, part];
+              return { ...s, completedParts: completed };
+            }),
+          },
+        });
+      },
+
+      editStatus: (id, data) => {
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            statuses: state.resources.statuses.map((s) =>
+              s.id === id
+                ? {
+                    ...s,
+                    name: data.name,
+                    maxParts: data.maxParts,
+                    // Remove parts that exceed new maxParts
+                    completedParts: s.completedParts.filter((p) => p <= data.maxParts),
+                  }
+                : s
+            ),
+          },
+        });
+      },
+
+      deleteStatus: (id) => {
+        const state = get();
+        set({
+          resources: {
+            ...state.resources,
+            statuses: state.resources.statuses.filter((s) => s.id !== id),
           },
         });
       },

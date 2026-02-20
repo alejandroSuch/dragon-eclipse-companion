@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import { useGameStore } from '@/stores/gameStore';
 import PersistentResources from './PersistentResources';
 import ScenarioResources from './ScenarioResources';
+import StatusList from './StatusList';
 
 export default function ResourcesTab() {
   const { t } = useTranslation();
@@ -11,6 +12,10 @@ export default function ResourcesTab() {
   const updateScenarioResource = useGameStore((state) => state.updateScenarioResource);
   const addCustomToken = useGameStore((state) => state.addCustomToken);
   const deleteCustomToken = useGameStore((state) => state.deleteCustomToken);
+  const addStatus = useGameStore((state) => state.addStatus);
+  const updateStatusProgress = useGameStore((state) => state.updateStatusProgress);
+  const editStatus = useGameStore((state) => state.editStatus);
+  const deleteStatus = useGameStore((state) => state.deleteStatus);
 
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto space-y-6">
@@ -28,6 +33,14 @@ export default function ResourcesTab() {
         onUpdate={updateScenarioResource}
         onAddCustom={addCustomToken}
         onDeleteCustom={deleteCustomToken}
+      />
+
+      <StatusList
+        statuses={resources.statuses}
+        onAdd={addStatus}
+        onUpdate={updateStatusProgress}
+        onEdit={editStatus}
+        onDelete={deleteStatus}
       />
     </div>
   );

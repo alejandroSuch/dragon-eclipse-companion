@@ -151,7 +151,14 @@
     "burn": "Tokens de Quemadura",
     "add_custom_token": "Añadir Token Personalizado",
     "token_name_placeholder": "ej., Tokens de Silencio",
-    "delete_token_confirm": "¿Eliminar el contador «{{name}}»?"
+    "delete_token_confirm": "¿Eliminar el contador «{{name}}»?",
+    "statuses": "Estados (Progreso de Historia)",
+    "add_status": "Añadir Estado",
+    "edit_status": "Editar Estado",
+    "status_name": "Nombre del Estado",
+    "max_parts": "Partes Máximas",
+    "part_progress": "Parte {{current}} de {{max}}",
+    "delete_status_confirm": "¿Eliminar estado «{{name}}»?"
   },
   "validation": {
     "required": "Este campo es obligatorio",

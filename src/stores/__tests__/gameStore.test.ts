@@ -408,7 +408,7 @@ describe('gameStore', () => {
       expect(state.resources.scenario.other).toEqual({ custom: 0 });
     });
 
-    it('should clear statuses', () => {
+    it('should NOT reset statuses on new scenario (statuses persist across scenarios)', () => {
       // Add some statuses
       useGameStore.setState({
         resources: {
@@ -425,7 +425,7 @@ describe('gameStore', () => {
             {
               id: 'status-1',
               name: 'Poisoned',
-              currentPart: 2,
+              completedParts: [1, 2],
               maxParts: 5,
               createdAt: Date.now(),
             },
@@ -437,7 +437,8 @@ describe('gameStore', () => {
       useGameStore.getState().startNewScenario();
 
       const state = useGameStore.getState();
-      expect(state.resources.statuses).toEqual([]);
+      expect(state.resources.statuses).toHaveLength(1);
+      expect(state.resources.statuses[0].name).toBe('Poisoned');
     });
 
     it('should NOT reset exploration tree', () => {
@@ -1196,6 +1197,138 @@ describe('gameStore', () => {
       // Check localStorage (note: actual persistence is async with our adapter)
       // This test verifies the structure is set up correctly
       expect(typeof state.resetGame).toBe('function');
+    });
+  });
+
+  describe('Status Actions', () => {
+    beforeEach(() => {
+      useGameStore.setState({
+        resources: {
+          persistent: { silver: 0, essence: 0 },
+          scenario: { silver: 0, tokenAB: 0, universal: 0, damage: 0, burn: 0, other: {} },
+          statuses: [],
+          notes: '',
+        },
+      } as Partial<GameState>);
+    });
+
+    describe('addStatus', () => {
+      it('adds a new status with generated id, createdAt, and empty completedParts', () => {
+        useGameStore.getState().addStatus({ name: 'Empathy', maxParts: 5, completedParts: [] });
+        const { statuses } = useGameStore.getState().resources;
+        expect(statuses).toHaveLength(1);
+        expect(statuses[0].name).toBe('Empathy');
+        expect(statuses[0].maxParts).toBe(5);
+        expect(statuses[0].completedParts).toEqual([]);
+        expect(statuses[0].id).toBeTruthy();
+        expect(statuses[0].createdAt).toBeGreaterThan(0);
+      });
+
+      it('accumulates multiple statuses', () => {
+        useGameStore.getState().addStatus({ name: 'Alpha', maxParts: 3, completedParts: [] });
+        useGameStore.getState().addStatus({ name: 'Beta', maxParts: 2, completedParts: [] });
+        expect(useGameStore.getState().resources.statuses).toHaveLength(2);
+      });
+    });
+
+    describe('updateStatusProgress', () => {
+      it('adds a part to completedParts when it is not already completed', () => {
+        useGameStore.getState().addStatus({ name: 'Trust', maxParts: 4, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+
+        useGameStore.getState().updateStatusProgress(id, 3);
+
+        expect(useGameStore.getState().resources.statuses[0].completedParts).toContain(3);
+      });
+
+      it('removes a part from completedParts when it is already completed (toggle off)', () => {
+        useGameStore.getState().addStatus({ name: 'Trust', maxParts: 4, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+        useGameStore.getState().updateStatusProgress(id, 3);
+
+        useGameStore.getState().updateStatusProgress(id, 3);
+
+        expect(useGameStore.getState().resources.statuses[0].completedParts).not.toContain(3);
+      });
+
+      it('can mark non-sequential parts independently', () => {
+        useGameStore.getState().addStatus({ name: 'Trust', maxParts: 5, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+
+        useGameStore.getState().updateStatusProgress(id, 3);
+        useGameStore.getState().updateStatusProgress(id, 5);
+
+        const { completedParts } = useGameStore.getState().resources.statuses[0];
+        expect(completedParts).toContain(3);
+        expect(completedParts).toContain(5);
+        expect(completedParts).not.toContain(1);
+        expect(completedParts).not.toContain(2);
+        expect(completedParts).not.toContain(4);
+      });
+
+      it('does not affect other statuses', () => {
+        useGameStore.getState().addStatus({ name: 'Alpha', maxParts: 3, completedParts: [] });
+        useGameStore.getState().addStatus({ name: 'Beta', maxParts: 5, completedParts: [] });
+        const [a, b] = useGameStore.getState().resources.statuses;
+
+        useGameStore.getState().updateStatusProgress(a.id, 2);
+
+        const updated = useGameStore.getState().resources.statuses;
+        expect(updated.find((s) => s.id === a.id)?.completedParts).toContain(2);
+        expect(updated.find((s) => s.id === b.id)?.completedParts).toEqual([]);
+      });
+    });
+
+    describe('editStatus', () => {
+      it('updates name and maxParts', () => {
+        useGameStore.getState().addStatus({ name: 'Old', maxParts: 3, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+
+        useGameStore.getState().editStatus(id, { name: 'New', maxParts: 7, completedParts: [] });
+
+        const status = useGameStore.getState().resources.statuses[0];
+        expect(status.name).toBe('New');
+        expect(status.maxParts).toBe(7);
+      });
+
+      it('removes out-of-range completedParts when maxParts decreases', () => {
+        useGameStore.getState().addStatus({ name: 'Trust', maxParts: 5, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+        // Mark parts 2, 4, 5 as completed
+        useGameStore.getState().updateStatusProgress(id, 2);
+        useGameStore.getState().updateStatusProgress(id, 4);
+        useGameStore.getState().updateStatusProgress(id, 5);
+
+        useGameStore.getState().editStatus(id, { name: 'Trust', maxParts: 3, completedParts: [] });
+
+        const { completedParts } = useGameStore.getState().resources.statuses[0];
+        expect(completedParts).toContain(2);
+        expect(completedParts).not.toContain(4);
+        expect(completedParts).not.toContain(5);
+      });
+    });
+
+    describe('deleteStatus', () => {
+      it('removes the status by id', () => {
+        useGameStore.getState().addStatus({ name: 'Remove Me', maxParts: 2, completedParts: [] });
+        const id = useGameStore.getState().resources.statuses[0].id;
+
+        useGameStore.getState().deleteStatus(id);
+
+        expect(useGameStore.getState().resources.statuses).toHaveLength(0);
+      });
+
+      it('does not remove other statuses', () => {
+        useGameStore.getState().addStatus({ name: 'Keep', maxParts: 3, completedParts: [] });
+        useGameStore.getState().addStatus({ name: 'Remove', maxParts: 2, completedParts: [] });
+        const removeId = useGameStore.getState().resources.statuses.find((s) => s.name === 'Remove')!.id;
+
+        useGameStore.getState().deleteStatus(removeId);
+
+        const remaining = useGameStore.getState().resources.statuses;
+        expect(remaining).toHaveLength(1);
+        expect(remaining[0].name).toBe('Keep');
+      });
     });
   });
 });
