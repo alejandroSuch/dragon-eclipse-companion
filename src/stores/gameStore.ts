@@ -71,6 +71,9 @@ interface GameActions {
   // Resources
   updatePersistentSilver: (amount: number) => void;
   updateEssence: (amount: number) => void;
+  updateScenarioResource: (key: string, value: number) => void;
+  addCustomToken: (name: string) => void;
+  deleteCustomToken: (name: string) => void;
 
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
@@ -128,7 +131,10 @@ export const useGameStore = create<GameState & GameActions>()(
               universal: 0,
               damage: 0,
               burn: 0,
-              other: {},
+              // Keep custom token keys but reset values to 0
+              other: Object.fromEntries(
+                Object.keys(state.resources.scenario.other).map((k) => [k, 0])
+              ),
             },
             statuses: [],
           },
@@ -312,6 +318,57 @@ export const useGameStore = create<GameState & GameActions>()(
           resources: {
             ...state.resources,
             persistent: { ...state.resources.persistent, essence: clamped },
+          },
+        });
+      },
+
+      updateScenarioResource: (key, value) => {
+        const state = get();
+        const clamped = Math.max(0, value);
+        const scenario = state.resources.scenario;
+
+        if (key in scenario && key !== 'other') {
+          set({
+            resources: {
+              ...state.resources,
+              scenario: { ...scenario, [key]: clamped },
+            },
+          });
+        } else {
+          set({
+            resources: {
+              ...state.resources,
+              scenario: {
+                ...scenario,
+                other: { ...scenario.other, [key]: clamped },
+              },
+            },
+          });
+        }
+      },
+
+      addCustomToken: (name) => {
+        const state = get();
+        const trimmed = name.trim();
+        if (!trimmed) return;
+        set({
+          resources: {
+            ...state.resources,
+            scenario: {
+              ...state.resources.scenario,
+              other: { ...state.resources.scenario.other, [trimmed]: 0 },
+            },
+          },
+        });
+      },
+
+      deleteCustomToken: (name) => {
+        const state = get();
+        const { [name]: _removed, ...rest } = state.resources.scenario.other;
+        set({
+          resources: {
+            ...state.resources,
+            scenario: { ...state.resources.scenario, other: rest },
           },
         });
       },

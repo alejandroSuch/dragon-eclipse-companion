@@ -404,7 +404,8 @@ describe('gameStore', () => {
       expect(state.resources.scenario.universal).toBe(0);
       expect(state.resources.scenario.damage).toBe(0);
       expect(state.resources.scenario.burn).toBe(0);
-      expect(state.resources.scenario.other).toEqual({});
+      // Custom token keys are preserved but values reset to 0 (US-020 AC#8)
+      expect(state.resources.scenario.other).toEqual({ custom: 0 });
     });
 
     it('should clear statuses', () => {
@@ -1088,6 +1089,95 @@ describe('gameStore', () => {
       useGameStore.getState().startNewScenario();
 
       expect(useGameStore.getState().resources.persistent.essence).toBe(5);
+    });
+  });
+
+  describe('updateScenarioResource', () => {
+    it('updates a pre-defined key (silver)', () => {
+      useGameStore.getState().updateScenarioResource('silver', 8);
+
+      expect(useGameStore.getState().resources.scenario.silver).toBe(8);
+    });
+
+    it('updates a pre-defined key (tokenAB)', () => {
+      useGameStore.getState().updateScenarioResource('tokenAB', 5);
+
+      expect(useGameStore.getState().resources.scenario.tokenAB).toBe(5);
+    });
+
+    it('clamps to 0 for negative values', () => {
+      useGameStore.getState().updateScenarioResource('damage', -3);
+
+      expect(useGameStore.getState().resources.scenario.damage).toBe(0);
+    });
+
+    it('updates a custom token in other', () => {
+      useGameStore.getState().addCustomToken('Silence');
+      useGameStore.getState().updateScenarioResource('Silence', 4);
+
+      expect(useGameStore.getState().resources.scenario.other['Silence']).toBe(4);
+    });
+
+    it('has no upper max for scenario resources', () => {
+      useGameStore.getState().updateScenarioResource('silver', 999);
+
+      expect(useGameStore.getState().resources.scenario.silver).toBe(999);
+    });
+  });
+
+  describe('addCustomToken', () => {
+    it('adds a new token with value 0', () => {
+      useGameStore.getState().addCustomToken('Poison');
+
+      expect(useGameStore.getState().resources.scenario.other['Poison']).toBe(0);
+    });
+
+    it('trims whitespace from name', () => {
+      useGameStore.getState().addCustomToken('  Frost  ');
+
+      expect(useGameStore.getState().resources.scenario.other['Frost']).toBe(0);
+    });
+
+    it('does not add empty-name token', () => {
+      useGameStore.getState().addCustomToken('   ');
+
+      expect(Object.keys(useGameStore.getState().resources.scenario.other)).toHaveLength(0);
+    });
+  });
+
+  describe('deleteCustomToken', () => {
+    it('removes the token from other', () => {
+      useGameStore.getState().addCustomToken('Poison');
+      useGameStore.getState().deleteCustomToken('Poison');
+
+      expect(useGameStore.getState().resources.scenario.other['Poison']).toBeUndefined();
+    });
+
+    it('leaves other tokens untouched', () => {
+      useGameStore.getState().addCustomToken('Poison');
+      useGameStore.getState().addCustomToken('Frost');
+      useGameStore.getState().deleteCustomToken('Poison');
+
+      expect(useGameStore.getState().resources.scenario.other['Frost']).toBe(0);
+    });
+  });
+
+  describe('startNewScenario with custom tokens', () => {
+    it('resets custom token values to 0 but keeps the keys', () => {
+      useGameStore.getState().addCustomToken('Silence');
+      useGameStore.getState().updateScenarioResource('Silence', 5);
+      useGameStore.getState().startNewScenario();
+
+      const other = useGameStore.getState().resources.scenario.other;
+      expect('Silence' in other).toBe(true);
+      expect(other['Silence']).toBe(0);
+    });
+
+    it('resets pre-defined token values to 0', () => {
+      useGameStore.getState().updateScenarioResource('tokenAB', 7);
+      useGameStore.getState().startNewScenario();
+
+      expect(useGameStore.getState().resources.scenario.tokenAB).toBe(0);
     });
   });
 

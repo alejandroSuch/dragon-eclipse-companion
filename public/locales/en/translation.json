@@ -142,7 +142,16 @@
     "persistent_label": "Persistent",
     "silver": "Silver",
     "essence": "Essence",
-    "max_badge": "MAX"
+    "max_badge": "MAX",
+    "scenario": "Scenario (Resets Each Scenario)",
+    "scenario_silver": "Scenario Silver",
+    "token_ab": "A/B Tokens",
+    "universal": "Universal Tokens",
+    "damage": "Damage Tokens",
+    "burn": "Burn Tokens",
+    "add_custom_token": "Add Custom Token",
+    "token_name_placeholder": "e.g., Silence Tokens",
+    "delete_token_confirm": "Delete \"{{name}}\" counter?"
   },
   "validation": {
     "required": "This field is required",

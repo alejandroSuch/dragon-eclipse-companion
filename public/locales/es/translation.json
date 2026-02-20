@@ -142,7 +142,16 @@
     "persistent_label": "Persistente",
     "silver": "Plata",
     "essence": "Esencia",
-    "max_badge": "MÁX"
+    "max_badge": "MÁX",
+    "scenario": "Escenario (Se Reinicia Cada Escenario)",
+    "scenario_silver": "Plata de Escenario",
+    "token_ab": "Tokens A/B",
+    "universal": "Tokens Universales",
+    "damage": "Tokens de Daño",
+    "burn": "Tokens de Quemadura",
+    "add_custom_token": "Añadir Token Personalizado",
+    "token_name_placeholder": "ej., Tokens de Silencio",
+    "delete_token_confirm": "¿Eliminar el contador «{{name}}»?"
   },
   "validation": {
     "required": "Este campo es obligatorio",
