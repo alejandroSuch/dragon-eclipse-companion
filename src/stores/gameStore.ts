@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord, Status, InventoryItem } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord, Status, InventoryItem, InventoryEquipment } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -84,6 +84,8 @@ interface GameActions {
   addItem: (item: Omit<InventoryItem, 'id' | 'createdAt'>) => void;
   updateItemQuantity: (id: string, quantity: number) => void;
   deleteItem: (id: string) => void;
+  addEquipment: (equipment: Omit<InventoryEquipment, 'id' | 'createdAt'>) => void;
+  deleteEquipment: (id: string) => void;
 
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
@@ -482,6 +484,22 @@ export const useGameStore = create<GameState & GameActions>()(
       deleteItem: (id) => {
         const state = get();
         set({ inventory: { ...state.inventory, items: state.inventory.items.filter((i) => i.id !== id) } });
+      },
+
+      addEquipment: (equipment) => {
+        const state = get();
+        if (state.inventory.equipment.length >= 2) return;
+        const newEquipment: InventoryEquipment = {
+          ...equipment,
+          id: uuidv4(),
+          createdAt: Date.now(),
+        };
+        set({ inventory: { ...state.inventory, equipment: [...state.inventory.equipment, newEquipment] } });
+      },
+
+      deleteEquipment: (id) => {
+        const state = get();
+        set({ inventory: { ...state.inventory, equipment: state.inventory.equipment.filter((e) => e.id !== id) } });
       },
 
       // Battle

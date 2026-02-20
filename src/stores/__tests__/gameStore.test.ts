@@ -1416,5 +1416,55 @@ describe('gameStore', () => {
       });
     });
   });
+
+  describe('Equipment Actions', () => {
+    beforeEach(() => {
+      useGameStore.setState({ inventory: { items: [], equipment: [] } } as Partial<GameState>);
+    });
+
+    describe('addEquipment', () => {
+      it('adds equipment with generated id and createdAt', () => {
+        useGameStore.getState().addEquipment({ name: 'Rope', description: 'Climbing gear', symbols: ['gear'] });
+        const { equipment } = useGameStore.getState().inventory;
+        expect(equipment).toHaveLength(1);
+        expect(equipment[0].name).toBe('Rope');
+        expect(equipment[0].symbols).toEqual(['gear']);
+        expect(equipment[0].id).toBeTruthy();
+        expect(equipment[0].createdAt).toBeGreaterThan(0);
+      });
+
+      it('does not add a 3rd equipment when at max (2)', () => {
+        useGameStore.getState().addEquipment({ name: 'Rope', description: '', symbols: [] });
+        useGameStore.getState().addEquipment({ name: 'Torch', description: '', symbols: ['light'] });
+        useGameStore.getState().addEquipment({ name: 'Extra', description: '', symbols: [] });
+        expect(useGameStore.getState().inventory.equipment).toHaveLength(2);
+      });
+    });
+
+    describe('deleteEquipment', () => {
+      it('removes equipment by id', () => {
+        useGameStore.getState().addEquipment({ name: 'Rope', description: '', symbols: [] });
+        const id = useGameStore.getState().inventory.equipment[0].id;
+        useGameStore.getState().deleteEquipment(id);
+        expect(useGameStore.getState().inventory.equipment).toHaveLength(0);
+      });
+
+      it('does not remove other equipment', () => {
+        useGameStore.getState().addEquipment({ name: 'Keep', description: '', symbols: [] });
+        useGameStore.getState().addEquipment({ name: 'Remove', description: '', symbols: [] });
+        const removeId = useGameStore.getState().inventory.equipment.find((e) => e.name === 'Remove')!.id;
+        useGameStore.getState().deleteEquipment(removeId);
+        expect(useGameStore.getState().inventory.equipment).toHaveLength(1);
+        expect(useGameStore.getState().inventory.equipment[0].name).toBe('Keep');
+      });
+
+      it('equipment persists through startNewScenario', () => {
+        useGameStore.getState().addEquipment({ name: 'Rope', description: '', symbols: ['gear'] });
+        useGameStore.getState().startNewScenario();
+        expect(useGameStore.getState().inventory.equipment).toHaveLength(1);
+        expect(useGameStore.getState().inventory.equipment[0].name).toBe('Rope');
+      });
+    });
+  });
 });
 

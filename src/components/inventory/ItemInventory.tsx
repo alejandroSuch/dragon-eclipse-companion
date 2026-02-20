@@ -21,7 +21,7 @@ export default function ItemInventory({
   onAdd,
   onUpdateQuantity,
   onDelete,
-  onOpenAdd,
+  onOpenAdd: _onOpenAdd,
   isModalOpen,
   onCloseModal,
 }: ItemInventoryProps) {

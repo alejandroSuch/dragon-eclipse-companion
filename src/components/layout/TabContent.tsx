@@ -31,7 +31,7 @@ export default function TabContent({ activeTab }: TabContentProps) {
   };
 
   return (
-    <div className="flex-1 overflow-auto p-4" role="tabpanel">
+    <div className="flex-1 overflow-auto" role="tabpanel">
       {renderContent()}
     </div>
   );
