@@ -228,7 +228,20 @@
     "no_results": "No combats match your search.",
     "prev_page": "Previous",
     "next_page": "Next",
-    "page_of": "Page {{current}} of {{total}}"
+    "page_of": "Page {{current}} of {{total}}",
+    "combat_details": "Combat Details",
+    "detail_enemy": "Enemy",
+    "detail_date": "Date",
+    "detail_mystling": "Mystling",
+    "detail_scenario": "Scenario",
+    "detail_notes": "Notes",
+    "edit_notes": "Edit",
+    "save_notes": "Save",
+    "delete_record": "Delete Record",
+    "delete_record_confirm": "Delete this combat record?",
+    "result_victory_display": "🎉 VICTORY",
+    "result_defeat_display": "💀 DEFEAT",
+    "result_tamed_display": "❤️ TAMED"
   },
   "actions": {
     "new_game": "New Game",

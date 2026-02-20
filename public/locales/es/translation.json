@@ -228,7 +228,20 @@
     "no_results": "Ningún combate coincide con tu búsqueda.",
     "prev_page": "Anterior",
     "next_page": "Siguiente",
-    "page_of": "Página {{current}} de {{total}}"
+    "page_of": "Página {{current}} de {{total}}",
+    "combat_details": "Detalles del Combate",
+    "detail_enemy": "Enemigo",
+    "detail_date": "Fecha",
+    "detail_mystling": "Mystling",
+    "detail_scenario": "Escenario",
+    "detail_notes": "Notas",
+    "edit_notes": "Editar",
+    "save_notes": "Guardar",
+    "delete_record": "Eliminar Registro",
+    "delete_record_confirm": "¿Eliminar este registro de combate?",
+    "result_victory_display": "🎉 VICTORIA",
+    "result_defeat_display": "💀 DERROTA",
+    "result_tamed_display": "❤️ DOMADO"
   },
   "actions": {
     "new_game": "Nueva Partida",

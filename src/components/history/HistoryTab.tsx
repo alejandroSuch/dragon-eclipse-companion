@@ -2,10 +2,14 @@ import { useState } from 'react';
 import { useGameStore } from '@/stores/gameStore';
 import type { CombatRecord } from '@/types';
 import CombatHistory from './CombatHistory';
+import CombatDetailsModal from './CombatDetailsModal';
 
 export default function HistoryTab() {
   const combats = useGameStore((state) => state.history.combats);
-  const [_selectedCombat, setSelectedCombat] = useState<CombatRecord | null>(null);
+  const updateCombatNotes = useGameStore((state) => state.updateCombatNotes);
+  const deleteCombatRecord = useGameStore((state) => state.deleteCombatRecord);
+
+  const [selectedCombat, setSelectedCombat] = useState<CombatRecord | null>(null);
 
   return (
     <div className="h-full flex flex-col">
@@ -17,6 +21,17 @@ export default function HistoryTab() {
           />
         </div>
       </div>
+
+      <CombatDetailsModal
+        isOpen={selectedCombat !== null}
+        combat={selectedCombat}
+        onClose={() => setSelectedCombat(null)}
+        onUpdateNotes={updateCombatNotes}
+        onDelete={(id) => {
+          deleteCombatRecord(id);
+          setSelectedCombat(null);
+        }}
+      />
     </div>
   );
 }

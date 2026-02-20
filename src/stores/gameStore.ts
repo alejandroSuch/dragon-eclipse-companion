@@ -87,6 +87,10 @@ interface GameActions {
   addEquipment: (equipment: Omit<InventoryEquipment, 'id' | 'createdAt'>) => void;
   deleteEquipment: (id: string) => void;
 
+  // History
+  updateCombatNotes: (id: string, notes: string) => void;
+  deleteCombatRecord: (id: string) => void;
+
   // Battle
   startBattle: (setup: BattleSetup, selectedMystlingId: string) => void;
   updateBattlePlayerHealth: (health: number) => void;
@@ -500,6 +504,27 @@ export const useGameStore = create<GameState & GameActions>()(
       deleteEquipment: (id) => {
         const state = get();
         set({ inventory: { ...state.inventory, equipment: state.inventory.equipment.filter((e) => e.id !== id) } });
+      },
+
+      // History
+      updateCombatNotes: (id, notes) => {
+        const state = get();
+        set({
+          history: {
+            combats: state.history.combats.map((c) =>
+              c.id === id ? { ...c, notes: notes.substring(0, 500) } : c
+            ),
+          },
+        });
+      },
+
+      deleteCombatRecord: (id) => {
+        const state = get();
+        set({
+          history: {
+            combats: state.history.combats.filter((c) => c.id !== id),
+          },
+        });
       },
 
       // Battle
