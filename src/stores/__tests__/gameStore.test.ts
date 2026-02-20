@@ -664,23 +664,30 @@ describe('gameStore', () => {
     });
 
     describe('endBattle', () => {
+      const minimalSetup = {
+        playerMaxHealth: 20,
+        enemyMaxHealth: 15,
+        enemyName: 'Boss',
+        specialAbilitySlot: 3,
+        deckConfiguration: { cards: [] },
+      };
+
       it('should end battle and reset battle state', () => {
         useGameStore.setState({
           battle: {
             isActive: true,
-            setup: null,
+            setup: minimalSetup,
             currentState: {
               playerCurrentHealth: 10,
               enemyCurrentHealth: 15,
               deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
-              
               deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
         } as Partial<GameState>);
 
-        useGameStore.getState().endBattle();
+        useGameStore.getState().endBattle('victory', '');
 
         const state = useGameStore.getState();
         expect(state.battle.isActive).toBe(false);
@@ -688,7 +695,7 @@ describe('gameStore', () => {
         expect(state.battle.currentState).toBeNull();
       });
 
-      it('should persist mystling health changes after battle', () => {
+      it('should add a combat record to history', () => {
         useGameStore.setState({
           mystlings: {
             roster: [
@@ -706,19 +713,58 @@ describe('gameStore', () => {
           },
           battle: {
             isActive: true,
-            setup: null,
+            setup: { ...minimalSetup, enemyName: 'Dragon' },
+            currentState: {
+              playerCurrentHealth: 10,
+              enemyCurrentHealth: 0,
+              deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
+              deckExhausted: false,
+              selectedMystlingId: 'mystling-1',
+            },
+          },
+          history: { combats: [] },
+        } as Partial<GameState>);
+
+        useGameStore.getState().endBattle('victory', 'Great fight!');
+
+        const state = useGameStore.getState();
+        expect(state.history.combats).toHaveLength(1);
+        expect(state.history.combats[0].result).toBe('victory');
+        expect(state.history.combats[0].notes).toBe('Great fight!');
+        expect(state.history.combats[0].enemyName).toBe('Dragon');
+        expect(state.history.combats[0].playerMystling).toBe('Fire Mystling');
+      });
+
+      it('should persist mystling health changes after battle', () => {
+        useGameStore.setState({
+          mystlings: {
+            roster: [
+              {
+                id: 'mystling-1',
+                name: 'Fire Mystling',
+                currentHealth: 20,
+                maxHealth: 20,
+                elementalCrystals: 5,
+                element: 'fire',
+                isActive: true,
+              },
+            ],
+            activeIds: [],
+          },
+          battle: {
+            isActive: true,
+            setup: minimalSetup,
             currentState: {
               playerCurrentHealth: 10,
               enemyCurrentHealth: 15,
               deck: [], activeCard: null, slots: [null, null, null, null], discardPile: [],
-              
               deckExhausted: false,
               selectedMystlingId: 'mystling-1',
             },
           },
         } as Partial<GameState>);
 
-        useGameStore.getState().endBattle();
+        useGameStore.getState().endBattle('defeat', '');
 
         const state = useGameStore.getState();
         expect(state.mystlings.roster[0].currentHealth).toBe(10);

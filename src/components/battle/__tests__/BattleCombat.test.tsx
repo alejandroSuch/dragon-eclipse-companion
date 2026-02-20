@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { I18nextProvider } from 'react-i18next';
 import i18n from '@/services/i18n';
 import BattleCombat from '../BattleCombat';
-import type { Mystling, EnemyCard } from '@/types';
+import type { Mystling, EnemyCard, CombatResult } from '@/types';
 
 const renderWithI18n = (component: React.ReactElement) => {
   return render(<I18nextProvider i18n={i18n}>{component}</I18nextProvider>);
@@ -32,7 +32,7 @@ describe('BattleCombat', () => {
   const mockOnEnemyHealthChange = vi.fn();
   const mockOnDrawNext = vi.fn();
   const mockOnClearDeckExhausted = vi.fn();
-  const mockOnEndBattle = vi.fn();
+  const mockOnEndBattle = vi.fn<[CombatResult, string], void>();
 
   const defaultProps = {
     selectedMystling: mockMystling,
@@ -134,26 +134,48 @@ describe('BattleCombat', () => {
   });
 
   describe('End Battle', () => {
-    it('should call onEndBattle when button is clicked', async () => {
+    it('should open battle end modal when End Battle button is clicked', async () => {
       const user = userEvent.setup();
       renderWithI18n(<BattleCombat {...defaultProps} />);
 
-      const endButton = screen.getByRole('button', { name: /end battle/i });
-      await user.click(endButton);
+      await user.click(screen.getByRole('button', { name: /end battle/i }));
 
-      expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
     });
 
-    it('should auto-detect battle end when playerHealth is 0', () => {
+    it('should auto-detect and open modal with defeat pre-selected when playerHealth is 0', () => {
       renderWithI18n(<BattleCombat {...defaultProps} playerHealth={0} />);
 
-      expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: /defeat/i })).toBeChecked();
     });
 
-    it('should auto-detect battle end when enemyHealth is 0', () => {
+    it('should auto-detect and open modal with victory pre-selected when enemyHealth is 0', () => {
       renderWithI18n(<BattleCombat {...defaultProps} enemyHealth={0} />);
 
-      expect(mockOnEndBattle).toHaveBeenCalledTimes(1);
+      expect(screen.getByRole('dialog')).toBeInTheDocument();
+      expect(screen.getByRole('radio', { name: /victory/i })).toBeChecked();
+    });
+
+    it('should call onEndBattle with result and notes when Save Result is clicked', async () => {
+      const user = userEvent.setup();
+      renderWithI18n(<BattleCombat {...defaultProps} />);
+
+      await user.click(screen.getByRole('button', { name: /end battle/i }));
+      await user.click(screen.getByRole('button', { name: /save result/i }));
+
+      expect(mockOnEndBattle).toHaveBeenCalledWith('defeat', '');
+    });
+
+    it('should close modal and not call onEndBattle when Continue Fighting is clicked', async () => {
+      const user = userEvent.setup();
+      renderWithI18n(<BattleCombat {...defaultProps} />);
+
+      await user.click(screen.getByRole('button', { name: /end battle/i }));
+      await user.click(screen.getByRole('button', { name: /continue fighting/i }));
+
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      expect(mockOnEndBattle).not.toHaveBeenCalled();
     });
   });
 

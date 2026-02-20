@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { v4 as uuidv4 } from 'uuid';
-import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard } from '@/types';
+import type { GameState, Mystling, ScriptNode, BattleSetup, EnemyCard, CombatResult, CombatRecord } from '@/types';
 import { storageAdapter } from '@/services/storage';
 
 // Initial state
@@ -74,7 +74,7 @@ interface GameActions {
   updateBattleEnemyHealth: (health: number) => void;
   drawNextCard: () => void;
   clearDeckExhausted: () => void;
-  endBattle: () => void;
+  endBattle: (result: CombatResult, notes: string) => void;
 }
 
 // Create store with persistence
@@ -459,13 +459,39 @@ export const useGameStore = create<GameState & GameActions>()(
         });
       },
 
-      endBattle: () => {
+      endBattle: (result, notes) => {
         const state = get();
+        if (!state.battle.setup || !state.battle.currentState) return;
+
+        const { selectedMystlingId } = state.battle.currentState;
+        const activeMystling = state.mystlings.roster.find((m) => m.id === selectedMystlingId);
+
+        const combatRecord: CombatRecord = {
+          id: uuidv4(),
+          timestamp: Date.now(),
+          enemyName: state.battle.setup.enemyName || 'Unknown',
+          result,
+          scenario: String(state.meta.currentScenario || 0),
+          playerMystling: activeMystling?.name || 'Unknown',
+          notes,
+        };
+
+        // Update mystling health to current battle health before clearing state
+        if (activeMystling) {
+          get().updateMystlingHealth(
+            activeMystling.id,
+            state.battle.currentState.playerCurrentHealth
+          );
+        }
+
         set({
           battle: {
             isActive: false,
             setup: null,
             currentState: null,
+          },
+          history: {
+            combats: [...state.history.combats, combatRecord],
           },
           meta: {
             ...state.meta,

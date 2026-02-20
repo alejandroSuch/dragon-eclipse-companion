@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useGameStore } from '@/stores/gameStore';
-import type { BattleSetup as BattleSetupType } from '@/types';
+import type { BattleSetup as BattleSetupType, CombatResult } from '@/types';
 import BattleSetup from './BattleSetup';
 import BattleCombat from './BattleCombat';
 
@@ -26,8 +26,8 @@ export default function BattleTab() {
     setIsSetupCollapsed(false);
   };
 
-  const handleEndBattle = () => {
-    endBattle();
+  const handleEndBattle = (result: CombatResult, notes: string) => {
+    endBattle(result, notes);
     setIsSetupCollapsed(false);
   };
 

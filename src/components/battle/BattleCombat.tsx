@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Mystling, MystlingElement, EnemyCard } from '@/types';
+import type { Mystling, MystlingElement, EnemyCard, CombatResult } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
 import BattleHealthTracker from './BattleHealthTracker';
 import EnemyDeckDisplay from './EnemyDeckDisplay';
+import BattleEndModal from './BattleEndModal';
 
 interface BattleCombatProps {
   selectedMystling: Mystling;
@@ -26,7 +27,7 @@ interface BattleCombatProps {
   onEnemyHealthChange: (health: number) => void;
   onDrawNext: () => void;
   onClearDeckExhausted: () => void;
-  onEndBattle: () => void;
+  onEndBattle: (result: CombatResult, notes: string) => void;
 }
 
 export default function BattleCombat({
@@ -52,11 +53,23 @@ export default function BattleCombat({
 }: BattleCombatProps) {
   const { t } = useTranslation();
 
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [detectedResult, setDetectedResult] = useState<CombatResult>('defeat');
+
   useEffect(() => {
-    if (playerHealth === 0 || enemyHealth === 0) {
-      onEndBattle();
+    if (playerHealth === 0) {
+      setDetectedResult('defeat');
+      setIsModalOpen(true);
+    } else if (enemyHealth === 0) {
+      setDetectedResult('victory');
+      setIsModalOpen(true);
     }
-  }, [playerHealth, enemyHealth, onEndBattle]);
+  }, [playerHealth, enemyHealth]);
+
+  const handleOpenModal = () => {
+    setDetectedResult('defeat');
+    setIsModalOpen(true);
+  };
 
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto">
@@ -114,13 +127,25 @@ export default function BattleCombat({
         {/* End Battle Button */}
         <div className="flex justify-end pt-4 border-t">
           <button
-            onClick={onEndBattle}
+            onClick={handleOpenModal}
             className="px-6 py-3 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-700 transition-colors"
           >
             {t('battle.end_battle')}
           </button>
         </div>
       </div>
+
+      {/* Battle End Modal */}
+      <BattleEndModal
+        isOpen={isModalOpen}
+        detectedResult={detectedResult}
+        enemyName={enemyName}
+        onSave={(result, notes) => {
+          setIsModalOpen(false);
+          onEndBattle(result, notes);
+        }}
+        onContinue={() => setIsModalOpen(false)}
+      />
     </div>
   );
 }
