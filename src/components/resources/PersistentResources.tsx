@@ -24,7 +24,7 @@ export default function PersistentResources({
   const isEssenceMax = essence === ESSENCE_MAX;
 
   return (
-    <div className="border-2 border-primary rounded-xl p-5 space-y-6">
+    <div className="border-2 border-primary dark:border-neon-cyan/50 rounded-xl p-5 space-y-6 bg-white dark:bg-dark-surface/50 transition-colors">
       {/* Section Header */}
       <SectionHeader
         icon="🔒"
@@ -35,11 +35,11 @@ export default function PersistentResources({
       {/* Silver */}
       <div
         className={`rounded-lg p-4 transition-colors ${
-          isSilverMax ? 'bg-amber-50 border border-amber-300' : 'bg-gray-50'
+          isSilverMax ? 'bg-amber-50 dark:bg-amber-900/20 border border-amber-300 dark:border-amber-500/50' : 'bg-gray-50 dark:bg-dark-bg/50'
         }`}
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="font-medium text-gray-800">
+          <span className="font-medium text-gray-800 dark:text-gray-200">
             💰 {t('resources.silver')}
           </span>
           {isSilverMax && (
@@ -62,11 +62,11 @@ export default function PersistentResources({
       {/* Essence */}
       <div
         className={`rounded-lg p-4 transition-colors ${
-          isEssenceMax ? 'bg-purple-50 border border-purple-300' : 'bg-gray-50'
+          isEssenceMax ? 'bg-purple-50 dark:bg-purple-900/20 border border-purple-300 dark:border-neon-purple/50' : 'bg-gray-50 dark:bg-dark-bg/50'
         }`}
       >
         <div className="flex items-center justify-between mb-3">
-          <span className="font-medium text-gray-800">
+          <span className="font-medium text-gray-800 dark:text-gray-200">
             ✨ {t('resources.essence')}
           </span>
           {isEssenceMax && (

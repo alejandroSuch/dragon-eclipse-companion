@@ -59,8 +59,8 @@ export default function EnemyDeckDisplay({
           <div
             className={`flex flex-col items-center justify-center rounded-lg w-16 h-20 border-2 transition-all ${
               topOfDeck
-                ? 'bg-amber-50 border-amber-400'
-                : 'bg-gray-50 border-dashed border-gray-200'
+                ? 'bg-amber-50 border-amber-400 dark:bg-amber-900/20 dark:border-amber-600'
+                : 'bg-gray-50 border-dashed border-gray-200 dark:bg-white/5 dark:border-white/20'
             }`}
             role="img"
             aria-label={
@@ -74,7 +74,7 @@ export default function EnemyDeckDisplay({
                 {SYMBOLS[topOfDeck.symbol]}
               </span>
             ) : (
-              <span className="text-xs text-gray-300 font-medium text-center leading-tight px-1">
+              <span className="text-xs text-gray-300 dark:text-gray-600 font-medium text-center leading-tight px-1">
                 {t('battle.next_card')}
               </span>
             )}
@@ -90,7 +90,7 @@ export default function EnemyDeckDisplay({
             className={`flex flex-col items-center justify-center rounded-lg w-20 h-24 border-2 transition-all ${
               activeCard
                 ? 'bg-blue-600 border-blue-300 animate-pulse'
-                : 'bg-gray-50 border-dashed border-gray-300'
+                : 'bg-gray-50 border-dashed border-gray-300 dark:bg-white/5 dark:border-white/20'
             }`}
             role="img"
             aria-label={
@@ -104,7 +104,7 @@ export default function EnemyDeckDisplay({
                 {SYMBOLS[activeCard.symbol]}
               </span>
             ) : (
-              <span className="text-sm text-gray-300 font-medium">1</span>
+              <span className="text-sm text-gray-300 dark:text-gray-600 font-medium">1</span>
             )}
           </div>
           {/* ★ marker at space 1 if that's the configured slot */}
@@ -134,7 +134,7 @@ export default function EnemyDeckDisplay({
       </div>
 
       {/* Deck remaining count */}
-      <p className="text-sm text-gray-500 text-center">
+      <p className="text-sm text-gray-500 dark:text-gray-400 text-center">
         {t('battle.deck_remaining', { count: deckRemainingCount })}
       </p>
 

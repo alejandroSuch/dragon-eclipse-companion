@@ -98,6 +98,9 @@ interface GameActions {
   drawNextCard: () => void;
   clearDeckExhausted: () => void;
   endBattle: (result: CombatResult, notes: string) => void;
+
+  // Data transfer
+  importGameData: (imported: GameState) => void;
 }
 
 // Create store with persistence
@@ -735,6 +738,18 @@ export const useGameStore = create<GameState & GameActions>()(
             ...state.meta,
             lastModified: Date.now(),
           },
+        });
+      },
+
+      importGameData: (imported: GameState) => {
+        set({
+          meta: imported.meta,
+          exploration: imported.exploration,
+          mystlings: imported.mystlings,
+          battle: imported.battle,
+          resources: imported.resources,
+          history: imported.history,
+          inventory: imported.inventory,
         });
       },
     }),

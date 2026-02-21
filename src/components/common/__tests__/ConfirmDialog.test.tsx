@@ -176,7 +176,6 @@ describe('ConfirmDialog', () => {
       expect(overlay.className).toContain('fixed');
       expect(overlay.className).toContain('inset-0');
       expect(overlay.className).toContain('bg-black');
-      expect(overlay.className).toContain('bg-opacity-50');
     });
 
     it('should have high z-index', () => {

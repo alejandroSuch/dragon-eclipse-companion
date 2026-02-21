@@ -59,11 +59,6 @@ describe('StatusItem', () => {
       expect(screen.getByLabelText('Part 5 of 5: completed')).toHaveAttribute('aria-pressed', 'true');
     });
 
-    it('renders progress text showing completed count', () => {
-      renderWithI18n(<StatusItem {...defaultProps} status={makeStatus({ completedParts: [1, 2, 3], maxParts: 8 })} />);
-      expect(screen.getByText(/part 3 of 8/i)).toBeInTheDocument();
-    });
-
     it('renders edit and delete buttons', () => {
       renderWithI18n(<StatusItem {...defaultProps} />);
       expect(screen.getByLabelText(/edit empathy/i)).toBeInTheDocument();

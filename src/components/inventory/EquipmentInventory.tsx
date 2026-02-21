@@ -65,13 +65,13 @@ export default function EquipmentInventory({
       )}
 
       {/* Symbol legend */}
-      <div className="border-t pt-4 space-y-1">
-        <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">
+      <div className="border-t dark:border-white/10 pt-4 space-y-1">
+        <p className="text-xs font-semibold text-gray-500 dark:text-gray-500 uppercase tracking-wide mb-2">
           {t('inventory.symbol_legend_title')}
         </p>
         {(Object.entries(SYMBOL_CONFIG) as [keyof typeof SYMBOL_CONFIG, { emoji: string; label: string }][]).map(
           ([key, { emoji }]) => (
-            <p key={key} className="text-xs text-gray-500 flex items-center gap-2">
+            <p key={key} className="text-xs text-gray-500 dark:text-gray-500 flex items-center gap-2">
               <span>{emoji}</span>
               <span>
                 <span className="font-medium">{t(`inventory.symbol_${key}`)}</span>

@@ -38,21 +38,11 @@ describe('TokenCounter', () => {
       expect(screen.getByText('7')).toBeInTheDocument();
     });
 
-    it('renders default steps [-1, +1, +5]', () => {
+    it('renders -1 and +1 buttons', () => {
       renderWithI18n(<TokenCounter {...defaultProps} />);
 
       expect(screen.getByLabelText(/decrease test token by 1/i)).toBeInTheDocument();
       expect(screen.getByLabelText(/increase test token by 1/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/increase test token by 5/i)).toBeInTheDocument();
-    });
-
-    it('renders custom steps when provided', () => {
-      renderWithI18n(<TokenCounter {...defaultProps} steps={[-5, -1, 1, 5]} />);
-
-      expect(screen.getByLabelText(/decrease test token by 5/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/decrease test token by 1/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/increase test token by 1/i)).toBeInTheDocument();
-      expect(screen.getByLabelText(/increase test token by 5/i)).toBeInTheDocument();
     });
 
     it('does not render delete button when onDelete is not provided', () => {
@@ -78,15 +68,6 @@ describe('TokenCounter', () => {
       expect(mockOnChange).toHaveBeenCalledWith(4);
     });
 
-    it('calls onChange with value + 5 when +5 is clicked', async () => {
-      const user = userEvent.setup();
-      renderWithI18n(<TokenCounter {...defaultProps} value={3} />);
-
-      await user.click(screen.getByLabelText(/increase test token by 5/i));
-
-      expect(mockOnChange).toHaveBeenCalledWith(8);
-    });
-
     it('calls onChange with value - 1 when -1 is clicked', async () => {
       const user = userEvent.setup();
       renderWithI18n(<TokenCounter {...defaultProps} value={3} />);
@@ -102,23 +83,10 @@ describe('TokenCounter', () => {
       expect(screen.getByLabelText(/decrease test token by 1/i)).toBeDisabled();
     });
 
-    it('disables -5 when value is less than 5', () => {
-      renderWithI18n(<TokenCounter {...defaultProps} value={3} steps={[-5, -1, 1, 5]} />);
-
-      expect(screen.getByLabelText(/decrease test token by 5/i)).toBeDisabled();
-    });
-
-    it('enables -5 when value is exactly 5', () => {
-      renderWithI18n(<TokenCounter {...defaultProps} value={5} steps={[-5, -1, 1, 5]} />);
-
-      expect(screen.getByLabelText(/decrease test token by 5/i)).not.toBeDisabled();
-    });
-
-    it('positive steps are never disabled', () => {
+    it('+1 is never disabled', () => {
       renderWithI18n(<TokenCounter {...defaultProps} value={999} />);
 
       expect(screen.getByLabelText(/increase test token by 1/i)).not.toBeDisabled();
-      expect(screen.getByLabelText(/increase test token by 5/i)).not.toBeDisabled();
     });
   });
 

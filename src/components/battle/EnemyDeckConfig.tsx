@@ -30,7 +30,7 @@ export default function EnemyDeckConfig({ cards, onChange }: EnemyDeckConfigProp
         ))}
       </div>
 
-      <p className="text-sm text-gray-600 font-medium">
+      <p className="text-sm text-gray-600 dark:text-gray-400 font-medium">
         {t('battle.total_cards', { count: totalCards })}
       </p>
     </div>

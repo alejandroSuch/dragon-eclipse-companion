@@ -129,8 +129,8 @@ describe('BattleSetup', () => {
       );
 
       expect(screen.getByText(/configure enemy deck/i)).toBeInTheDocument();
-      // 3 deck quantity inputs + player health + enemy health + special ability = 6 spinbuttons
-      expect(screen.getAllByRole('spinbutton')).toHaveLength(6);
+      // 3 numeric inputs (player health, enemy health, special ability) — deck uses stepper buttons now
+      expect(screen.getAllByRole('spinbutton')).toHaveLength(3);
     });
   });
 

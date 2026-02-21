@@ -22,7 +22,7 @@ export default function EnemyCardItem({
   const containerClass = {
     active: 'bg-blue-600 border-2 border-blue-300 animate-pulse',
     resolved: 'bg-gray-500 border border-gray-600',
-    empty: 'bg-gray-50 border-2 border-dashed border-gray-300',
+    empty: 'bg-gray-50 border-2 border-dashed border-gray-300 dark:bg-white/5 dark:border-white/20',
   }[state];
 
   return (
@@ -41,7 +41,7 @@ export default function EnemyCardItem({
           <span className="text-2xl text-gray-400 select-none">▦</span>
         )}
         {state === 'empty' && (
-          <span className="text-sm text-gray-300 font-medium">{slotNumber}</span>
+          <span className="text-sm text-gray-300 dark:text-gray-600 font-medium">{slotNumber}</span>
         )}
       </div>
       {/* Special ability marker shown below the slot to avoid clipping */}

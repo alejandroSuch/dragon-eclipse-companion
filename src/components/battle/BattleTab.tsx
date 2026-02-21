@@ -15,11 +15,12 @@ export default function BattleTab() {
   const clearDeckExhausted = useGameStore((state) => state.clearDeckExhausted);
   const endBattle = useGameStore((state) => state.endBattle);
 
-  const [isSetupCollapsed, setIsSetupCollapsed] = useState(false);
+  const [isSetupCollapsed, setIsSetupCollapsed] = useState(() => battle.isActive);
 
   const handleStartBattle = (setup: BattleSetupType, selectedMystlingId: string) => {
     startBattle(setup, selectedMystlingId);
     setIsSetupCollapsed(true);
+    document.querySelector('[role="tabpanel"]')?.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const handleEditSetup = () => {

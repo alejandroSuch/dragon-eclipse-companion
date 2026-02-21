@@ -51,14 +51,14 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-equipment-title"
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-        <h2 id="add-equipment-title" className="text-lg font-bold">
+      <div className="bg-white dark:bg-dark-surface border dark:border-white/10 rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
+        <h2 id="add-equipment-title" className="text-lg font-bold text-gray-900 dark:text-gray-100">
           {t('inventory.add_equipment')}
         </h2>
 
@@ -89,13 +89,13 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
             onChange={(e) => setDescription(e.target.value.slice(0, 200))}
             maxLength={200}
             rows={3}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+            className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan resize-none bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600"
           />
         </FormField>
 
         {/* Symbols */}
         <div>
-          <p className="block text-sm font-medium text-gray-700 mb-2">
+          <p className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
             {t('inventory.equipment_symbols')}
           </p>
           <div className="space-y-2">
@@ -112,10 +112,10 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
                     type="checkbox"
                     checked={checked}
                     onChange={() => toggleSymbol(symbol)}
-                    className="w-4 h-4 text-primary rounded border-gray-300 focus:ring-primary"
+                    className="w-4 h-4 text-primary rounded border-gray-300 dark:border-white/30 focus:ring-primary dark:focus:ring-neon-cyan"
                   />
                   <span className="text-xl" role="img" aria-label={label}>{emoji}</span>
-                  <span className="text-sm text-gray-700">{label}</span>
+                  <span className="text-sm text-gray-700 dark:text-gray-200">{label}</span>
                 </label>
               );
             })}
@@ -126,7 +126,7 @@ export default function AddEquipmentModal({ isOpen, onSave, onClose }: AddEquipm
         <div className="flex gap-3 pt-1">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
+            className="flex-1 px-4 py-2 border border-gray-300 dark:border-white/20 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors min-h-[44px]"
           >
             {t('common.cancel')}
           </button>

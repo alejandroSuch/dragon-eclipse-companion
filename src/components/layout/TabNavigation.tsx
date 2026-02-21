@@ -9,7 +9,7 @@ interface TabNavigationProps {
   onNewScenario?: () => void;
 }
 
-const tabs: TabId[] = ['exploration', 'mystlings', 'battle', 'resources', 'history', 'inventory'];
+const tabs: TabId[] = ['dashboard', 'exploration', 'mystlings', 'battle', 'resources', 'history', 'inventory'];
 
 export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNewScenario }: TabNavigationProps) {
   const { t } = useTranslation();
@@ -37,10 +37,10 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
   return (
     <>
       {/* Mobile hamburger menu */}
-      <div className="lg:hidden flex items-center h-12 bg-white border-b px-4">
+      <div className="lg:hidden flex items-center h-12 bg-white dark:bg-dark-secondary border-b dark:border-white/10 px-4 transition-colors">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          className="min-w-[44px] min-h-[44px] p-2 hover:bg-gray-100 rounded"
+          className="min-w-[44px] min-h-[44px] p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded text-gray-700 dark:text-gray-300 transition-colors"
           aria-label="Toggle menu"
           aria-expanded={isMobileMenuOpen}
         >
@@ -67,24 +67,24 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
             )}
           </svg>
         </button>
-        <span className="ml-4 font-medium truncate">{t(`navigation.${activeTab}`)}</span>
+        <span className="ml-4 font-medium truncate text-gray-900 dark:text-gray-100">{t(`navigation.${activeTab}`)}</span>
       </div>
 
       {/* Mobile drawer */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
+          className="lg:hidden fixed inset-0 bg-black bg-opacity-60 z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <nav
-            className="absolute left-0 top-0 bottom-0 w-64 bg-white shadow-xl overflow-y-auto"
+            className="absolute left-0 top-0 bottom-0 w-64 bg-white dark:bg-dark-surface shadow-xl overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="p-4 flex justify-between items-center border-b">
-              <span className="font-bold text-lg text-primary">{t('common.app_name')}</span>
+            <div className="p-4 flex justify-between items-center border-b dark:border-white/10">
+              <span className="font-bold text-lg text-primary dark:text-neon-cyan">{t('common.app_name')}</span>
               <button
                 onClick={() => setIsMobileMenuOpen(false)}
-                className="min-w-[44px] min-h-[44px] p-2 hover:bg-gray-100 rounded"
+                className="min-w-[44px] min-h-[44px] p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded text-gray-700 dark:text-gray-300 transition-colors"
                 aria-label="Close menu"
               >
                 <svg
@@ -104,14 +104,14 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
             </div>
 
             {/* Action buttons in mobile menu */}
-            <div className="p-4 border-b bg-gray-50 space-y-2 md:hidden">
+            <div className="p-4 border-b dark:border-white/10 bg-gray-50 dark:bg-dark-bg/50 space-y-2 md:hidden">
               {onNewGame && (
                 <button
                   onClick={() => {
                     setIsMobileMenuOpen(false);
                     onNewGame();
                   }}
-                  className="w-full px-4 py-3 bg-primary text-white rounded hover:bg-primary-hover transition-all min-h-[44px] text-left font-medium"
+                  className="w-full px-4 py-3 bg-primary dark:bg-neon-cyan/20 dark:border dark:border-neon-cyan/50 dark:text-neon-cyan text-white rounded hover:bg-primary-hover dark:hover:bg-neon-cyan/30 transition-all min-h-[44px] text-left font-medium"
                 >
                   {t('actions.new_game')}
                 </button>
@@ -122,7 +122,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
                     setIsMobileMenuOpen(false);
                     onNewScenario();
                   }}
-                  className="w-full px-4 py-3 bg-primary text-white rounded hover:bg-primary-hover transition-all min-h-[44px] text-left font-medium"
+                  className="w-full px-4 py-3 bg-primary dark:bg-neon-green/20 dark:border dark:border-neon-green/50 dark:text-neon-green text-white rounded hover:bg-primary-hover dark:hover:bg-neon-green/30 transition-all min-h-[44px] text-left font-medium"
                 >
                   {t('actions.new_scenario')}
                 </button>
@@ -138,8 +138,8 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
                     onKeyDown={(e) => handleKeyDown(e, tab, index)}
                     className={`w-full text-left px-6 py-4 min-h-[44px] transition-colors ${
                       activeTab === tab
-                        ? 'bg-primary-light text-white font-medium'
-                        : 'text-gray-700 hover:bg-gray-100'
+                        ? 'bg-primary-light dark:bg-neon-cyan/20 dark:text-neon-cyan text-white font-medium'
+                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10'
                     }`}
                     role="tab"
                     aria-selected={activeTab === tab}
@@ -155,7 +155,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
       )}
 
       {/* Desktop/Tablet horizontal tabs */}
-      <nav className="hidden lg:flex h-12 bg-white border-b overflow-x-auto" role="tablist">
+      <nav className="hidden lg:flex h-12 bg-white dark:bg-dark-secondary border-b dark:border-white/10 overflow-x-auto transition-colors" role="tablist">
         {tabs.map((tab, index) => (
           <button
             key={tab}
@@ -163,8 +163,8 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
             onKeyDown={(e) => handleKeyDown(e, tab, index)}
             className={`px-6 py-3 min-h-[44px] min-w-[120px] whitespace-nowrap transition-all ${
               activeTab === tab
-                ? 'text-primary font-medium border-b-2 border-primary'
-                : 'text-gray-600 hover:text-gray-900'
+                ? 'text-primary dark:text-neon-cyan font-medium border-b-2 border-primary dark:border-neon-cyan'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
             }`}
             role="tab"
             aria-selected={activeTab === tab}
@@ -175,28 +175,6 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
         ))}
       </nav>
 
-      {/* Tablet scrollable tabs */}
-      <nav className="hidden sm:flex lg:hidden h-12 bg-white border-b overflow-x-auto" role="tablist">
-        {tabs.map((tab, index) => (
-          <button
-            key={tab}
-            onClick={() => onTabChange(tab)}
-            onKeyDown={(e) => handleKeyDown(e, tab, index)}
-            className={`px-6 py-3 min-h-[44px] min-w-[120px] whitespace-nowrap transition-all ${
-              activeTab === tab
-                ? 'text-primary font-medium border-b-2 border-primary'
-                : 'text-gray-600 hover:text-gray-900'
-            }`}
-            role="tab"
-            aria-selected={activeTab === tab}
-            tabIndex={activeTab === tab ? 0 : -1}
-          >
-            {t(`navigation.${tab}`)}
-          </button>
-        ))}
-      </nav>
     </>
   );
 }
-
-

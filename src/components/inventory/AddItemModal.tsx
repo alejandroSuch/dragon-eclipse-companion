@@ -42,20 +42,20 @@ export default function AddItemModal({ isOpen, onSave, onClose }: AddItemModalPr
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="add-item-title"
       onKeyDown={(e) => e.key === 'Escape' && onClose()}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-        <h2 id="add-item-title" className="text-lg font-bold">
+      <div className="bg-white dark:bg-dark-surface border dark:border-white/10 rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
+        <h2 id="add-item-title" className="text-lg font-bold text-gray-900 dark:text-gray-100">
           {t('inventory.add_item')}
         </h2>
 
         {/* Name */}
         <div>
-          <label htmlFor="item-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="item-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t('inventory.item_name')} *
           </label>
           <input
@@ -66,23 +66,23 @@ export default function AddItemModal({ isOpen, onSave, onClose }: AddItemModalPr
             placeholder={t('inventory.item_name_placeholder')}
             maxLength={50}
             autoFocus
-            className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
-              nameError ? 'border-red-500' : 'border-gray-300'
+            className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 ${
+              nameError ? 'border-red-500 dark:border-red-500' : 'border-gray-300 dark:border-white/20'
             }`}
           />
           <div className="flex justify-between mt-1">
             {nameError ? (
-              <span className="text-xs text-red-600">{nameError}</span>
+              <span className="text-xs text-red-600 dark:text-red-400">{nameError}</span>
             ) : (
               <span />
             )}
-            <span className="text-xs text-gray-400">{name.length}/50</span>
+            <span className="text-xs text-gray-400 dark:text-gray-500">{name.length}/50</span>
           </div>
         </div>
 
         {/* Description */}
         <div>
-          <label htmlFor="item-description" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="item-description" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t('inventory.item_description')}
           </label>
           <textarea
@@ -92,16 +92,16 @@ export default function AddItemModal({ isOpen, onSave, onClose }: AddItemModalPr
             placeholder={t('inventory.item_description_placeholder')}
             maxLength={200}
             rows={3}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+            className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan resize-none bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600"
           />
           <div className="flex justify-end mt-1">
-            <span className="text-xs text-gray-400">{description.length}/200</span>
+            <span className="text-xs text-gray-400 dark:text-gray-500">{description.length}/200</span>
           </div>
         </div>
 
         {/* Quantity */}
         <div>
-          <label htmlFor="item-quantity" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="item-quantity" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t('inventory.item_quantity')}
           </label>
           <input
@@ -110,7 +110,7 @@ export default function AddItemModal({ isOpen, onSave, onClose }: AddItemModalPr
             value={quantity}
             onChange={(e) => setQuantity(e.target.value)}
             min={1}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100"
           />
         </div>
 
@@ -118,7 +118,7 @@ export default function AddItemModal({ isOpen, onSave, onClose }: AddItemModalPr
         <div className="flex gap-3 pt-1">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
+            className="flex-1 px-4 py-2 border border-gray-300 dark:border-white/20 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors min-h-[44px]"
           >
             {t('common.cancel')}
           </button>

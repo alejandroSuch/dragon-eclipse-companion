@@ -15,12 +15,31 @@
     "success": "Éxito"
   },
   "navigation": {
+    "dashboard": "Panel",
     "exploration": "Exploración",
     "mystlings": "Mystlings",
     "battle": "Batalla",
     "resources": "Recursos",
     "history": "Historial",
     "inventory": "Inventario"
+  },
+  "dashboard": {
+    "title": "Panel",
+    "active_mystlings": "Mystlings Activos",
+    "no_active_mystlings": "Sin mystlings activos",
+    "scenario": "Escenario Actual",
+    "no_scenario": "Sin escenario iniciado",
+    "script": "Último Script",
+    "no_script": "Sin exploración aún",
+    "silver": "Plata",
+    "essence": "Esencia",
+    "quick_notes": "Notas Rápidas",
+    "no_notes": "Sin notas aún",
+    "recent_combats": "Combates Recientes",
+    "no_combats": "Sin batallas aún",
+    "health": "HP",
+    "crystals": "Cristales",
+    "theme_toggle": "Cambiar tema"
   },
   "exploration": {
     "empty_state": "Sin exploración aún. ¡Agrega tu primer script!",
@@ -249,7 +268,17 @@
     "new_game_confirm": "Esto reiniciará TODOS los datos. ¿Estás seguro?",
     "new_scenario_confirm": "¿Iniciar nuevo escenario?\n\nSe reiniciará:\n• Salud de mystlings → máxima\n• Cristales de mystlings → 0\n• Recursos del escenario\n• Estado de batalla\n\nSe mantendrá:\n• Árbol de exploración\n• Recursos persistentes\n• Roster de mystlings\n• Inventario\n• Historial",
     "new_game_success": "¡Nueva partida iniciada!",
-    "new_scenario_success": "¡Nuevo escenario iniciado!"
+    "new_scenario_success": "¡Nuevo escenario iniciado!",
+    "export": "Exportar datos",
+    "export_success": "Datos exportados correctamente",
+    "import": "Restaurar copia de seguridad",
+    "import_confirm": "Esto sobreescribirá TODOS los datos actuales con la copia de seguridad. ¿Estás seguro?",
+    "import_success": "Datos restaurados correctamente",
+    "import_error_invalid_json": "Archivo inválido: no se pudo leer el JSON",
+    "import_error_invalid_app": "Archivo inválido: no es una copia de Dragon Eclipse",
+    "import_error_invalid_version": "Archivo inválido: versión de copia incompatible",
+    "import_error_invalid_state": "Archivo inválido: los datos de la copia están corruptos",
+    "import_error_read_error": "No se pudo leer el archivo"
   }
 }
 

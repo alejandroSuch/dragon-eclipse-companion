@@ -68,7 +68,7 @@ export default function ExplorationTree({ nodes, onNodeClick, onDeleteLatest }: 
               {/* Connector line (except for last node) */}
               {!isLast && (
                 <div className="flex justify-center w-full my-2">
-                  <div className="w-0.5 h-8 bg-gray-300" />
+                  <div className="w-0.5 h-8 bg-gray-300 dark:bg-white/20" />
                 </div>
               )}
             </div>

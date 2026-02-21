@@ -72,7 +72,7 @@ describe('BattleEndModal', () => {
       renderWithI18n(<BattleEndModal {...defaultProps} detectedResult="tamed" />);
 
       const badge = screen.getByRole('dialog').querySelector('[aria-live="polite"]');
-      expect(badge?.textContent).toMatch(/🐉/);
+      expect(badge?.textContent).toMatch(/❤️/);
     });
 
     it('badge text updates when user changes result', async () => {

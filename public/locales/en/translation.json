@@ -15,12 +15,31 @@
     "success": "Success"
   },
   "navigation": {
+    "dashboard": "Dashboard",
     "exploration": "Exploration",
     "mystlings": "Mystlings",
     "battle": "Battle",
     "resources": "Resources",
     "history": "History",
     "inventory": "Inventory"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "active_mystlings": "Active Mystlings",
+    "no_active_mystlings": "No active mystlings",
+    "scenario": "Current Scenario",
+    "no_scenario": "No scenario started",
+    "script": "Latest Script",
+    "no_script": "No exploration yet",
+    "silver": "Silver",
+    "essence": "Essence",
+    "quick_notes": "Quick Notes",
+    "no_notes": "No notes yet",
+    "recent_combats": "Recent Combats",
+    "no_combats": "No battles yet",
+    "health": "HP",
+    "crystals": "Crystals",
+    "theme_toggle": "Toggle theme"
   },
   "exploration": {
     "empty_state": "No exploration yet. Add your first script!",
@@ -249,7 +268,17 @@
     "new_game_confirm": "This will reset ALL data. Are you sure?",
     "new_scenario_confirm": "Start new scenario?\n\nWill Reset:\n• Mystling health → max\n• Mystling crystals → 0\n• Scenario resources\n• Battle state\n\nWill Keep:\n• Exploration tree\n• Persistent resources\n• Mystling roster\n• Inventory\n• History",
     "new_game_success": "New game started!",
-    "new_scenario_success": "New scenario started!"
+    "new_scenario_success": "New scenario started!",
+    "export": "Export data",
+    "export_success": "Data exported successfully",
+    "import": "Restore backup",
+    "import_confirm": "This will overwrite ALL current data with the backup. Are you sure?",
+    "import_success": "Data restored successfully",
+    "import_error_invalid_json": "Invalid file: could not read JSON",
+    "import_error_invalid_app": "Invalid file: not a Dragon Eclipse backup",
+    "import_error_invalid_version": "Invalid file: incompatible backup version",
+    "import_error_invalid_state": "Invalid file: backup data is corrupted",
+    "import_error_read_error": "Could not read the file"
   }
 }
 
