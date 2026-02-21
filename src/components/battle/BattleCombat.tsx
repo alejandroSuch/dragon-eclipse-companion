@@ -13,7 +13,6 @@ interface BattleCombatProps {
   enemyMaxHealth: number;
   enemyName: string;
   enemyElement?: MystlingElement;
-  // Enemy deck
   topOfDeck: EnemyCard | null;
   activeCard: EnemyCard | null;
   enemySlots: (EnemyCard | null)[];
@@ -21,7 +20,6 @@ interface BattleCombatProps {
   deckExhausted: boolean;
   specialAbilitySlot: number;
   hasDeck: boolean;
-  // Callbacks
   onPlayerHealthChange: (health: number) => void;
   onPlayerCrystalsChange: (crystals: number) => void;
   onEnemyHealthChange: (health: number) => void;
@@ -73,21 +71,21 @@ export default function BattleCombat({
 
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto">
-      <div className="bg-white rounded-lg shadow-md p-6 space-y-6">
+      <div className="bg-white dark:bg-dark-surface rounded-lg shadow-md dark:shadow-dark-bg/50 dark:border dark:border-white/10 p-6 space-y-6 transition-colors">
         {/* Battle Header */}
-        <div className="border-b pb-4">
-          <h2 className="text-2xl font-bold mb-2">{t('navigation.battle')}</h2>
+        <div className="border-b dark:border-white/10 pb-4">
+          <h2 className="text-2xl font-bold mb-2 text-gray-900 dark:text-gray-100">{t('navigation.battle')}</h2>
           <div className="flex items-center gap-2 text-base flex-wrap">
-            <span className="font-medium">{selectedMystling.name}</span>
-            <span className="text-gray-500">
+            <span className="font-medium text-gray-900 dark:text-gray-100">{selectedMystling.name}</span>
+            <span className="text-gray-500 dark:text-gray-400">
               ({ELEMENT_EMOJIS[selectedMystling.element]} {t(`mystlings.elements.${selectedMystling.element}`)})
             </span>
-            <span className="text-gray-400 font-bold">vs</span>
-            <span className="font-medium">
+            <span className="text-gray-400 dark:text-gray-500 font-bold">vs</span>
+            <span className="font-medium text-gray-900 dark:text-gray-100">
               {enemyName || t('battle.enemy_name')}
             </span>
             {enemyElement && (
-              <span className="text-gray-500">
+              <span className="text-gray-500 dark:text-gray-400">
                 ({ELEMENT_EMOJIS[enemyElement]} {t(`mystlings.elements.${enemyElement}`)})
               </span>
             )}
@@ -110,7 +108,7 @@ export default function BattleCombat({
 
         {/* Enemy Deck */}
         {hasDeck && (
-          <div className="border-t pt-6">
+          <div className="border-t dark:border-white/10 pt-6">
             <EnemyDeckDisplay
               topOfDeck={topOfDeck}
               activeCard={activeCard}
@@ -125,10 +123,10 @@ export default function BattleCombat({
         )}
 
         {/* End Battle Button */}
-        <div className="flex justify-end pt-4 border-t">
+        <div className="flex justify-end pt-4 border-t dark:border-white/10">
           <button
             onClick={handleOpenModal}
-            className="px-6 py-3 bg-gray-600 text-white rounded-lg font-medium hover:bg-gray-700 transition-colors"
+            className="px-6 py-3 bg-gray-600 dark:bg-white/10 text-white dark:text-gray-200 rounded-lg font-medium hover:bg-gray-700 dark:hover:bg-white/20 transition-colors border dark:border-white/20"
           >
             {t('battle.end_battle')}
           </button>

@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { motion, useReducedMotion } from 'framer-motion';
 import { useGameStore } from '@/stores/gameStore';
+import { containerVariants, itemVariants } from '@/utils/animations';
 import ItemInventory from './ItemInventory';
 import EquipmentInventory from './EquipmentInventory';
 
 export default function InventoryTab() {
   const { t } = useTranslation();
+  const shouldReduceMotion = useReducedMotion();
   const items = useGameStore((state) => state.inventory.items);
   const addItem = useGameStore((state) => state.addItem);
   const updateItemQuantity = useGameStore((state) => state.updateItemQuantity);
@@ -33,8 +36,11 @@ export default function InventoryTab() {
     setIsSpeedDialOpen(false);
   };
 
+  const mv = shouldReduceMotion ? undefined : itemVariants;
+  const cv = shouldReduceMotion ? undefined : containerVariants;
+
   return (
-    <div className="h-full flex flex-col relative">
+    <div className="relative">
       {/* Speed Dial backdrop */}
       {isSpeedDialOpen && (
         <div
@@ -106,29 +112,46 @@ export default function InventoryTab() {
       </div>
 
       {/* Content */}
-      <div className="flex-1 overflow-y-auto">
-        <div className="p-4 md:p-6 max-w-2xl mx-auto space-y-6">
-          <h2 className="text-2xl font-bold">{t('navigation.inventory')}</h2>
+      <motion.div
+        variants={cv}
+        initial="hidden"
+        animate="visible"
+        className="p-4 md:p-6 max-w-5xl mx-auto space-y-6 pb-24"
+      >
+          <motion.h2 variants={mv} className="text-2xl font-bold">
+            {t('navigation.inventory')}
+          </motion.h2>
 
-          <ItemInventory
-            items={items}
-            onAdd={addItem}
-            onUpdateQuantity={updateItemQuantity}
-            onDelete={deleteItem}
-            onOpenAdd={handleOpenItem}
-            isModalOpen={isItemModalOpen}
-            onCloseModal={() => setIsItemModalOpen(false)}
-          />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <motion.div
+              variants={mv}
+              className="border-2 border-gray-300 dark:border-white/15 rounded-xl p-5 bg-white dark:bg-dark-surface/50 transition-colors"
+            >
+              <ItemInventory
+                items={items}
+                onAdd={addItem}
+                onUpdateQuantity={updateItemQuantity}
+                onDelete={deleteItem}
+                onOpenAdd={handleOpenItem}
+                isModalOpen={isItemModalOpen}
+                onCloseModal={() => setIsItemModalOpen(false)}
+              />
+            </motion.div>
 
-          <EquipmentInventory
-            equipment={equipment}
-            onAdd={addEquipment}
-            onDelete={deleteEquipment}
-            isModalOpen={isEquipmentModalOpen}
-            onCloseModal={() => setIsEquipmentModalOpen(false)}
-          />
-        </div>
-      </div>
+            <motion.div
+              variants={mv}
+              className="border-2 border-gray-300 dark:border-white/15 rounded-xl p-5 bg-white dark:bg-dark-surface/50 transition-colors"
+            >
+              <EquipmentInventory
+                equipment={equipment}
+                onAdd={addEquipment}
+                onDelete={deleteEquipment}
+                isModalOpen={isEquipmentModalOpen}
+                onCloseModal={() => setIsEquipmentModalOpen(false)}
+              />
+            </motion.div>
+          </div>
+        </motion.div>
     </div>
   );
 }

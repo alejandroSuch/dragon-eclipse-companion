@@ -88,17 +88,17 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black/50 dark:bg-black/70 flex items-center justify-center z-50 p-4"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg p-6 max-w-md w-full shadow-xl"
+        className="bg-white dark:bg-dark-surface rounded-lg p-6 max-w-md w-full shadow-xl border dark:border-white/10"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-labelledby="add-script-title"
         aria-describedby="add-script-description"
       >
-        <h2 id="add-script-title" className="text-xl font-bold mb-4">
+        <h2 id="add-script-title" className="text-xl font-bold mb-4 dark:text-gray-100">
           {t('exploration.add_script')}
         </h2>
 
@@ -107,7 +107,7 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
           <div>
             <label
               htmlFor="scriptId"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
             >
               {t('exploration.script_id')} <span className="text-red-500">*</span>
             </label>
@@ -124,8 +124,8 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
               }}
               placeholder="e.g., A15, B32"
               className={`
-                w-full px-3 py-2 border rounded-md
-                ${errors.scriptId ? 'border-red-500' : 'border-gray-300'}
+                w-full px-3 py-2 border rounded-md dark:bg-dark-bg dark:text-gray-100
+                ${errors.scriptId ? 'border-red-500' : 'border-gray-300 dark:border-white/20'}
                 focus:outline-none focus:ring-2 focus:ring-primary
               `}
               aria-invalid={!!errors.scriptId}
@@ -142,7 +142,7 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
           <div>
             <label
               htmlFor="notes"
-              className="block text-sm font-medium text-gray-700 mb-1"
+              className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1"
             >
               {t('exploration.notes')}
             </label>
@@ -157,11 +157,11 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
               }}
               placeholder={t('exploration.add_notes_placeholder')}
               rows={3}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-primary"
+              className="w-full px-3 py-2 border border-gray-300 dark:border-white/20 dark:bg-dark-bg dark:text-gray-100 rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-primary"
               aria-describedby="notes-counter"
             />
             <div className="flex justify-between items-center mt-1">
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-gray-500 dark:text-gray-400">
                 {characterCount}/{maxLength}
               </span>
             </div>
@@ -172,7 +172,7 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
         <div className="flex gap-3 justify-end mt-6">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition-all min-h-[44px] min-w-[44px]"
+            className="px-4 py-2 border border-gray-300 dark:border-white/20 dark:text-gray-200 dark:hover:bg-white/10 rounded hover:bg-gray-100 transition-all min-h-[44px] min-w-[44px]"
           >
             {t('common.cancel')}
           </button>
@@ -193,4 +193,3 @@ export default function AddScriptModal({ isOpen, onClose, onSave }: AddScriptMod
     </div>
   );
 }
-

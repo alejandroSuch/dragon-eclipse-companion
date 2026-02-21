@@ -2,6 +2,8 @@ import { useTranslation } from 'react-i18next';
 import type { Mystling } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
 import HealthCounter from './HealthCounter';
+import { TrashIcon } from '@/components/common/icons';
+import { btnIconDelete } from '@/utils/classes';
 
 interface MystlingCardProps {
   mystling: Mystling;
@@ -27,12 +29,14 @@ export default function MystlingCard({
   return (
     <div
       className={`
-        relative rounded-lg p-4 shadow-sm cursor-pointer transition-all hover:shadow-lg
+        relative rounded-2xl p-4 cursor-pointer transition-all
+        shadow-md dark:shadow-[0_4px_24px_rgba(0,0,0,0.25)]
+        hover:shadow-lg dark:hover:shadow-[0_8px_32px_rgba(0,0,0,0.35)]
         ${isInBattle
-          ? 'border-2 border-red-500 bg-red-50 animate-pulse'
+          ? 'border-2 border-red-500 bg-red-50 dark:bg-red-900/20 dark:border-red-500 animate-pulse'
           : mystling.isActive
-          ? 'border-2 border-primary bg-blue-50'
-          : 'border border-gray-300 bg-white'
+          ? 'border-2 border-primary dark:border-neon-cyan bg-blue-50 dark:bg-neon-cyan/10'
+          : 'border border-gray-200 dark:border-white/10 bg-white dark:bg-dark-surface'
         }
       `}
       onClick={onEdit}
@@ -60,9 +64,9 @@ export default function MystlingCard({
         </div>
       )}
 
-      {/* Header */}
-      <div className="flex items-center gap-2 mb-3">
-        <h3 className="font-bold text-lg">{mystling.name}</h3>
+      {/* Header — pr-10 to avoid overlap with delete button */}
+      <div className="flex items-center gap-2 mb-3 pr-10">
+        <h3 className="font-bold text-lg text-gray-900 dark:text-gray-100">{mystling.name}</h3>
         <span className="text-2xl">{ELEMENT_EMOJIS[mystling.element]}</span>
       </div>
 
@@ -108,33 +112,22 @@ export default function MystlingCard({
           className="w-5 h-5 text-primary rounded focus:ring-2 focus:ring-primary disabled:opacity-50 disabled:cursor-not-allowed"
           aria-label={`Toggle active status for ${mystling.name}`}
         />
-        <span className={`text-sm ${isInBattle ? 'text-gray-400' : 'text-gray-700'}`}>
+        <span className={`text-sm ${isInBattle ? 'text-gray-400 dark:text-gray-500' : 'text-gray-700 dark:text-gray-300'}`}>
           {t('mystlings.active_for_scenario')}
         </span>
       </label>
 
-      {/* Delete button (bottom-right corner) */}
+      {/* Delete button — top-right inside card */}
       <button
         onClick={(e) => {
           e.stopPropagation();
           onDelete();
         }}
-        className="absolute -bottom-2 -right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition-all shadow-md"
+        className={`absolute top-3 right-3 ${btnIconDelete}`}
         aria-label={`Delete ${mystling.name}`}
         title={`Delete ${mystling.name}`}
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          className="h-4 w-4"
-          viewBox="0 0 20 20"
-          fill="currentColor"
-        >
-          <path
-            fillRule="evenodd"
-            d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-            clipRule="evenodd"
-          />
-        </svg>
+        <TrashIcon />
       </button>
     </div>
   );

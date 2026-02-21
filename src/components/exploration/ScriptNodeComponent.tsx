@@ -1,6 +1,8 @@
 import { ScriptNode } from '@/types';
 import { formatRelativeTime } from '@/utils/formatters';
 import { useTranslation } from 'react-i18next';
+import { TrashIcon } from '@/components/common/icons';
+import { btnIconDelete } from '@/utils/classes';
 
 interface ScriptNodeProps {
   node: ScriptNode;
@@ -25,9 +27,9 @@ export default function ScriptNodeComponent({ node, isLatest, onClick, onDelete 
     <div
       className={`
         relative p-4 rounded-lg shadow-md cursor-pointer transition-all
-        ${isLatest 
-          ? 'border-2 border-primary bg-primary-light/10 ring-2 ring-primary/20' 
-          : 'border border-gray-300 bg-white hover:shadow-lg'
+        ${isLatest
+          ? 'border-2 border-primary dark:border-neon-cyan bg-primary-light/10 dark:bg-neon-cyan/10 ring-2 ring-primary/20 dark:ring-neon-cyan/20'
+          : 'border border-gray-300 dark:border-white/15 bg-white dark:bg-dark-surface hover:shadow-lg'
         }
         w-full
       `}
@@ -43,51 +45,40 @@ export default function ScriptNodeComponent({ node, isLatest, onClick, onDelete 
       aria-label={`Script ${node.scriptId}${node.notes ? ': ' + node.notes : ''}`}
     >
       {/* Script ID */}
-      <div className="font-bold text-lg mb-2 text-primary">
+      <div className="font-bold text-lg mb-2 text-primary dark:text-neon-cyan">
         {node.scriptId}
       </div>
 
       {/* Notes Text (if present) */}
       {node.notes && (
-        <div className="text-sm text-gray-700 mb-2 italic">
+        <div className="text-sm text-gray-700 dark:text-gray-300 mb-2 italic">
           {truncatedNotes}
         </div>
       )}
 
       {/* Timestamp */}
-      <div className="text-xs text-gray-500">
+      <div className="text-xs text-gray-500 dark:text-gray-400">
         {timeAgo}
       </div>
 
       {/* Latest Badge */}
       {isLatest && (
         <>
-          <div className="absolute -top-2 -right-2 bg-primary text-white text-xs px-2 py-1 rounded-full">
+          <div className="absolute -top-2 -right-2 bg-primary dark:bg-neon-cyan dark:text-dark-bg text-white text-xs px-2 py-1 rounded-full">
             Latest
           </div>
-          {/* Delete button (bottom-right corner) */}
+          {/* Delete button — inside card, bottom-right */}
           {onDelete && (
             <button
               onClick={(e) => {
-                e.stopPropagation(); // Prevent triggering onClick of parent
+                e.stopPropagation();
                 onDelete();
               }}
-              className="absolute -bottom-2 -right-2 bg-red-500 text-white rounded-full w-8 h-8 flex items-center justify-center hover:bg-red-600 transition-all shadow-md"
+              className={`absolute bottom-3 right-3 ${btnIconDelete}`}
               aria-label={`Delete script ${node.scriptId}`}
               title={`Delete script ${node.scriptId}`}
             >
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                className="h-4 w-4"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
-                  clipRule="evenodd"
-                />
-              </svg>
+              <TrashIcon />
             </button>
           )}
         </>
@@ -95,4 +86,3 @@ export default function ScriptNodeComponent({ node, isLatest, onClick, onDelete 
     </div>
   );
 }
-

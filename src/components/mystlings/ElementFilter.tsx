@@ -20,18 +20,16 @@ export default function ElementFilter({ selectedElements, onFilterChange }: Elem
 
   const handleElementClick = (element: MystlingElement) => {
     if (selectedElements.includes(element)) {
-      // Remove element
       const newSelection = selectedElements.filter((e) => e !== element);
       onFilterChange(newSelection);
     } else {
-      // Add element
       onFilterChange([...selectedElements, element]);
     }
   };
 
   return (
     <div className="flex flex-wrap gap-2 items-center">
-      <span className="text-sm font-medium text-gray-700 mr-1">
+      <span className="text-sm font-medium text-gray-700 dark:text-gray-300 mr-1">
         {t('mystlings.filter_by_element')}:
       </span>
 
@@ -41,8 +39,8 @@ export default function ElementFilter({ selectedElements, onFilterChange }: Elem
         className={`
           px-3 py-1 rounded-full text-sm font-medium transition-all duration-200
           ${isAllSelected
-            ? 'bg-primary text-white shadow-md'
-            : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+            ? 'bg-primary dark:bg-neon-cyan dark:text-dark-bg text-white shadow-md'
+            : 'bg-gray-200 dark:bg-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-300 dark:hover:bg-white/20'
           }
         `}
       >
@@ -62,10 +60,10 @@ export default function ElementFilter({ selectedElements, onFilterChange }: Elem
               px-3 py-1 rounded-full text-sm font-medium transition-all duration-200
               flex items-center gap-1.5
               ${shouldHighlight
-                ? 'bg-primary text-white shadow-md'
+                ? 'bg-primary dark:bg-neon-cyan dark:text-dark-bg text-white shadow-md'
                 : isAllSelected
-                ? 'bg-gray-100 text-gray-700 hover:bg-gray-200'
-                : 'bg-gray-200 text-gray-500 hover:bg-gray-300'
+                ? 'bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-300 hover:bg-gray-200 dark:hover:bg-white/20'
+                : 'bg-gray-200 dark:bg-white/5 text-gray-500 dark:text-gray-500 hover:bg-gray-300 dark:hover:bg-white/15'
               }
             `}
           >

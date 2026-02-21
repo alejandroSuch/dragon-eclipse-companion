@@ -55,7 +55,7 @@ export default function LanguageSelector() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         onKeyDown={handleKeyDown}
-        className="flex items-center gap-2 px-3 py-2 bg-primary text-white rounded-lg hover:bg-primary-hover transition-all min-h-[44px] min-w-[44px] border border-primary-hover"
+        className="flex items-center gap-2 px-3 py-2 bg-primary dark:bg-white/10 text-white dark:text-gray-200 rounded-lg hover:bg-primary-hover dark:hover:bg-white/20 transition-all min-h-[44px] min-w-[44px] border border-primary-hover dark:border-white/20"
         aria-label="Select language"
         aria-expanded={isOpen}
       >
@@ -77,7 +77,7 @@ export default function LanguageSelector() {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-300 rounded-lg shadow-xl z-50 overflow-hidden">
+        <div className="absolute right-0 mt-2 w-48 bg-white dark:bg-dark-surface border border-gray-300 dark:border-white/10 rounded-lg shadow-xl z-50 overflow-hidden">
           {languages.map((language) => {
             const isSelected = i18n.language.startsWith(language.code);
             return (
@@ -86,8 +86,8 @@ export default function LanguageSelector() {
                 onClick={() => changeLanguage(language.code)}
                 className={`w-full flex items-center gap-3 px-4 py-3 text-left transition-colors ${
                   isSelected
-                    ? 'bg-primary-light text-white'
-                    : 'text-gray-700 hover:bg-gray-100'
+                    ? 'bg-primary-light dark:bg-neon-cyan/20 text-white dark:text-neon-cyan'
+                    : 'text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-white/10'
                 }`}
                 aria-label={`Switch to ${language.name}`}
               >

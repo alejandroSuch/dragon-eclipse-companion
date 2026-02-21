@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import type { Mystling, MystlingElement } from '@/types';
 import { ELEMENT_EMOJIS } from '@/utils/elements';
 import FormField from '@/components/common/FormField';
+import { ChevronDownIcon } from '@/components/common/icons';
+import { selectInput } from '@/utils/classes';
 
 interface MystlingFormModalProps {
   isOpen: boolean;
@@ -113,16 +115,16 @@ export default function MystlingFormModal({
 
   return (
     <div
-      className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4"
+      className="fixed inset-0 bg-black/60 dark:bg-black/75 backdrop-blur-sm flex items-center justify-center z-50 p-4"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-lg p-6 max-w-md w-full shadow-xl"
+        className="bg-white dark:bg-dark-surface rounded-lg p-6 max-w-md w-full shadow-xl dark:border dark:border-white/10"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
         aria-labelledby="mystling-form-title"
       >
-        <h2 id="mystling-form-title" className="text-xl font-bold mb-4">
+        <h2 id="mystling-form-title" className="text-xl font-bold mb-4 text-gray-900 dark:text-gray-100">
           {mystling ? t('mystlings.edit_mystling') : t('mystlings.add_mystling')}
         </h2>
 
@@ -169,18 +171,21 @@ export default function MystlingFormModal({
 
           {/* Element Dropdown */}
           <FormField id="element" label={t('mystlings.element')} required>
-            <select
-              id="element"
-              value={element}
-              onChange={(e) => setElement(e.target.value as MystlingElement)}
-              className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary"
-            >
-              {Object.entries(ELEMENT_EMOJIS).map(([key, icon]) => (
-                <option key={key} value={key}>
-                  {icon} {t(`mystlings.elements.${key}`)}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                id="element"
+                value={element}
+                onChange={(e) => setElement(e.target.value as MystlingElement)}
+                className={selectInput}
+              >
+                {Object.entries(ELEMENT_EMOJIS).map(([key, icon]) => (
+                  <option key={key} value={key}>
+                    {icon} {t(`mystlings.elements.${key}`)}
+                  </option>
+                ))}
+              </select>
+              <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
+            </div>
           </FormField>
         </div>
 
@@ -188,7 +193,7 @@ export default function MystlingFormModal({
         <div className="flex gap-3 justify-end mt-6">
           <button
             onClick={onClose}
-            className="px-4 py-2 border border-gray-300 rounded hover:bg-gray-100 transition-all min-h-[44px] min-w-[44px]"
+            className="px-4 py-2 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-300 rounded hover:bg-gray-100 dark:hover:bg-white/10 transition-all min-h-[44px] min-w-[44px]"
           >
             {t('common.cancel')}
           </button>

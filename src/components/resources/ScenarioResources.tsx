@@ -39,7 +39,7 @@ export default function ScenarioResources({
   const customEntries = Object.entries(resources.other);
 
   return (
-    <div className="border-2 border-gray-300 rounded-xl p-5 space-y-4">
+    <div className="border-2 border-gray-300 dark:border-white/15 rounded-xl p-5 space-y-4 bg-white dark:bg-dark-surface/50 transition-colors">
       {/* Section Header */}
       <SectionHeader
         icon="🔄"
@@ -53,7 +53,7 @@ export default function ScenarioResources({
         icon="💰"
         value={resources.silver}
         onChange={(v) => onUpdate('silver', v)}
-        steps={[-5, -1, 1, 5]}
+        extraSteps={[-5, 5]}
       />
 
       {/* Pre-defined tokens */}
@@ -118,7 +118,7 @@ export default function ScenarioResources({
               placeholder={t('resources.token_name_placeholder')}
               maxLength={50}
               autoFocus
-              className="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+              className="flex-1 border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 transition-colors"
               aria-label="Token name"
             />
             <button
@@ -133,7 +133,7 @@ export default function ScenarioResources({
                 setIsAdding(false);
                 setNewTokenName('');
               }}
-              className="px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
+              className="px-3 py-2 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors min-h-[44px]"
             >
               {t('common.cancel')}
             </button>
@@ -141,7 +141,7 @@ export default function ScenarioResources({
         ) : (
           <button
             onClick={() => setIsAdding(true)}
-            className="w-full py-2 border-2 border-dashed border-gray-300 rounded-lg text-gray-500 text-sm font-medium hover:border-gray-400 hover:text-gray-600 transition-colors"
+            className="w-full py-2 border-2 border-dashed border-gray-300 dark:border-white/20 rounded-lg text-gray-500 dark:text-gray-400 text-sm font-medium hover:border-gray-400 dark:hover:border-white/40 hover:text-gray-600 dark:hover:text-gray-300 transition-colors"
           >
             + {t('resources.add_custom_token')}
           </button>

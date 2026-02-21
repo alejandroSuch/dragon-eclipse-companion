@@ -27,7 +27,7 @@ export default function FAB({ onClick, label }: FABProps) {
       onClick={onClick}
       onMouseEnter={handleTooltipEnter}
       onMouseLeave={handleTooltipLeave}
-      className="fixed bottom-6 right-6 z-10 w-14 h-14 bg-primary text-white rounded-full shadow-lg hover:shadow-xl hover:bg-primary-hover transition-all flex items-center justify-center group"
+      className="fixed bottom-6 right-6 z-10 w-14 h-14 bg-primary dark:bg-neon-cyan/90 text-white dark:text-dark-bg rounded-full shadow-lg hover:shadow-xl hover:bg-primary-hover dark:hover:bg-neon-cyan transition-all flex items-center justify-center group"
       aria-label={label}
     >
       <svg
@@ -48,7 +48,7 @@ export default function FAB({ onClick, label }: FABProps) {
               ? 'tooltip-out 0.3s ease-in forwards'
               : 'tooltip-in 0.3s ease-out forwards',
           }}
-          className="absolute right-full mr-3 px-3 py-2 bg-gray-800 text-white text-sm rounded whitespace-nowrap pointer-events-none"
+          className="absolute right-full mr-3 px-3 py-2 bg-gray-800 dark:bg-dark-surface dark:border dark:border-white/20 text-white text-sm rounded whitespace-nowrap pointer-events-none"
         >
           {label}
         </span>

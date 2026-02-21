@@ -67,12 +67,12 @@ export default function MystlingRoster({
           <h2 className="text-2xl font-bold mb-2">
             {t('navigation.mystlings')}
             {activeCount > 0 && (
-              <span className="text-lg font-normal text-gray-600 ml-2">
+              <span className="text-lg font-normal text-gray-600 dark:text-gray-400 ml-2">
                 ({activeCount} {t('mystlings.active_for_scenario_count', { count: activeCount })})
               </span>
             )}
           </h2>
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-500 dark:text-gray-400">
             {t('mystlings.active_mystlings_info')}
           </p>
         </div>

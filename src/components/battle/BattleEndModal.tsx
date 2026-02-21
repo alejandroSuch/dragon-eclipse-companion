@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { CombatResult } from '@/types';
+import { RESULT_EMOJI, RESULT_BADGE_CLASSES } from '@/components/history/CombatResultBadge';
 
 interface BattleEndModalProps {
   isOpen: boolean;
@@ -12,17 +13,7 @@ interface BattleEndModalProps {
 
 const MAX_NOTES = 500;
 
-const RESULT_BADGE_EMOJI: Record<CombatResult, string> = {
-  victory: '🎉',
-  defeat: '💀',
-  tamed: '🐉',
-};
 
-const RESULT_BADGE_CLASSES: Record<CombatResult, string> = {
-  victory: 'bg-green-100 text-green-800 border-green-300',
-  defeat: 'bg-red-100 text-red-800 border-red-300',
-  tamed: 'bg-yellow-100 text-yellow-800 border-yellow-300',
-};
 
 export default function BattleEndModal({
   isOpen,
@@ -59,7 +50,7 @@ export default function BattleEndModal({
 
   if (!isOpen) return null;
 
-  const badgeEmoji = RESULT_BADGE_EMOJI[selectedResult];
+  const badgeEmoji = RESULT_EMOJI[selectedResult];
   const badgeClasses = RESULT_BADGE_CLASSES[selectedResult];
 
   return (
@@ -69,15 +60,15 @@ export default function BattleEndModal({
       aria-modal="true"
       aria-labelledby="battle-end-title"
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md mx-4 p-6 space-y-5">
+      <div className="bg-white dark:bg-dark-surface dark:border dark:border-white/10 rounded-xl shadow-2xl w-full max-w-md mx-4 p-6 space-y-5">
         {/* Title */}
-        <h2 id="battle-end-title" className="text-2xl font-bold text-center">
+        <h2 id="battle-end-title" className="text-2xl font-bold text-center text-gray-900 dark:text-gray-100">
           {t('battle.battle_complete')}
         </h2>
 
         {/* Enemy name */}
         {enemyName && (
-          <p className="text-center text-gray-500 text-sm -mt-3">{enemyName}</p>
+          <p className="text-center text-gray-500 dark:text-gray-400 text-sm -mt-3">{enemyName}</p>
         )}
 
         {/* Result Badge */}
@@ -90,7 +81,7 @@ export default function BattleEndModal({
 
         {/* Result Radio Buttons */}
         <div>
-          <p className="text-sm font-medium text-gray-700 mb-2">{t('battle.battle_result')}</p>
+          <p className="text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">{t('battle.battle_result')}</p>
           <div className="flex gap-6">
             {(['victory', 'defeat', 'tamed'] as CombatResult[]).map((r) => (
               <label key={r} className="flex items-center gap-2 cursor-pointer">
@@ -102,7 +93,7 @@ export default function BattleEndModal({
                   onChange={() => setSelectedResult(r)}
                   className="accent-primary w-4 h-4"
                 />
-                <span className="text-sm font-medium capitalize">{t(`battle.${r}`)}</span>
+                <span className="text-sm font-medium capitalize text-gray-900 dark:text-gray-100">{t(`battle.${r}`)}</span>
               </label>
             ))}
           </div>
@@ -111,10 +102,10 @@ export default function BattleEndModal({
         {/* Notes */}
         <div>
           <div className="flex justify-between mb-1">
-            <label htmlFor="battle-notes" className="text-sm font-medium text-gray-700">
+            <label htmlFor="battle-notes" className="text-sm font-medium text-gray-700 dark:text-gray-300">
               {t('battle.notes')}
             </label>
-            <span className="text-xs text-gray-400">
+            <span className="text-xs text-gray-400 dark:text-gray-500">
               {notes.length}/{MAX_NOTES}
             </span>
           </div>
@@ -124,7 +115,7 @@ export default function BattleEndModal({
             onChange={(e) => setNotes(e.target.value.slice(0, MAX_NOTES))}
             placeholder={t('battle.notes_placeholder')}
             rows={3}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm resize-none focus:outline-none focus:ring-2 focus:ring-primary bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600"
           />
         </div>
 
@@ -132,7 +123,7 @@ export default function BattleEndModal({
         <div className="flex gap-3 pt-1">
           <button
             onClick={onContinue}
-            className="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
+            className="flex-1 px-4 py-3 border border-gray-300 dark:border-white/20 rounded-lg text-gray-700 dark:text-gray-200 font-medium hover:bg-gray-50 dark:hover:bg-white/10 transition-colors min-h-[44px]"
           >
             {t('battle.continue_fighting')}
           </button>

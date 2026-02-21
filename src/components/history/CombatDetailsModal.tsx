@@ -84,22 +84,22 @@ export default function CombatDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70 p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="combat-details-title"
       onClick={handleOverlayClick}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-md flex flex-col max-h-[90vh]">
+      <div className="bg-white dark:bg-dark-surface rounded-xl shadow-2xl w-full max-w-md flex flex-col max-h-[90vh] border dark:border-white/10">
         {/* Header */}
-        <div className="flex items-center justify-between px-6 py-4 border-b shrink-0">
-          <h2 id="combat-details-title" className="text-lg font-bold text-gray-900">
+        <div className="flex items-center justify-between px-6 py-4 border-b border-gray-200 dark:border-white/10 shrink-0">
+          <h2 id="combat-details-title" className="text-lg font-bold text-gray-900 dark:text-gray-100">
             {t('history.combat_details')}
           </h2>
           <button
             ref={closeButtonRef}
             onClick={onClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors rounded-lg p-1 focus:outline-none focus:ring-2 focus:ring-primary"
+            className="text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors rounded-lg p-1 focus:outline-none focus:ring-2 focus:ring-primary"
             aria-label={t('common.close')}
           >
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
@@ -118,30 +118,30 @@ export default function CombatDetailsModal({
           </div>
 
           {/* Enemy name */}
-          <p className="text-2xl font-bold text-gray-900 text-center">
+          <p className="text-2xl font-bold text-gray-900 dark:text-gray-100 text-center">
             {combat.enemyName || '—'}
           </p>
 
           {/* Details */}
           <dl className="space-y-2 text-sm">
             <div className="flex gap-2">
-              <dt className="font-medium text-gray-500 w-24 shrink-0">{t('history.detail_date')}</dt>
-              <dd className="text-gray-800">{formatDetailDate(combat.timestamp, i18n.language)}</dd>
+              <dt className="font-medium text-gray-500 dark:text-gray-400 w-24 shrink-0">{t('history.detail_date')}</dt>
+              <dd className="text-gray-800 dark:text-gray-200">{formatDetailDate(combat.timestamp, i18n.language)}</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="font-medium text-gray-500 w-24 shrink-0">{t('history.detail_mystling')}</dt>
-              <dd className="text-gray-800">{combat.playerMystling}</dd>
+              <dt className="font-medium text-gray-500 dark:text-gray-400 w-24 shrink-0">{t('history.detail_mystling')}</dt>
+              <dd className="text-gray-800 dark:text-gray-200">{combat.playerMystling}</dd>
             </div>
             <div className="flex gap-2">
-              <dt className="font-medium text-gray-500 w-24 shrink-0">{t('history.detail_scenario')}</dt>
-              <dd className="text-gray-800">#{combat.scenario}</dd>
+              <dt className="font-medium text-gray-500 dark:text-gray-400 w-24 shrink-0">{t('history.detail_scenario')}</dt>
+              <dd className="text-gray-800 dark:text-gray-200">#{combat.scenario}</dd>
             </div>
           </dl>
 
           {/* Notes section */}
           <div>
             <div className="flex items-center justify-between mb-2">
-              <span className="text-sm font-medium text-gray-500">{t('history.detail_notes')}</span>
+              <span className="text-sm font-medium text-gray-500 dark:text-gray-400">{t('history.detail_notes')}</span>
               {!isEditingNotes && (
                 <button
                   onClick={() => setIsEditingNotes(true)}
@@ -160,7 +160,7 @@ export default function CombatDetailsModal({
                   </button>
                   <button
                     onClick={handleCancelNotes}
-                    className="text-xs border border-gray-300 px-2.5 py-1 rounded-md font-medium hover:bg-gray-50 transition-colors"
+                    className="text-xs border border-gray-300 dark:border-white/20 dark:text-gray-200 dark:hover:bg-white/10 px-2.5 py-1 rounded-md font-medium hover:bg-gray-50 transition-colors"
                   >
                     {t('common.cancel')}
                   </button>
@@ -175,31 +175,31 @@ export default function CombatDetailsModal({
                   onChange={(e) => setNotesValue(e.target.value.slice(0, MAX_NOTES))}
                   rows={4}
                   autoFocus
-                  className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
+                  className="w-full border border-gray-300 dark:border-white/20 dark:bg-dark-bg dark:text-gray-100 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary resize-none"
                 />
                 <div className="flex justify-end mt-1">
-                  <span className={`text-xs ${notesValue.length >= MAX_NOTES - 50 ? 'text-red-500' : 'text-gray-400'}`}>
+                  <span className={`text-xs ${notesValue.length >= MAX_NOTES - 50 ? 'text-red-500' : 'text-gray-400 dark:text-gray-500'}`}>
                     {notesValue.length}/{MAX_NOTES}
                   </span>
                 </div>
               </div>
             ) : (
-              <div className="bg-gray-50 rounded-lg px-3 py-2 text-sm text-gray-700 min-h-[60px] max-h-[140px] overflow-y-auto whitespace-pre-wrap">
-                {combat.notes || <span className="text-gray-400 italic">—</span>}
+              <div className="bg-gray-50 dark:bg-dark-bg rounded-lg px-3 py-2 text-sm text-gray-700 dark:text-gray-300 min-h-[60px] max-h-[140px] overflow-y-auto whitespace-pre-wrap">
+                {combat.notes || <span className="text-gray-400 dark:text-gray-500 italic">—</span>}
               </div>
             )}
           </div>
 
           {/* Delete confirmation inline */}
           {showDeleteConfirm && (
-            <div className="rounded-lg border border-red-200 bg-red-50 p-4 space-y-3">
-              <p className="text-sm text-red-800 font-medium text-center">
+            <div className="rounded-lg border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 p-4 space-y-3">
+              <p className="text-sm text-red-800 dark:text-red-300 font-medium text-center">
                 {t('history.delete_record_confirm')}
               </p>
               <div className="flex gap-2">
                 <button
                   onClick={() => setShowDeleteConfirm(false)}
-                  className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-white transition-colors"
+                  className="flex-1 px-3 py-2 border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-200 hover:bg-white dark:hover:bg-white/10 rounded-lg text-sm font-medium transition-colors"
                 >
                   {t('common.cancel')}
                 </button>
@@ -215,7 +215,7 @@ export default function CombatDetailsModal({
         </div>
 
         {/* Footer */}
-        <div className="flex gap-3 px-6 py-4 border-t shrink-0">
+        <div className="flex gap-3 px-6 py-4 border-t border-gray-200 dark:border-white/10 shrink-0">
           {!showDeleteConfirm && (
             <button
               onClick={() => setShowDeleteConfirm(true)}
@@ -227,7 +227,7 @@ export default function CombatDetailsModal({
           <button
             onClick={onClose}
             aria-label={t('history.combat_details') + ' — ' + t('common.close')}
-            className="ml-auto px-4 py-2 text-sm font-medium bg-gray-100 text-gray-700 rounded-lg hover:bg-gray-200 transition-colors"
+            className="ml-auto px-4 py-2 text-sm font-medium bg-gray-100 dark:bg-white/10 text-gray-700 dark:text-gray-200 rounded-lg hover:bg-gray-200 dark:hover:bg-white/20 transition-colors"
           >
             {t('common.close')}
           </button>

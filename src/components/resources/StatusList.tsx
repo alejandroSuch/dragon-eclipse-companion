@@ -56,7 +56,7 @@ export default function StatusList({
   };
 
   return (
-    <div className="border-2 border-violet-400 rounded-xl p-5 space-y-4">
+    <div className="border-2 border-violet-400 dark:border-neon-purple/50 rounded-xl p-5 space-y-4 bg-white dark:bg-dark-surface/50 transition-colors">
       {/* Section header */}
       <SectionHeader
         icon="📖"
@@ -67,7 +67,7 @@ export default function StatusList({
 
       {/* Status list */}
       {sorted.length === 0 ? (
-        <p className="text-sm text-gray-400 text-center py-4">
+        <p className="text-sm text-gray-400 dark:text-gray-600 text-center py-4">
           {t('resources.add_status')}…
         </p>
       ) : (

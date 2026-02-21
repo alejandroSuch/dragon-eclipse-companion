@@ -230,11 +230,11 @@ describe('CombatHistory', () => {
       expect(findBadge(/^defeat$/i)?.className).toMatch(/red/);
     });
 
-    it('tamed badge has blue classes', () => {
+    it('tamed badge has pink classes', () => {
       renderWithI18n(
         <CombatHistory {...defaultProps} combats={[makeCombat('1', { result: 'tamed' })]} />
       );
-      expect(findBadge(/^tamed$/i)?.className).toMatch(/blue/);
+      expect(findBadge(/^tamed$/i)?.className).toMatch(/pink/);
     });
   });
 

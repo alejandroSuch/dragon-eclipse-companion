@@ -72,13 +72,13 @@ describe('MystlingCard', () => {
       expect(card).toBeInTheDocument();
     });
 
-    it('should have delete button at bottom-right', () => {
+    it('should have delete button inside card', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
       const deleteButton = screen.getByLabelText(/delete young emberling/i);
       expect(deleteButton).toBeInTheDocument();
       expect(deleteButton.className).toContain('absolute');
-      expect(deleteButton.className).toContain('-bottom-2');
-      expect(deleteButton.className).toContain('-right-2');
+      expect(deleteButton.className).toContain('top-3');
+      expect(deleteButton.className).toContain('right-3');
     });
 
     it('should have active checkbox', () => {
@@ -219,10 +219,10 @@ describe('MystlingCard', () => {
       expect(mockOnEdit).not.toHaveBeenCalled();
     });
 
-    it('should be a circular button with trash icon', () => {
+    it('should have trash icon', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
       const deleteButton = screen.getByLabelText(/delete young emberling/i);
-      expect(deleteButton.className).toContain('rounded-full');
+      expect(deleteButton.className).toContain('rounded-lg');
       expect(deleteButton.className).toContain('w-8');
       expect(deleteButton.className).toContain('h-8');
 
@@ -264,7 +264,7 @@ describe('MystlingCard', () => {
     it('should have gray border when not active', () => {
       renderWithI18n(<MystlingCard {...defaultProps} />);
       const card = screen.getByRole('button', { name: /edit young emberling/i });
-      expect(card.className).toContain('border-gray-300');
+      expect(card.className).toContain('border-gray-200');
       expect(card.className).toContain('bg-white');
     });
 

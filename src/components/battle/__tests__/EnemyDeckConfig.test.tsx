@@ -37,25 +37,25 @@ describe('EnemyDeckConfig', () => {
       expect(screen.queryByRole('button', { name: /delete/i })).not.toBeInTheDocument();
     });
 
-    it('should render 3 quantity inputs', () => {
+    it('should render increase and decrease buttons for each card type', () => {
       renderWithI18n(<EnemyDeckConfig cards={makeCards()} onChange={vi.fn()} />);
-      const inputs = screen.getAllByRole('spinbutton');
-      expect(inputs).toHaveLength(3);
+      const increaseButtons = screen.getAllByRole('button', { name: /increase/i });
+      const decreaseButtons = screen.getAllByRole('button', { name: /decrease/i });
+      expect(increaseButtons).toHaveLength(3);
+      expect(decreaseButtons).toHaveLength(3);
     });
   });
 
-  describe('Quantity inputs allow zero', () => {
-    it('should accept quantity 0', () => {
+  describe('Quantity display', () => {
+    it('should display quantity 0 when card has zero quantity', () => {
       const cards: EnemyCardConfig[] = [{ id: '1', symbol: 'square', quantity: 0 }];
       renderWithI18n(<EnemyDeckConfig cards={cards} onChange={vi.fn()} />);
-      const input = screen.getByRole('spinbutton') as HTMLInputElement;
-      expect(input.value).toBe('0');
-      expect(input.min).toBe('0');
+      expect(screen.getByLabelText(/square.*quantity.*0/i)).toBeInTheDocument();
     });
   });
 
   describe('Quantity update', () => {
-    it('should call onChange with updated quantity and reflect new total', () => {
+    it('should call onChange when increase button is clicked and reflect new total', () => {
       function Wrapper() {
         const [cards, setCards] = React.useState<EnemyCardConfig[]>([
           { id: '1', symbol: 'square', quantity: 2 },
@@ -70,16 +70,16 @@ describe('EnemyDeckConfig', () => {
 
       expect(screen.getByText(/total: 2 cards/i)).toBeInTheDocument();
 
-      const input = screen.getByRole('spinbutton');
-      fireEvent.change(input, { target: { value: '7' } });
+      const increaseButton = screen.getByRole('button', { name: /increase/i });
+      fireEvent.click(increaseButton);
 
-      expect(screen.getByText(/total: 7 cards/i)).toBeInTheDocument();
+      expect(screen.getByText(/total: 3 cards/i)).toBeInTheDocument();
     });
 
-    it('should allow setting quantity to zero', () => {
+    it('should allow decreasing quantity to zero', () => {
       function Wrapper() {
         const [cards, setCards] = React.useState<EnemyCardConfig[]>([
-          { id: '1', symbol: 'circle', quantity: 3 },
+          { id: '1', symbol: 'circle', quantity: 1 },
         ]);
         return (
           <I18nextProvider i18n={i18n}>
@@ -89,25 +89,25 @@ describe('EnemyDeckConfig', () => {
       }
       render(<Wrapper />);
 
-      const input = screen.getByRole('spinbutton');
-      fireEvent.change(input, { target: { value: '0' } });
+      const decreaseButton = screen.getByRole('button', { name: /decrease/i });
+      fireEvent.click(decreaseButton);
 
       expect(screen.getByText(/total: 0 cards/i)).toBeInTheDocument();
     });
   });
 
   describe('onChange callback', () => {
-    it('should fire onChange with updated cards array on quantity change', () => {
+    it('should fire onChange with updated cards array when increase button clicked', () => {
       const cards = makeCards();
       const onChange = vi.fn();
       renderWithI18n(<EnemyDeckConfig cards={cards} onChange={onChange} />);
 
-      const inputs = screen.getAllByRole('spinbutton');
-      fireEvent.change(inputs[0], { target: { value: '5' } });
+      const increaseButtons = screen.getAllByRole('button', { name: /increase/i });
+      fireEvent.click(increaseButtons[0]);
 
       expect(onChange).toHaveBeenCalledOnce();
       const newCards: EnemyCardConfig[] = onChange.mock.calls[0][0];
-      expect(newCards[0].quantity).toBe(5);
+      expect(newCards[0].quantity).toBe(3);
       expect(newCards[0].symbol).toBe('square');
     });
   });

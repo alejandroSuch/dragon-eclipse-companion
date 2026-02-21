@@ -26,24 +26,24 @@ export default function CombatHistoryRow({ combat, onClick }: CombatHistoryRowPr
   return (
     <tr
       onClick={onClick}
-      className="hover:bg-gray-50 cursor-pointer transition-colors"
+      className="hover:bg-gray-50 dark:hover:bg-white/5 cursor-pointer transition-colors"
     >
-      <td className="px-4 py-3 text-sm text-gray-600 whitespace-nowrap">
+      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 whitespace-nowrap">
         {formatRowDate(combat.timestamp, i18n.language)}
       </td>
-      <td className="px-4 py-3 text-sm font-medium text-gray-900">
+      <td className="px-4 py-3 text-sm font-medium text-gray-900 dark:text-gray-100">
         {combat.enemyName || '—'}
       </td>
       <td className="px-4 py-3">
         <CombatResultBadge result={combat.result} />
       </td>
-      <td className="px-4 py-3 text-sm text-gray-700">
+      <td className="px-4 py-3 text-sm text-gray-700 dark:text-gray-300">
         {combat.playerMystling}
       </td>
-      <td className="px-4 py-3 text-sm text-gray-600 text-center">
+      <td className="px-4 py-3 text-sm text-gray-600 dark:text-gray-400 text-center">
         {combat.scenario}
       </td>
-      <td className="px-4 py-3 text-sm text-gray-500 max-w-[180px] truncate">
+      <td className="px-4 py-3 text-sm text-gray-500 dark:text-gray-500 max-w-[180px] truncate">
         {notes}
       </td>
     </tr>

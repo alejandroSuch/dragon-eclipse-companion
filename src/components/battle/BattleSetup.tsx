@@ -6,6 +6,8 @@ import { ELEMENT_EMOJIS } from '@/utils/elements';
 import EnemyDeckConfigComponent from './EnemyDeckConfig';
 import EmptyState from '@/components/common/EmptyState';
 import FormField from '@/components/common/FormField';
+import { ChevronDownIcon } from '@/components/common/icons';
+import { selectInput } from '@/utils/classes';
 
 interface BattleSetupProps {
   mystlings: Mystling[];
@@ -133,13 +135,13 @@ export default function BattleSetup({
   // Collapsed summary view
   if (isCollapsed && currentSetup) {
     return (
-      <div className="bg-white rounded-lg shadow-md p-4 mb-4">
+      <div className="bg-white dark:bg-dark-surface rounded-lg shadow-md dark:shadow-dark-bg/50 dark:border dark:border-white/10 p-4 mb-4 transition-colors">
         <div className="flex justify-between items-center">
           <div>
-            <h3 className="font-medium text-gray-700">
+            <h3 className="font-medium text-gray-700 dark:text-gray-200">
               {t('battle.battle_configuration')}
             </h3>
-            <p className="text-sm text-gray-600">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               {currentSetup.enemyName || t('battle.enemy_name')} • {t('battle.enemy_health')}:{' '}
               {currentSetup.enemyMaxHealth} • {t('battle.special_ability_slot')}:{' '}
               {currentSetup.specialAbilitySlot}
@@ -161,24 +163,27 @@ export default function BattleSetup({
   // Expanded form view
   return (
     <div className="p-4 md:p-6 max-w-2xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6">{t('battle.battle_setup')}</h2>
+      <h2 className="text-2xl font-bold mb-6 text-gray-900 dark:text-gray-100">{t('battle.battle_setup')}</h2>
 
-      <div className="bg-white rounded-lg shadow-md p-6 space-y-6">
+      <div className="bg-white dark:bg-dark-surface rounded-lg shadow-md dark:shadow-dark-bg/50 dark:border dark:border-white/10 p-6 space-y-6 transition-colors">
         {/* Mystling Selector */}
         <FormField id="mystling-select" label={t('battle.select_mystling')} required>
-          <select
-            id="mystling-select"
-            value={selectedMystlingId}
-            onChange={(e) => setSelectedMystlingId(e.target.value)}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-          >
-            {activeMystlings.map((mystling) => (
-              <option key={mystling.id} value={mystling.id}>
-                {mystling.name} ({t(`mystlings.elements.${mystling.element}`)}) -{' '}
-                {mystling.currentHealth}/{mystling.maxHealth}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="mystling-select"
+              value={selectedMystlingId}
+              onChange={(e) => setSelectedMystlingId(e.target.value)}
+              className={selectInput}
+            >
+              {activeMystlings.map((mystling) => (
+                <option key={mystling.id} value={mystling.id}>
+                  {mystling.name} ({t(`mystlings.elements.${mystling.element}`)}) -{' '}
+                  {mystling.currentHealth}/{mystling.maxHealth}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
+          </div>
         </FormField>
 
         {/* Player Max Health */}
@@ -212,19 +217,22 @@ export default function BattleSetup({
 
         {/* Enemy Element */}
         <FormField id="enemy-element" label={t('battle.enemy_element')}>
-          <select
-            id="enemy-element"
-            value={enemyElement}
-            onChange={(e) => setEnemyElement(e.target.value as MystlingElement | '')}
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-primary"
-          >
-            <option value="">—</option>
-            {(Object.keys(ELEMENT_EMOJIS) as MystlingElement[]).map((el) => (
-              <option key={el} value={el}>
-                {ELEMENT_EMOJIS[el]} {t(`mystlings.elements.${el}`)}
-              </option>
-            ))}
-          </select>
+          <div className="relative">
+            <select
+              id="enemy-element"
+              value={enemyElement}
+              onChange={(e) => setEnemyElement(e.target.value as MystlingElement | '')}
+              className={selectInput}
+            >
+              <option value="">—</option>
+              {(Object.keys(ELEMENT_EMOJIS) as MystlingElement[]).map((el) => (
+                <option key={el} value={el}>
+                  {ELEMENT_EMOJIS[el]} {t(`mystlings.elements.${el}`)}
+                </option>
+              ))}
+            </select>
+            <ChevronDownIcon className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500 dark:text-gray-400" />
+          </div>
         </FormField>
 
         {/* Enemy Max Health */}
@@ -261,8 +269,8 @@ export default function BattleSetup({
         />
 
         {/* Deck Configuration */}
-        <div className="border-t pt-4 space-y-3">
-          <h3 className="font-medium text-gray-700">
+        <div className="border-t dark:border-white/10 pt-4 space-y-3">
+          <h3 className="font-medium text-gray-700 dark:text-gray-200">
             {t('battle.configure_enemy_deck')}
           </h3>
           <EnemyDeckConfigComponent

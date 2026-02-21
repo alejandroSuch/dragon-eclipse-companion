@@ -16,7 +16,6 @@ export default function QuickNotes({ notes, onChange }: QuickNotesProps) {
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'saved'>('idle');
   const debouncedNotes = useDebounce(localNotes, 2000);
 
-  // Keep refs stable so the auto-save effect doesn't need them as deps
   const onChangeRef = useRef(onChange);
   useEffect(() => { onChangeRef.current = onChange; });
   const lastSavedRef = useRef(notes);
@@ -39,19 +38,19 @@ export default function QuickNotes({ notes, onChange }: QuickNotesProps) {
   const nearLimit = localNotes.length >= NEAR_LIMIT;
 
   return (
-    <div className="border-2 border-teal-400 rounded-xl p-5 space-y-3">
+    <div className="border-2 border-teal-400 dark:border-teal-600/60 rounded-xl p-5 space-y-3 bg-white dark:bg-dark-surface/50 transition-colors">
       {/* Header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <span className="text-lg" aria-hidden="true">📝</span>
-          <h3 className="font-semibold text-teal-600 text-base">
+          <h3 className="font-semibold text-teal-600 dark:text-teal-400 text-base">
             {t('resources.quick_notes')}
           </h3>
         </div>
         {saveState !== 'idle' && (
           <span
             className={`text-xs font-medium transition-colors ${
-              saveState === 'saving' ? 'text-gray-400' : 'text-green-600'
+              saveState === 'saving' ? 'text-gray-400 dark:text-gray-500' : 'text-green-600 dark:text-neon-green'
             }`}
             aria-live="polite"
           >
@@ -67,13 +66,13 @@ export default function QuickNotes({ notes, onChange }: QuickNotesProps) {
         placeholder={t('resources.quick_notes_placeholder')}
         maxLength={MAX_LENGTH}
         rows={6}
-        className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 resize-y min-h-[150px]"
+        className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-400 dark:focus:ring-teal-500 resize-y min-h-[150px] bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 transition-colors"
         aria-label={t('resources.quick_notes')}
       />
 
       {/* Character counter */}
       <div className="flex justify-end">
-        <span className={`text-xs ${nearLimit ? 'text-red-500 font-medium' : 'text-gray-400'}`}>
+        <span className={`text-xs ${nearLimit ? 'text-red-500 font-medium' : 'text-gray-400 dark:text-gray-500'}`}>
           {localNotes.length} / {MAX_LENGTH}
         </span>
       </div>

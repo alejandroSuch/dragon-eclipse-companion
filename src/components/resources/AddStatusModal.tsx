@@ -45,7 +45,6 @@ export default function AddStatusModal({
     onSave({
       name: trimmedName,
       maxParts: validMax ? parsedMax : 1,
-      // completedParts preserved from existing status (store filters out-of-range parts)
       completedParts: status?.completedParts ?? [],
     });
   };
@@ -56,20 +55,20 @@ export default function AddStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 dark:bg-black/70"
       role="dialog"
       aria-modal="true"
       aria-labelledby="status-modal-title"
       onKeyDown={handleKeyDown}
     >
-      <div className="bg-white rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
-        <h2 id="status-modal-title" className="text-lg font-bold">
+      <div className="bg-white dark:bg-dark-surface border dark:border-white/10 rounded-xl shadow-2xl w-full max-w-sm mx-4 p-6 space-y-4">
+        <h2 id="status-modal-title" className="text-lg font-bold text-gray-900 dark:text-gray-100">
           {isEdit ? t('resources.edit_status') : t('resources.add_status')}
         </h2>
 
         {/* Status Name */}
         <div>
-          <label htmlFor="status-name" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="status-name" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t('resources.status_name')} *
           </label>
           <input
@@ -83,24 +82,24 @@ export default function AddStatusModal({
             placeholder={t('resources.status_name')}
             maxLength={50}
             autoFocus
-            className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary ${
-              nameError ? 'border-red-500' : 'border-gray-300'
+            className={`w-full border rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100 placeholder-gray-400 dark:placeholder-gray-600 ${
+              nameError ? 'border-red-500 dark:border-red-500' : 'border-gray-300 dark:border-white/20'
             }`}
             aria-describedby={nameError ? 'name-error' : undefined}
           />
           <div className="flex justify-between mt-1">
             {nameError ? (
-              <span id="name-error" className="text-xs text-red-600">{nameError}</span>
+              <span id="name-error" className="text-xs text-red-600 dark:text-red-400">{nameError}</span>
             ) : (
               <span />
             )}
-            <span className="text-xs text-gray-400">{name.length}/50</span>
+            <span className="text-xs text-gray-400 dark:text-gray-500">{name.length}/50</span>
           </div>
         </div>
 
         {/* Max Parts */}
         <div>
-          <label htmlFor="status-max-parts" className="block text-sm font-medium text-gray-700 mb-1">
+          <label htmlFor="status-max-parts" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
             {t('resources.max_parts')}
           </label>
           <input
@@ -110,7 +109,7 @@ export default function AddStatusModal({
             onChange={(e) => setMaxParts(e.target.value)}
             min={1}
             max={999}
-            className="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary"
+            className="w-full border border-gray-300 dark:border-white/20 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-bg text-gray-900 dark:text-gray-100"
           />
         </div>
 
@@ -118,7 +117,7 @@ export default function AddStatusModal({
         <div className="flex gap-3 pt-1">
           <button
             onClick={onClose}
-            className="flex-1 px-4 py-2 border border-gray-300 rounded-lg font-medium hover:bg-gray-50 transition-colors min-h-[44px]"
+            className="flex-1 px-4 py-2 border border-gray-300 dark:border-white/20 rounded-lg font-medium text-gray-700 dark:text-gray-200 hover:bg-gray-50 dark:hover:bg-white/10 transition-colors min-h-[44px]"
           >
             {t('common.cancel')}
           </button>
