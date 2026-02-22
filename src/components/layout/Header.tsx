@@ -31,30 +31,32 @@ export default function Header({ onNewGame, onNewScenario, onExport, onImport }:
 
       {/* Actions */}
       <div className="flex gap-2 sm:gap-3 items-center">
-        {/* Export / Import icon buttons — always visible */}
-        <div className="relative group">
-          <button
-            onClick={onExport}
-            className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-neon-cyan hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
-            aria-label={t('actions.export')}
-          >
-            <DownloadIcon className="h-4 w-4" />
-          </button>
-          <span className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 dark:bg-dark-surface dark:border dark:border-white/20 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50">
-            {t('actions.export')}
-          </span>
-        </div>
-        <div className="relative group">
-          <button
-            onClick={onImport}
-            className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-neon-cyan hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
-            aria-label={t('actions.import')}
-          >
-            <UploadIcon className="h-4 w-4" />
-          </button>
-          <span className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 dark:bg-dark-surface dark:border dark:border-white/20 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50">
-            {t('actions.import')}
-          </span>
+        {/* Export / Import icon buttons — desktop only (mobile: in hamburger menu) */}
+        <div className="hidden lg:flex gap-2 items-center">
+          <div className="relative group">
+            <button
+              onClick={onExport}
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-neon-cyan hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              aria-label={t('actions.export')}
+            >
+              <DownloadIcon className="h-4 w-4" />
+            </button>
+            <span className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 dark:bg-dark-surface dark:border dark:border-white/20 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50">
+              {t('actions.export')}
+            </span>
+          </div>
+          <div className="relative group">
+            <button
+              onClick={onImport}
+              className="w-9 h-9 flex items-center justify-center rounded-lg text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-neon-cyan hover:bg-gray-100 dark:hover:bg-white/10 transition-colors"
+              aria-label={t('actions.import')}
+            >
+              <UploadIcon className="h-4 w-4" />
+            </button>
+            <span className="pointer-events-none absolute top-full mt-1.5 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-800 dark:bg-dark-surface dark:border dark:border-white/20 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-150 z-50">
+              {t('actions.import')}
+            </span>
+          </div>
         </div>
 
         <ThemeToggle />

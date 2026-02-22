@@ -166,6 +166,8 @@ export default function Layout({ children }: LayoutProps) {
         onTabChange={handleTabChange}
         onNewGame={handleNewGame}
         onNewScenario={handleNewScenario}
+        onExport={handleExport}
+        onImport={handleImportClick}
       />
       <TabContent activeTab={activeTab} />
       {children}

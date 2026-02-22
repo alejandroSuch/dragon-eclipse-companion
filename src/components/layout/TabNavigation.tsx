@@ -1,17 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { TabId } from '@/types/navigation';
 import { useState, useEffect } from 'react';
+import { DownloadIcon, UploadIcon } from '@/components/common/icons';
 
 interface TabNavigationProps {
   activeTab: TabId;
   onTabChange: (tab: TabId) => void;
   onNewGame?: () => void;
   onNewScenario?: () => void;
+  onExport?: () => void;
+  onImport?: () => void;
 }
 
 const tabs: TabId[] = ['dashboard', 'exploration', 'mystlings', 'battle', 'resources', 'history', 'inventory'];
 
-export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNewScenario }: TabNavigationProps) {
+export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNewScenario, onExport, onImport }: TabNavigationProps) {
   const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -77,7 +80,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <nav
-            className="absolute left-0 top-0 bottom-0 w-64 bg-white dark:bg-dark-surface shadow-xl overflow-y-auto"
+            className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-dark-surface shadow-xl overflow-y-auto z-50"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 flex justify-between items-center border-b dark:border-white/10">
@@ -104,7 +107,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
             </div>
 
             {/* Action buttons in mobile menu */}
-            <div className="p-4 border-b dark:border-white/10 bg-gray-50 dark:bg-dark-bg/50 space-y-2 md:hidden">
+            <div className="p-4 border-b dark:border-white/10 bg-gray-50 dark:bg-dark-bg/50 space-y-2">
               {onNewGame && (
                 <button
                   onClick={() => {
@@ -127,6 +130,34 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
                   {t('actions.new_scenario')}
                 </button>
               )}
+
+              {/* Export / Import — only on mobile (hidden on desktop via parent lg:hidden) */}
+              <div className="flex flex-col gap-2 pt-1 lg:hidden">
+                {onExport && (
+                  <button
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onExport();
+                    }}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors min-h-[44px] text-sm font-medium"
+                  >
+                    <DownloadIcon className="h-4 w-4 shrink-0" />
+                    {t('actions.export')}
+                  </button>
+                )}
+                {onImport && (
+                  <button
+                    onClick={() => {
+                      setIsMobileMenuOpen(false);
+                      onImport();
+                    }}
+                    className="flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded border border-gray-300 dark:border-white/20 text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-white/10 transition-colors min-h-[44px] text-sm font-medium"
+                  >
+                    <UploadIcon className="h-4 w-4 shrink-0" />
+                    {t('actions.import')}
+                  </button>
+                )}
+              </div>
             </div>
 
             {/* Navigation tabs */}

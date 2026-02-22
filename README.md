@@ -1,62 +1,59 @@
 # Dragon Eclipse Companion
 
-A web-based companion app for the Dragon Eclipse board game.
+An unofficial, fan-made companion app for the **Dragon Eclipse** board game.
 
-## Setup
+## What is this?
 
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
+Dragon Eclipse Companion is a digital tracking tool designed to complement your physical gameplay — not replace it. It lives on your phone or tablet while you play, so you can focus on the game instead of managing counters and tokens.
 
-2. Create folder structure:
-   ```bash
-   chmod +x create-structure.sh
-   ./create-structure.sh
-   ```
+### What it tracks
 
-3. Start development server:
-   ```bash
-   npm run dev
-   ```
+- **Mystlings** — roster, health, elemental crystals, and active party
+- **Resources** — persistent silver & essence, scenario tokens (A/B, universal, damage, burn), and custom tokens you name yourself
+- **Status effects** — multi-part progress tracking for scenario statuses
+- **Enemy deck** — card draw sequence, special ability slot alert, and fatigue handling
+- **Exploration tree** — branching script navigation with notes per node
+- **Inventory** — items with quantity and equipment slots
+- **Combat history** — full log of past battles with results and notes
 
-4. Open browser at `http://localhost:3000`
+### Key features
 
-## Available Commands
+- Works **offline** after the first load — installable on iOS and Android (PWA)
+- **Dark mode** by default, with a light mode toggle
+- Available in **English and Spanish**
+- **Export / import** your save as a JSON file — no account required, your data stays on your device
+- No ads, no tracking, no backend
 
-- `npm run dev` - Start development server
-- `npm run build` - Build for production
-- `npm run preview` - Preview production build
-- `npm run test` - Run tests
-- `npm run test:watch` - Run tests in watch mode
-- `npm run test:coverage` - Generate coverage report
-- `npm run lint` - Run ESLint
-- `npm run lint:fix` - Fix ESLint errors
-- `npm run typecheck` - Check TypeScript types
+## Disclaimer & respect for the creators
 
-## Project Structure
+This app is an **unofficial fan project** with no affiliation to [Awaken Realms](https://awakenrealms.com), the creators of Dragon Eclipse. It was built out of genuine love for the game and a desire to streamline the play experience.
 
-See PRD.md Section 15 for complete file structure.
+All game content, mechanics, and intellectual property belong to Awaken Realms. This tool contains no game rules, no card text, no artwork, and no proprietary content of any kind — it is purely a tracker for information players already manage during a session.
 
-## Features
+If you enjoy Dragon Eclipse, please support Awaken Realms by purchasing the official game.
 
-- ✅ Game state management with Zustand
-- ✅ Persistent storage with localStorage
-- ✅ Internationalization (English/Spanish)
-- ✅ Responsive design (mobile/tablet/desktop)
-- ✅ Offline-first architecture
-- ✅ TypeScript for type safety
-- ✅ Comprehensive testing with Vitest
+## For players
 
-## Tech Stack
+This app was made by a fan, for fans. I hope it saves you a few minutes of setup each session and lets you stay immersed in the world of Dragon Eclipse. If something doesn't work the way you expect, or you have ideas for improvements, feedback is always welcome.
 
-- React 18 + TypeScript
-- Vite 5
-- TailwindCSS 3
-- Zustand 4
-- react-i18next 13
-- Vitest + React Testing Library
+Enjoy your campaign. 🐉
+
+---
+
+## Running locally
+
+```bash
+npm install
+npm run dev         # development server at http://localhost:3000
+npm run build       # production build
+npm run preview     # preview production build
+npm test            # run tests
+npm run typecheck   # TypeScript type check
+npm run lint        # ESLint
+```
+
+**Tech:** React 18 · TypeScript · Vite · TailwindCSS · Zustand · Framer Motion · Vitest
 
 ## License
 
-MIT
+[MIT](./LICENSE) — feel free to adapt this for other games.

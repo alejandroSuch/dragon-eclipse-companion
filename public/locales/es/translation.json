@@ -271,7 +271,7 @@
     "new_scenario_success": "¡Nuevo escenario iniciado!",
     "export": "Exportar datos",
     "export_success": "Datos exportados correctamente",
-    "import": "Restaurar copia de seguridad",
+    "import": "Restaurar backup",
     "import_confirm": "Esto sobreescribirá TODOS los datos actuales con la copia de seguridad. ¿Estás seguro?",
     "import_success": "Datos restaurados correctamente",
     "import_error_invalid_json": "Archivo inválido: no se pudo leer el JSON",
