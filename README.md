@@ -20,7 +20,7 @@ Dragon Eclipse Companion is a digital tracking tool designed to complement your 
 
 - Works **offline** after the first load — installable on iOS and Android (PWA)
 - **Dark mode** by default, with a light mode toggle
-- Available in **English and Spanish**
+- Available in **7 languages**: English, Spanish, German, French, Italian, Polish, and Czech
 - **Export / import** your save as a JSON file — no account required, your data stays on your device
 - No ads, no tracking, no backend
 
@@ -34,7 +34,7 @@ If you enjoy Dragon Eclipse, please support Awaken Realms by purchasing the offi
 
 ## For players
 
-This app was made by a fan, for fans. I hope it saves you a few minutes of setup each session and lets you stay immersed in the world of Dragon Eclipse. If something doesn't work the way you expect, or you have ideas for improvements, feedback is always welcome.
+This app was made by a fan, for fans. I hope it saves you a few minutes of setup each session and lets you stay immersed in the world of Dragon Eclipse. If something doesn't work the way you expect, or you have ideas for improvements, feel free to [open an issue](https://github.com/alejandroSuch/dragon-eclipse-companion/issues).
 
 Enjoy your campaign. 🐉
 
@@ -53,6 +53,10 @@ npm run lint        # ESLint
 ```
 
 **Tech:** React 18 · TypeScript · Vite · TailwindCSS · Zustand · Framer Motion · Vitest
+
+## Support
+
+If this app saves you time at the table, you can [buy me a coffee](https://buymeacoffee.com/alejandrosuch). No pressure — the app will always be free and open-source.
 
 ## License
 

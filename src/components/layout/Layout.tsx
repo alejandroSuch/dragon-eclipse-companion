@@ -155,12 +155,7 @@ export default function Layout({ children }: LayoutProps) {
         aria-hidden="true"
       />
 
-      <Header
-        onNewGame={handleNewGame}
-        onNewScenario={handleNewScenario}
-        onExport={handleExport}
-        onImport={handleImportClick}
-      />
+      <Header />
       <TabNavigation
         activeTab={activeTab}
         onTabChange={handleTabChange}

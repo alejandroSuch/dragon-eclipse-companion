@@ -1,7 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { TabId } from '@/types/navigation';
 import { useState, useEffect } from 'react';
-import { DownloadIcon, UploadIcon } from '@/components/common/icons';
+import { DownloadIcon, UploadIcon, GitHubIcon } from '@/components/common/icons';
+
+const SOURCE_CODE_URL = 'https://github.com/alejandroSuch/dragon-eclipse-companion';
 
 interface TabNavigationProps {
   activeTab: TabId;
@@ -18,7 +20,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
   const { t } = useTranslation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-  // Close mobile menu when tab changes
+  // Close menu when tab changes
   useEffect(() => {
     setIsMobileMenuOpen(false);
   }, [activeTab]);
@@ -39,8 +41,8 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
 
   return (
     <>
-      {/* Mobile hamburger menu */}
-      <div className="lg:hidden flex items-center h-12 bg-white dark:bg-dark-secondary border-b dark:border-white/10 px-4 transition-colors">
+      {/* Hamburger bar */}
+      <div className="flex items-center h-12 bg-white dark:bg-dark-secondary border-b dark:border-white/10 px-4 transition-colors">
         <button
           onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           className="min-w-[44px] min-h-[44px] p-2 hover:bg-gray-100 dark:hover:bg-white/10 rounded text-gray-700 dark:text-gray-300 transition-colors"
@@ -73,14 +75,14 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
         <span className="ml-4 font-medium truncate text-gray-900 dark:text-gray-100">{t(`navigation.${activeTab}`)}</span>
       </div>
 
-      {/* Mobile drawer */}
+      {/* Drawer */}
       {isMobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 bg-black bg-opacity-60 z-40"
+          className="fixed inset-0 bg-black bg-opacity-60 z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         >
           <nav
-            className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-dark-surface shadow-xl overflow-y-auto z-50"
+            className="fixed left-0 top-0 bottom-0 w-64 bg-white dark:bg-dark-surface shadow-xl overflow-y-auto z-50 flex flex-col"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="p-4 flex justify-between items-center border-b dark:border-white/10">
@@ -106,7 +108,7 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
               </button>
             </div>
 
-            {/* Action buttons in mobile menu */}
+            {/* Action buttons */}
             <div className="p-4 border-b dark:border-white/10 bg-gray-50 dark:bg-dark-bg/50 space-y-2">
               {onNewGame && (
                 <button
@@ -131,8 +133,8 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
                 </button>
               )}
 
-              {/* Export / Import — only on mobile (hidden on desktop via parent lg:hidden) */}
-              <div className="flex flex-col gap-2 pt-1 lg:hidden">
+              {/* Export / Import */}
+              <div className="flex flex-col gap-2 pt-1">
                 {onExport && (
                   <button
                     onClick={() => {
@@ -181,31 +183,22 @@ export default function TabNavigation({ activeTab, onTabChange, onNewGame, onNew
                 </li>
               ))}
             </ul>
+
+            {/* Source code link */}
+            <div className="mt-auto p-4 border-t dark:border-white/10">
+              <a
+                href={SOURCE_CODE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 px-2 py-2 text-sm text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors"
+              >
+                <GitHubIcon className="h-4 w-4 shrink-0" />
+                Open Source on GitHub
+              </a>
+            </div>
           </nav>
         </div>
       )}
-
-      {/* Desktop/Tablet horizontal tabs */}
-      <nav className="hidden lg:flex h-12 bg-white dark:bg-dark-secondary border-b dark:border-white/10 overflow-x-auto transition-colors" role="tablist">
-        {tabs.map((tab, index) => (
-          <button
-            key={tab}
-            onClick={() => onTabChange(tab)}
-            onKeyDown={(e) => handleKeyDown(e, tab, index)}
-            className={`px-6 py-3 min-h-[44px] min-w-[120px] whitespace-nowrap transition-all ${
-              activeTab === tab
-                ? 'text-primary dark:text-neon-cyan font-medium border-b-2 border-primary dark:border-neon-cyan'
-                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-            }`}
-            role="tab"
-            aria-selected={activeTab === tab}
-            tabIndex={activeTab === tab ? 0 : -1}
-          >
-            {t(`navigation.${tab}`)}
-          </button>
-        ))}
-      </nav>
-
     </>
   );
 }
