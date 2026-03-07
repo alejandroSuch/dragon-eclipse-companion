@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Dragon Eclipse Companion</title>
+
+    <!-- Favicons -->
+    <link rel="icon" href="/dragon-eclipse-companion/favicon.ico" sizes="any" />
+    <link rel="icon" href="/dragon-eclipse-companion/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/dragon-eclipse-companion/apple-touch-icon-180x180.png" />
+
+    <!-- PWA / iOS meta -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="DragonEclipse" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="theme-color" content="#0a0a0f" />
+    <meta name="description" content="Companion app for the Dragon Eclipse board game" />
+
+    <!-- Anti-FOUC: apply dark/light class before first paint -->
+    <script>
+      (function() {
+        try {
+          var stored = localStorage.getItem('dragon-eclipse:theme');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+    <script type="module" crossorigin src="/dragon-eclipse-companion/assets/index-BZt_x4J-.js"></script>
+    <link rel="stylesheet" crossorigin href="/dragon-eclipse-companion/assets/index-BnsauoQ0.css">
+  <link rel="manifest" href="/dragon-eclipse-companion/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/dragon-eclipse-companion/registerSW.js"></script></head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>

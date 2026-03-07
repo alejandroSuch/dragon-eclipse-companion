@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/dragon-eclipse-companion/sw.js', { scope: '/dragon-eclipse-companion/' })})}
