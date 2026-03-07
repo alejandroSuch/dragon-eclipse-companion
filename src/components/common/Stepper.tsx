@@ -116,21 +116,21 @@ export default function Stepper({
           min={min}
           max={max}
           autoFocus
-          className="flex-1 h-9 text-center text-sm font-bold border-r border-gray-300 dark:border-white/20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100"
+          className="flex-1 min-w-[3rem] h-9 text-center text-sm font-bold border-r border-gray-300 dark:border-white/20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-primary dark:focus:ring-neon-cyan bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100"
           aria-label={`${label} value`}
         />
       ) : editable ? (
         <button
           onClick={handleDisplayClick}
           disabled={disabled}
-          className="flex-1 h-9 text-sm font-semibold border-r border-gray-300 dark:border-white/20 bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-white/5 disabled:cursor-default transition-colors"
+          className="flex-1 min-w-[3rem] h-9 text-sm font-semibold border-r border-gray-300 dark:border-white/20 bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100 hover:bg-gray-50 dark:hover:bg-white/5 disabled:cursor-default transition-colors"
           aria-label={displayAriaLabel ?? `${label}: ${displayText ?? value}. Click to edit`}
         >
           {displayText ?? value}
         </button>
       ) : (
         <span
-          className="flex-1 h-9 text-sm font-semibold border-r border-gray-300 dark:border-white/20 bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100 flex items-center justify-center"
+          className="flex-1 min-w-[3rem] h-9 text-sm font-semibold border-r border-gray-300 dark:border-white/20 bg-white dark:bg-dark-surface text-gray-900 dark:text-gray-100 flex items-center justify-center"
           aria-label={displayAriaLabel}
         >
           {displayText ?? value}

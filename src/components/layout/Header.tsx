@@ -16,7 +16,7 @@ export default function Header({ onNewGame, onNewScenario, onExport, onImport }:
   const currentScenario = useGameStore((state) => state.meta.currentScenario);
 
   return (
-    <header className="h-16 bg-white dark:bg-dark-secondary/90 backdrop-blur-md shadow-md dark:shadow-dark-bg/50 dark:border-b dark:border-white/10 flex items-center justify-between px-3 sm:px-4 transition-colors duration-200">
+    <header className="relative z-30 h-16 bg-white dark:bg-dark-secondary/90 backdrop-blur-md shadow-md dark:shadow-dark-bg/50 dark:border-b dark:border-white/10 flex items-center justify-between px-3 sm:px-4 transition-colors duration-200">
       {/* Title - responsive text size */}
       <div className="flex flex-col">
         <h1 className="text-lg sm:text-xl md:text-2xl font-bold text-primary dark:text-neon-cyan truncate">
